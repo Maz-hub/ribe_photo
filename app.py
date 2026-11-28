@@ -29,7 +29,18 @@ cloudinary.config(
 def index():
     hero_image_id = "R5A1359_ucg252"
     hero_image_url = cloudinary_url(hero_image_id)[0]
-    return render_template("index.html", hero_image_url=hero_image_url)
+
+    sports_data = [
+        ("R5A1412_dxb948",  "Perspective"),
+        ("_R5A1964_urgx3x", "Focus"),
+        ("R5A1453_upmkkp",  "Precision"),
+    ]
+    sports_images = [
+        {"url": cloudinary_url(sid)[0], "caption": cap}
+        for sid, cap in sports_data
+    ]
+
+    return render_template("index.html", hero_image_url=hero_image_url, sports_images=sports_images)
 
 @app.route("/galleries")
 def galleries():

@@ -1,19 +1,16 @@
-{% extends 'base.html' %}
-
-{% block body_class %}page-home{% endblock %}
-{% block title %}Ribe Photo | Andrea Ribero Photography{% endblock %}
-{% block meta_description %}Ribe Photo — landscape and travel photography by Andrea Ribero. Exploring mountains, lakes, coastlines, and ancient ruins from Switzerland to the Mediterranean.{% endblock %}
-{% block og_image %}{{ hero_image_url }}{% endblock %}
-
-{% block content %}
+{% extends 'base.html' %} {% block body_class %}page-home{% endblock %} {% block
+title %}Ribe Photo | Andrea Ribero Photography{% endblock %} {% block
+meta_description %}Ribe Photo — landscape and travel photography by Andrea
+Ribero. Exploring mountains, lakes, coastlines, and ancient ruins from
+Switzerland to the Mediterranean.{% endblock %} {% block og_image %}{{
+hero_image_url }}{% endblock %} {% block content %}
 <section class="homepage-hero">
-
   <div class="hero-text">
     <p class="hero-eyebrow">ANDREA RIBERO · SWITZERLAND</p>
     <h1 class="hero-headline">
-      Speed.<br />
-      Motion.<br />
-      Emotion.
+      Speed<br />
+      Motion<br />
+      Emotion
     </h1>
     <p class="hero-subline">
       Freelance sports photographer.<br />
@@ -25,11 +22,11 @@
         target="_blank"
         rel="noopener noreferrer"
         class="btn btn-secondary"
-      >Explore my work</a>
-      <a
-        href="{{ url_for('contact') }}"
-        class="btn btn-outline-light"
-      >Get in touch</a>
+        >Explore my work</a
+      >
+      <a href="{{ url_for('contact') }}" class="btn btn-outline-light"
+        >Get in touch</a
+      >
     </div>
   </div>
 
@@ -40,6 +37,41 @@
       loading="eager"
     />
   </div>
+</section>
 
+<section class="sports-section">
+  <div class="sports-inner">
+
+    <header class="sports-header">
+      <div class="sports-heading-group">
+        <p class="sports-eyebrow">SPORTS PHOTOGRAPHY</p>
+        <h2 class="sports-heading">Inside the action</h2>
+      </div>
+      <p class="sports-intro">The intensity of competition, the rhythm of movement and the story beyond the finish line.</p>
+    </header>
+
+    <div class="sports-grid">
+      {% for image in sports_images %}
+      <figure class="sports-figure">
+        <img
+          src="{{ image.url }}"
+          alt="{{ image.caption }} — sports photography"
+          loading="lazy"
+        />
+        <figcaption>{{ image.caption }}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+
+    <div class="sports-cta">
+      <a
+        href="https://www.behance.net/andrearibero"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-outline-light"
+      >Explore sports photography</a>
+    </div>
+
+  </div>
 </section>
 {% endblock %}
