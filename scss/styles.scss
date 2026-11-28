@@ -540,6 +540,232 @@ body.page-home {
       width: 70%;
       margin: 0 auto;
     }
+
+    .sports-cta {
+      text-align: left;
+    }
+  }
+}
+
+/* ── Homepage nature & travel section ───────────────────────────────────── */
+/* Scoped entirely to .nature-section — no global styles affected */
+.nature-section {
+  background-color: #303336;
+  border-top: 1px solid #424548;
+  padding: 5rem 0;
+
+  .nature-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .nature-figure {
+    margin: 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .nature-eyebrow {
+    color: #B8BABC;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 0 0 1.25rem;
+  }
+
+  .nature-heading {
+    color: #F5F5F3;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+
+  .nature-intro {
+    color: #B8BABC;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 40ch;
+  }
+
+  .nature-cta {
+    .btn {
+      border-radius: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #F5F5F3;
+      border-color: #F5F5F3;
+      color: #222426;
+    }
+  }
+
+  /* Desktop: two-column editorial layout — photograph left, content right */
+  @media (min-width: 992px) {
+    .nature-inner {
+      padding: 0 4rem;
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .nature-right {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+  }
+
+  /* Below 992px: stack — text above photograph, button below */
+  @media (max-width: 991.98px) {
+    padding: 3rem 0;
+
+    .nature-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Unwrap .nature-right so its children can be reordered independently */
+    .nature-right {
+      display: contents;
+    }
+
+    .nature-text { order: 1; }
+    .nature-figure { order: 2; }
+
+    .nature-cta {
+      order: 3;
+
+      .btn {
+        min-height: 44px;
+        padding: 0.5rem 1.25rem;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
+  }
+}
+
+/* ── Homepage about section ──────────────────────────────────────────────── */
+/* Scoped entirely to .about-section — no global styles affected */
+.about-section {
+  background-color: #222426;
+  border-top: 1px solid #424548;
+  padding: 5rem 0;
+
+  .about-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .about-figure {
+    margin: 0;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .about-eyebrow {
+    color: #B8BABC;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 0 0 1.25rem;
+  }
+
+  .about-heading {
+    color: #F5F5F3;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+
+  .about-intro {
+    color: #B8BABC;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin: 0;
+    max-width: 55ch;
+
+    & + & {
+      margin-top: 1rem;
+    }
+  }
+
+  .about-cta {
+    .btn {
+      border-radius: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-outline-light:hover {
+      background-color: #F5F5F3;
+      border-color: #F5F5F3;
+      color: #222426;
+    }
+  }
+
+  /* Desktop: two-column editorial — text left, photograph right */
+  @media (min-width: 992px) {
+    .about-inner {
+      padding: 0 4rem;
+      display: grid;
+      grid-template-columns: 55fr 45fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+  }
+
+  /* Below 992px: stack — text above, photograph, button below */
+  @media (max-width: 991.98px) {
+    padding: 3rem 0;
+
+    .about-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    /* Unwrap .about-left so its children can be reordered independently */
+    .about-left {
+      display: contents;
+    }
+
+    .about-text { order: 1; }
+    .about-figure { order: 2; }
+
+    .about-cta {
+      order: 3;
+
+      .btn {
+        min-height: 44px;
+        padding: 0.5rem 1.25rem;
+        display: inline-flex;
+        align-items: center;
+      }
+    }
   }
 }
 

@@ -74,4 +74,55 @@ hero_image_url }}{% endblock %} {% block content %}
 
   </div>
 </section>
+
+<section class="nature-section">
+  <div class="nature-inner">
+
+    <figure class="nature-figure">
+      <img
+        src="{{ nature_image_url }}"
+        alt="Lake Geneva at dawn — nature and travel photography by Ribe Photo"
+        loading="lazy"
+      />
+    </figure>
+
+    <div class="nature-right">
+      <div class="nature-text">
+        <p class="nature-eyebrow">NATURE &amp; TRAVEL</p>
+        <h2 class="nature-heading">The art of stillness</h2>
+        <p class="nature-intro">A personal exploration of nature, light and the beauty of the world around us.</p>
+      </div>
+      <div class="nature-cta">
+        <a href="{{ url_for('galleries') }}" class="btn btn-outline-light">Explore nature &amp; travel</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="about-section">
+  <div class="about-inner">
+
+    <div class="about-left">
+      <div class="about-text">
+        <p class="about-eyebrow">ABOUT</p>
+        <h2 class="about-heading">Behind the lens</h2>
+        <p class="about-intro">Originally from Piedmont and now based on the Swiss Riviera, I've always been drawn to the details that might otherwise pass unnoticed.</p>
+        <p class="about-intro">As a cyclist myself, I've found a natural connection between my passion for cycling and photography. Track cycling particularly fascinates me, but my curiosity extends to other sports and disciplines.</p>
+      </div>
+      <div class="about-cta">
+        <a href="{{ url_for('about') }}" class="btn btn-outline-light">Get to know me</a>
+      </div>
+    </div>
+
+    <figure class="about-figure">
+      <img
+        src="{{ about_image_url }}"
+        alt="Andrea Ribero, sports photographer — Ribe Photo"
+        loading="lazy"
+      />
+    </figure>
+
+  </div>
+</section>
 {% endblock %}

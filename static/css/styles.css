@@ -526,6 +526,206 @@ body.page-home .navbar {
     width: 70%;
     margin: 0 auto;
   }
+  .sports-section .sports-cta {
+    text-align: left;
+  }
+}
+
+/* ── Homepage nature & travel section ───────────────────────────────────── */
+/* Scoped entirely to .nature-section — no global styles affected */
+.nature-section {
+  background-color: #303336;
+  border-top: 1px solid #424548;
+  padding: 5rem 0;
+  /* Desktop: two-column editorial layout — photograph left, content right */
+  /* Below 992px: stack — text above photograph, button below */
+}
+.nature-section .nature-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.nature-section .nature-figure {
+  margin: 0;
+}
+.nature-section .nature-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.nature-section .nature-eyebrow {
+  color: #B8BABC;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+.nature-section .nature-heading {
+  color: #F5F5F3;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+.nature-section .nature-intro {
+  color: #B8BABC;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 40ch;
+}
+.nature-section .nature-cta .btn {
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.nature-section .nature-cta .btn-outline-light:hover {
+  background-color: #F5F5F3;
+  border-color: #F5F5F3;
+  color: #222426;
+}
+@media (min-width: 992px) {
+  .nature-section .nature-inner {
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .nature-section .nature-right {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 991.98px) {
+  .nature-section {
+    padding: 3rem 0;
+    /* Unwrap .nature-right so its children can be reordered independently */
+  }
+  .nature-section .nature-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .nature-section .nature-right {
+    display: contents;
+  }
+  .nature-section .nature-text {
+    order: 1;
+  }
+  .nature-section .nature-figure {
+    order: 2;
+  }
+  .nature-section .nature-cta {
+    order: 3;
+  }
+  .nature-section .nature-cta .btn {
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* ── Homepage about section ──────────────────────────────────────────────── */
+/* Scoped entirely to .about-section — no global styles affected */
+.about-section {
+  background-color: #222426;
+  border-top: 1px solid #424548;
+  padding: 5rem 0;
+  /* Desktop: two-column editorial — text left, photograph right */
+  /* Below 992px: stack — text above, photograph, button below */
+}
+.about-section .about-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.about-section .about-figure {
+  margin: 0;
+}
+.about-section .about-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.about-section .about-eyebrow {
+  color: #B8BABC;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+.about-section .about-heading {
+  color: #F5F5F3;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+.about-section .about-intro {
+  color: #B8BABC;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 55ch;
+}
+.about-section .about-intro + .about-section .about-intro {
+  margin-top: 1rem;
+}
+.about-section .about-cta .btn {
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.about-section .about-cta .btn-outline-light:hover {
+  background-color: #F5F5F3;
+  border-color: #F5F5F3;
+  color: #222426;
+}
+@media (min-width: 992px) {
+  .about-section .about-inner {
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 55fr 45fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-section .about-left {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+}
+@media (max-width: 991.98px) {
+  .about-section {
+    padding: 3rem 0;
+    /* Unwrap .about-left so its children can be reordered independently */
+  }
+  .about-section .about-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .about-section .about-left {
+    display: contents;
+  }
+  .about-section .about-text {
+    order: 1;
+  }
+  .about-section .about-figure {
+    order: 2;
+  }
+  .about-section .about-cta {
+    order: 3;
+  }
+  .about-section .about-cta .btn {
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
 }
 
 #flash-message {

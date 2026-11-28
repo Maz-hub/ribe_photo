@@ -40,7 +40,16 @@ def index():
         for sid, cap in sports_data
     ]
 
-    return render_template("index.html", hero_image_url=hero_image_url, sports_images=sports_images)
+    nature_image_url = cloudinary_url("Leman_Ribe_Photo_2_rdyged")[0]
+    about_image_url = cloudinary_url("Andrea_Ribero_qoxohn")[0]
+
+    return render_template(
+        "index.html",
+        hero_image_url=hero_image_url,
+        sports_images=sports_images,
+        nature_image_url=nature_image_url,
+        about_image_url=about_image_url,
+    )
 
 @app.route("/galleries")
 def galleries():
