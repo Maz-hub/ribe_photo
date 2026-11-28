@@ -27,17 +27,9 @@ cloudinary.config(
 
 @app.route('/')
 def index():
-    # Slides
-    public_ids = [
-        "Leman_Ribe_Photo_2_kjqykc",
-        "Ribe_Photo_Grece_Athens_11_eulu8u",
-        "Summer_Ribe_Photo_18_uk9pw3",
-        "Winter_Ribe_Photo_5_fkcfgr",
-    ]
-
-    slide_urls = [cloudinary_url(public_id)[0] for public_id in public_ids]
-
-    return render_template("index.html", slide_urls=slide_urls)
+    hero_image_id = "R5A1359_ucg252"
+    hero_image_url = cloudinary_url(hero_image_id)[0]
+    return render_template("index.html", hero_image_url=hero_image_url)
 
 @app.route("/galleries")
 def galleries():

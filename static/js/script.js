@@ -2,15 +2,22 @@
 function userScroll() {
   const navbar = document.querySelector(".navbar");
   const toTopBtn = document.querySelector("#to-top");
+  // On the homepage the navbar is already solid anthracite — skip the scroll
+  // classes that would override its background and reduce its opacity.
+  const isHomepage = document.body.classList.contains("page-home");
 
   window.addEventListener("scroll", () => {
     if (window.scrollY > 50) {
-      navbar.classList.add("bg-dark");
-      navbar.classList.add("navbar-sticky");
+      if (!isHomepage) {
+        navbar.classList.add("bg-dark");
+        navbar.classList.add("navbar-sticky");
+      }
       toTopBtn.classList.add("show");
     } else {
-      navbar.classList.remove("bg-dark");
-      navbar.classList.remove("navbar-sticky");
+      if (!isHomepage) {
+        navbar.classList.remove("bg-dark");
+        navbar.classList.remove("navbar-sticky");
+      }
       toTopBtn.classList.remove("show");
     }
   });

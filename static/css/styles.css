@@ -1,3 +1,4 @@
+@charset "UTF-8";
 body,
 html {
   margin: 0;
@@ -29,6 +30,50 @@ html {
 .navbar-sticky {
   opacity: 0.9;
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Navigation link typography and animated underline — applied globally across all pages */
+.navbar .nav-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  position: relative;
+}
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: width 0.2s ease;
+}
+.navbar .nav-link:hover::after, .navbar .nav-link:focus-visible::after {
+  width: 100%;
+}
+
+/* Social icon links — monochrome white, no background, secondary teal on hover */
+.nav-social-link {
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.nav-social-link:hover, .nav-social-link:focus-visible {
+  color: var(--bs-secondary);
+}
+
+/* Bootstrap's .navbar-dark .navbar-nav .nav-link:hover has specificity 0,0,3,1.
+   Matching that selector here and loading after bootstrap.css wins by cascade order. */
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus-visible {
+  color: rgba(255, 255, 255, 0.9);
 }
 
 /* Back to the top button */
@@ -68,6 +113,7 @@ html {
   background-size: cover;
 }
 
+/* Responsive images and prevent horizontal scroll */
 .header .carousel-item img {
   width: 100%;
   height: 100vh;
@@ -144,7 +190,6 @@ html {
   background-color: #f0f0f0;
 }
 
-
 /* Custom lightbox — mobile-first, Bootstrap 5 breakpoints (md: 768px, lg: 992px) */
 #lightbox {
   display: none;
@@ -155,6 +200,7 @@ html {
   align-items: center;
   justify-content: space-between;
 }
+
 #lb-body {
   flex: 1;
   min-width: 0;
@@ -162,12 +208,14 @@ html {
   flex-direction: column;
   align-items: center;
 }
+
 #lb-img {
   display: block;
   max-width: 100%;
   max-height: 80vh;
   object-fit: contain;
 }
+
 #lb-caption {
   color: #ccc;
   text-align: center;
@@ -175,6 +223,7 @@ html {
   padding: 0 4px;
   font-size: 0.8rem;
 }
+
 /* Shared button reset — min 44×44px touch target on all screen sizes */
 #lb-prev, #lb-next, #lb-close {
   flex-shrink: 0;
@@ -188,21 +237,160 @@ html {
   align-items: center;
   justify-content: center;
 }
-#lb-prev, #lb-next { font-size: 1.5rem; padding: 0 8px; }
-#lb-close { font-size: 2rem; position: absolute; top: 10px; right: 10px; }
+
+#lb-prev, #lb-next {
+  font-size: 1.5rem;
+  padding: 0 8px;
+}
+
+#lb-close {
+  font-size: 2rem;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
 
 /* Tablet (md) */
 @media (min-width: 768px) {
-  #lb-prev, #lb-next { font-size: 2rem; padding: 0 16px; }
-  #lb-close { font-size: 2.2rem; top: 14px; right: 16px; }
-  #lb-caption { font-size: 0.85rem; }
+  #lb-prev, #lb-next {
+    font-size: 2rem;
+    padding: 0 16px;
+  }
+  #lb-close {
+    font-size: 2.2rem;
+    top: 14px;
+    right: 16px;
+  }
+  #lb-caption {
+    font-size: 0.85rem;
+  }
 }
 /* Desktop (lg) */
 @media (min-width: 992px) {
-  #lb-img { max-height: 85vh; }
-  #lb-prev, #lb-next { font-size: 2.5rem; padding: 0 24px; }
-  #lb-close { font-size: 2.5rem; top: 16px; right: 20px; }
-  #lb-caption { font-size: 0.9rem; }
+  #lb-img {
+    max-height: 85vh;
+  }
+  #lb-prev, #lb-next {
+    font-size: 2.5rem;
+    padding: 0 24px;
+  }
+  #lb-close {
+    font-size: 2.5rem;
+    top: 16px;
+    right: 20px;
+  }
+  #lb-caption {
+    font-size: 0.9rem;
+  }
+}
+/* ── Homepage navbar — solid anthracite, sticky, homepage only ──────────────── */
+/* Overrides the global fixed-top position and transparent background.
+   body.page-home is set via the body_class block in index.html only. */
+body.page-home .navbar {
+  position: sticky;
+  top: 0;
+  background-color: #222426;
+  border-bottom: 1px solid #424548;
+}
+
+/* ── Homepage hero — desktop: left text / right image; mobile: stacked ────── */
+/* Scoped entirely to .homepage-hero — no global styles affected */
+.homepage-hero {
+  background-color: #222426;
+  /* Subtract navbar height (55px logo + 2×16px padding = 87px ≈ 5.5rem)
+     so the full page (navbar + hero) fits within 100vh on first load. */
+  min-height: calc(100vh - 5.5rem);
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  overflow: hidden;
+}
+.homepage-hero .hero-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* 4rem top — breathing room only; navbar is in normal flow so no clearing needed */
+  padding: 4rem 4rem 4rem 5rem;
+}
+.homepage-hero .hero-eyebrow {
+  color: #B8BABC;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 2.5rem;
+}
+.homepage-hero .hero-headline {
+  color: #F5F5F3;
+  font-size: clamp(3rem, 5.5vw, 6rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 2.5rem;
+}
+.homepage-hero .hero-subline {
+  color: #B8BABC;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 3rem;
+}
+.homepage-hero .hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  /* Primary (teal) button — subtly lighten on hover (+10 L in HSL) */
+  /* Outline button — fill off-white, anthracite text on hover */
+}
+.homepage-hero .hero-cta .btn {
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.homepage-hero .hero-cta .btn-secondary:hover {
+  background-color: hsl(183, 31%, 44%);
+  border-color: hsl(183, 31%, 44%);
+}
+.homepage-hero .hero-cta .btn-outline-light:hover {
+  background-color: #F5F5F3;
+  border-color: #F5F5F3;
+  color: #222426;
+}
+.homepage-hero .hero-image {
+  overflow: hidden;
+}
+.homepage-hero .hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 768px) {
+  .homepage-hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .homepage-hero .hero-text {
+    order: 1;
+    padding: 2rem 1.5rem;
+  }
+  .homepage-hero .hero-eyebrow {
+    margin: 0 0 1.5rem;
+  }
+  .homepage-hero .hero-headline {
+    margin: 0 0 1.5rem;
+  }
+  .homepage-hero .hero-subline {
+    margin: 0 0 1.5rem;
+  }
+  .homepage-hero .hero-cta {
+    gap: 0.75rem;
+  }
+  .homepage-hero .hero-cta .btn {
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+  }
+  .homepage-hero .hero-image {
+    order: 2;
+    height: 65vw;
+    min-height: 240px;
+  }
 }
 
 #flash-message {
@@ -212,4 +400,99 @@ html {
   padding: 15px;
   border-radius: 5px;
   display: inline-block;
+}
+
+/* Disable animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-link::after {
+    transition: none;
+  }
+  .homepage-hero .hero-cta .btn {
+    transition: none;
+  }
+}
+/* ── Mobile navigation ──────────────────────────────────────────────────────── */
+/* Hamburger ↔ close icon: Bootstrap sets aria-expanded on the button via JS */
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  /* Fixed 44×44px so both icons share identical button dimensions */
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  /* Suppress Bootstrap's mouse-click focus ring; show only for keyboard nav */
+}
+.navbar-toggler:focus {
+  box-shadow: none;
+  outline: none;
+}
+.navbar-toggler:focus-visible {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+.navbar-toggler .nav-icon-close {
+  display: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25rem;
+}
+.navbar-toggler[aria-expanded=true] .nav-icon-open {
+  display: none;
+}
+.navbar-toggler[aria-expanded=true] .nav-icon-close {
+  display: inline-block;
+}
+
+@media (max-width: 991.98px) {
+  /* ~72px closed height: 55px logo + 2×0.5rem padding = 71px */
+  .navbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+  /* 24px inset: aligns logo element edge, nav text, and social icons */
+  .navbar .container {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  /* The logo PNG has 167px (16.7%) of transparent left padding in its 1000px canvas.
+     At the 55px rendered width that is 9.2px of invisible space before the visible mark.
+     Pull the element left by 9px so the mark optically aligns with the 24px inset. */
+  .navbar-brand {
+    margin-left: -9px;
+  }
+  /* 24px breathing room between the logo row and the first menu link */
+  .navbar-collapse {
+    padding-top: 1.5rem;
+  }
+  /* 44px touch target; remove Bootstrap's nav-link horizontal padding so
+     nav text starts at the same 24px inset as the visible logo mark */
+  .navbar-nav .nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  /* Left-align icon within its 44px touch-target container so the visual
+     icon starts at the 24px inset, flush with logo mark and nav text */
+  .nav-social-link {
+    justify-content: flex-start;
+  }
+  /* Social icons — subtle divider above, bottom breathing room */
+  .nav-social-icons {
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    margin-left: 0 !important;
+  }
+}
+/* Below 360px — stack buttons full-width */
+@media (max-width: 359px) {
+  .homepage-hero .hero-cta .btn {
+    width: 100%;
+  }
 }

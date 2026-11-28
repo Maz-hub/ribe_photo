@@ -80,7 +80,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="{{ self.og_image() }}" />
   </head>
-  <body>
+  <body class="{% block body_class %}{% endblock %}">
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
       <div class="container">
@@ -99,15 +99,18 @@
           type="button"
           data-bs-toggle="collapse"
           data-bs-target="#navbarNavDropdown"
+          aria-controls="navbarNavDropdown"
+          aria-label="Toggle navigation"
         >
-          <span class="navbar-toggler-icon"></span>
+          <span class="navbar-toggler-icon nav-icon-open" aria-hidden="true"></span>
+          <i class="fas fa-times nav-icon-close" aria-hidden="true"></i>
         </button>
         <div class="collapse navbar-collapse" id="navbarNavDropdown">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
               <a
                 href="{{ url_for('galleries') }}"
-                class="nav-link fw-semibold text-uppercase {% if request.endpoint == 'galleries' %}active{% endif %}"
+                class="nav-link text-uppercase {% if request.endpoint == 'galleries' %}active{% endif %}"
               >
                 Galleries
               </a>
@@ -115,7 +118,7 @@
             <li class="nav-item">
               <a
                 href="{{ url_for('about') }}"
-                class="nav-link fw-semibold text-uppercase {% if request.endpoint == 'about' %}active{% endif %}"
+                class="nav-link text-uppercase {% if request.endpoint == 'about' %}active{% endif %}"
               >
                 About
               </a>
@@ -123,39 +126,36 @@
             <li class="nav-item">
               <a
                 href="{{ url_for('contact') }}"
-                class="nav-link fw-semibold text-uppercase {% if request.endpoint == 'contact' %}active{% endif %}"
+                class="nav-link text-uppercase {% if request.endpoint == 'contact' %}active{% endif %}"
               >
                 Contact
               </a>
             </li>
           </ul>
           <!-- Social Icons -->
-          <!-- Instagram -->
-          <span class="nav-item">
-            <span class="fa-stack">
-              <a
-                href="https://www.instagram.com/ribe_photo/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-instagram fa-stack-1x text-white"></i>
-              </a>
-            </span>
-          </span>
-          <!-- Behance -->
-          <span class="nav-item">
-            <span class="fa-stack">
-              <a
-                href="https://www.behance.net/andrearibero"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i class="fas fa-circle fa-stack-2x"></i>
-                <i class="fab fa-behance fa-stack-1x text-white"></i>
-              </a>
-            </span>
-          </span>
+          <div class="nav-social-icons d-flex align-items-center ms-2">
+            <a
+              href="https://www.instagram.com/ribe_photo/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-social-link"
+              aria-label="Ribe Photo on Instagram"
+            ><i class="fab fa-instagram" aria-hidden="true"></i></a>
+            <a
+              href="https://www.behance.net/andrearibero"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-social-link"
+              aria-label="Ribe Photo on Behance"
+            ><i class="fab fa-behance" aria-hidden="true"></i></a>
+            <a
+              href="https://www.linkedin.com/company/ribe-photo/posts/?feedView=all"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-social-link"
+              aria-label="Ribe Photo on LinkedIn"
+            ><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+          </div>
         </div>
       </div>
     </nav>
