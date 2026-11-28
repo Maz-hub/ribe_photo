@@ -45,6 +45,15 @@ window.onload = () => {
       gutter: 10,
     });
 
+    // Fallback: recalculate layout when a lazy image finishes loading.
+    // Handles cold visits where window.onload fires before lazy images download.
+    // img.complete is true for already-cached images — skip those, they were counted above.
+    grid.querySelectorAll("img").forEach((img) => {
+      if (!img.complete) {
+        img.addEventListener("load", () => masonryInstance.layout());
+      }
+    });
+
     // Force Masonry to re-layout after window resizing
     window.addEventListener("resize", () => {
       masonryInstance.layout();

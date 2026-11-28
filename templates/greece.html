@@ -55,7 +55,16 @@
         data-lightbox
         data-title="{{ image.title }}"
       >
-        <img src="{{ image.url }}" alt="{{ image.title }}" class="img-fluid" loading="lazy" />
+        <img
+          src="{{ image.url }}"
+          alt="{{ image.title }}"
+          {% if image.width and image.height %}
+          width="{{ image.width }}"
+          height="{{ image.height }}"
+          {% endif %}
+          class="img-fluid"
+          loading="lazy"
+        />
       </a>
     </div>
     {% endfor %}

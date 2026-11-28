@@ -98,8 +98,10 @@ def lake_leman():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in lake_leman_ids
     ]
@@ -164,8 +166,10 @@ def plitvice_national_park_croatia():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in plitvice_national_park_croatia_ids
     ]
@@ -233,8 +237,10 @@ def dubrovnik_croatia():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in dubrovnik_croatia_ids
     ]
@@ -285,8 +291,10 @@ def mountains_autumn():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mountains_autumn_ids
     ]
@@ -327,8 +335,10 @@ def sahara_sands():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in sahara_sands_ids
     ]
@@ -372,8 +382,10 @@ def mushrooms():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mushrooms_ids
     ]
@@ -425,8 +437,10 @@ def mountains_summer():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mountains_summer_ids
     ]
@@ -474,8 +488,10 @@ def mountains_winter():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mountains_winter_ids
     ]
@@ -532,8 +548,10 @@ def greece():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in greece_ids
     ]
