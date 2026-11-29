@@ -1,4 +1,6 @@
 @charset "UTF-8";
+/* Primary page heading — shared by sports portfolio, About, Contact, and future pages.
+   No colour defined: each page applies its own (light: $colour-anthracite, dark: $colour-mineral). */
 body,
 html {
   margin: 0;
@@ -386,9 +388,6 @@ body.page-home {
   ═══════════════════════════════════════════════════════════ */
   /* ═══════════════════════════════════════════════════════════
      ABOUT
-  ═══════════════════════════════════════════════════════════ */
-  /* ═══════════════════════════════════════════════════════════
-     CONTACT
   ═══════════════════════════════════════════════════════════ */
 }
 body.page-home .hp-label {
@@ -983,12 +982,13 @@ body.page-home .hp-about .btn {
     margin-top: 1rem;
   }
 }
-body.page-home .hp-contact {
+
+/* end body.page-home */
+/* ── Shared contact CTA — works on both light and dark pages ─────────────── */
+.cta-contact {
   padding: 3.5rem 0 3rem;
-  /* Tablet — 768px to 1199px */
-  /* Desktop — 1200px and above */
 }
-body.page-home .hp-contact__inner {
+.cta-contact__inner {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 1.5rem;
@@ -997,7 +997,7 @@ body.page-home .hp-contact__inner {
   align-items: flex-start;
   gap: 1.25rem;
 }
-body.page-home .hp-contact__heading {
+.cta-contact__heading {
   color: #222426;
   font-size: clamp(2.5rem, 15.5vw, 6rem);
   font-weight: 800;
@@ -1005,35 +1005,34 @@ body.page-home .hp-contact__heading {
   letter-spacing: -0.02em;
   margin: 0;
 }
-body.page-home .hp-contact .btn {
+.cta-contact .btn {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
-@media (min-width: 768px) and (max-width: 1199px) {
-  body.page-home .hp-contact {
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .cta-contact {
     padding: 5rem 0 3.5rem;
   }
-  body.page-home .hp-contact__heading {
+  .cta-contact__heading {
     font-size: clamp(4rem, 11vw, 9rem);
   }
 }
 @media (min-width: 1200px) {
-  body.page-home .hp-contact {
+  .cta-contact {
     padding: 3.5rem 0 4rem;
   }
-  body.page-home .hp-contact__inner {
+  .cta-contact__inner {
     padding: 0 4rem;
   }
-  body.page-home .hp-contact__heading {
+  .cta-contact__heading {
     font-size: clamp(6.5rem, 8.8vw, 8rem);
   }
-  body.page-home .hp-contact__heading br {
+  .cta-contact__heading br {
     display: none;
   }
 }
 
-/* end body.page-home */
 /* ── Dark theme: sports portfolio, event galleries ──────────────────────────── */
 /* Add body.page-dark via Jinja block body_class on dark-themed pages.          */
 /* Header colours override the light defaults from :root using CSS custom props. */
@@ -1059,6 +1058,18 @@ body.page-dark {
   --nav-logo-filter-s: brightness(0);
   --nav-social-s: #40494B;
   /* ── Buttons on dark pages: outline variant uses mineral-grey ── */
+  /* ── Shared contact CTA heading: inverted on dark background ── */
+  /* ═══════════════════════════════════════════════════════════
+     SPORTS PORTFOLIO — .sp-* components
+  ═══════════════════════════════════════════════════════════ */
+  /* Shared eyebrow for all sports sections */
+  /* Discipline / classification label — same style as eyebrow */
+  /* ── Page title section ── */
+  /* ── Feature section: latest event ── */
+  /* ── Archive: previous events grid ── */
+  /* ── Contact CTA overrides for sports pages ──
+     Thin mineral-grey divider above; ~25% less top padding than global default.
+     The footer's border-top acts as the lower separator — no duplicate line needed. */
 }
 body.page-dark .btn-outline-dark {
   --bs-btn-color: #DDE1DF;
@@ -1069,6 +1080,222 @@ body.page-dark .btn-outline-dark {
   --bs-btn-active-bg: #DDE1DF;
   --bs-btn-active-border-color: #DDE1DF;
   --bs-btn-active-color: #222426;
+}
+body.page-dark .cta-contact__heading {
+  color: #DDE1DF;
+}
+body.page-dark .sp-eyebrow {
+  display: block;
+  color: #40494B;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+  color: rgba(221, 225, 223, 0.6);
+}
+body.page-dark .sp-discipline-label {
+  display: block;
+  color: #B8BABC;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+body.page-dark .sp-title-section {
+  padding: 4rem 0 2rem;
+}
+body.page-dark .sp-title-section__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+@media (min-width: 1200px) {
+  body.page-dark .sp-title-section {
+    padding: 5rem 0 2.5rem;
+  }
+  body.page-dark .sp-title-section__inner {
+    padding: 0 4rem;
+  }
+}
+body.page-dark .sp-page-title {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  line-height: 1.12;
+  color: #DDE1DF;
+}
+@media (min-width: 768px) {
+  body.page-dark .sp-page-title {
+    font-size: clamp(4rem, 7.7vw, 7.7rem);
+    line-height: 1.08;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-dark .sp-page-title {
+    font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+    line-height: 1.08;
+  }
+}
+body.page-dark .sp-feature {
+  padding: 0 0 4rem;
+  /* Tablet */
+  /* Desktop — asymmetric 2/3 image + 1/3 info panel */
+}
+body.page-dark .sp-feature__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+body.page-dark .sp-feature__fig {
+  margin: 0;
+}
+body.page-dark .sp-feature__fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+body.page-dark .sp-feature__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* LATEST PROJECT eyebrow stands out in teal-light */
+}
+body.page-dark .sp-feature__info .sp-eyebrow {
+  color: #9CC9CB;
+}
+body.page-dark .sp-feature__title {
+  color: #DDE1DF;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.75rem;
+}
+body.page-dark .sp-feature__dates {
+  color: #DDE1DF;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  margin: 0 0 0.5rem;
+}
+body.page-dark .sp-feature__location {
+  color: #B8BABC;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0 0 1.5rem;
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.page-dark .sp-feature {
+    padding: 0 0 5rem;
+  }
+  body.page-dark .sp-feature__title {
+    font-size: clamp(4rem, 7.7vw, 7.7rem);
+    line-height: 1;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-dark .sp-feature {
+    padding: 0 0 6rem;
+  }
+  body.page-dark .sp-feature__inner {
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    column-gap: 2rem;
+    align-items: start;
+  }
+  body.page-dark .sp-feature__title {
+    font-size: clamp(2.75rem, 3.8vw, 3.75rem);
+    line-height: 1.1;
+  }
+}
+body.page-dark .sp-archive {
+  padding: 2rem 0 5rem;
+  border-top: 1px solid rgba(221, 225, 223, 0.15);
+  /* Tablet — 2 columns */
+  /* Desktop — 3 columns */
+}
+body.page-dark .sp-archive__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+body.page-dark .sp-archive__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+body.page-dark .sp-archive__link {
+  text-decoration: none;
+  display: block;
+}
+body.page-dark .sp-archive__link:hover .sp-archive__fig img, body.page-dark .sp-archive__link:focus-visible .sp-archive__fig img {
+  opacity: 0.85;
+}
+body.page-dark .sp-archive__link:hover .sp-archive__title, body.page-dark .sp-archive__link:focus-visible .sp-archive__title {
+  color: #9CC9CB;
+}
+body.page-dark .sp-archive__fig {
+  margin: 0 0 1rem;
+}
+body.page-dark .sp-archive__fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: opacity 250ms ease;
+}
+body.page-dark .sp-archive__title {
+  color: #DDE1DF;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.25rem;
+  transition: color 250ms ease;
+}
+body.page-dark .sp-archive__dates {
+  color: rgba(221, 225, 223, 0.6);
+  font-size: 0.875rem;
+  margin: 0;
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.page-dark .sp-archive {
+    padding: 3rem 0 6rem;
+  }
+  body.page-dark .sp-archive__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-dark .sp-archive {
+    padding: 3rem 0 6rem;
+  }
+  body.page-dark .sp-archive__inner {
+    padding: 0 4rem;
+  }
+  body.page-dark .sp-archive__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+body.page-dark .cta-contact {
+  border-top: 1px solid rgba(221, 225, 223, 0.15);
+  padding-top: 2.5rem;
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  body.page-dark .cta-contact {
+    padding-top: 3.75rem;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-dark .cta-contact {
+    padding-top: 2.5rem;
+  }
 }
 
 /* end body.page-dark */

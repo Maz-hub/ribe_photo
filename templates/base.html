@@ -117,8 +117,8 @@
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
               <a
-                href="{{ url_for('index') }}#sports-section"
-                class="nav-link nav-link-sports text-uppercase {% if request.endpoint in ['sports'] %}active{% endif %}"
+                href="{{ url_for('sports') }}"
+                class="nav-link nav-link-sports text-uppercase {% if request.endpoint in ['sports', 'sports_event'] %}active{% endif %}"
               >
                 Sports
               </a>

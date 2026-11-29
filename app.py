@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request, Response
+from flask import Flask, render_template, request, Response, abort
 from cloudinary.utils import cloudinary_url
 import cloudinary
 import cloudinary.api  # required: `import cloudinary` alone does not load submodules
@@ -24,6 +24,50 @@ cloudinary.config(
     api_secret=os.getenv("CLOUDINARY_API_SECRET"),
     secure=True
 )
+
+SPORTS_EVENTS = [
+    {
+        "slug": "3-jours-daigle-2026",
+        "title": "3 Jours d'Aigle",
+        "sport": "Track cycling",
+        "classification": "UCI Class 1",
+        "start_date": "2026-09-24",
+        "end_date": "2026-09-26",
+        "date_display": "24–26 September 2026",
+        "venue": "UCI World Cycling Centre",
+        "city": "Aigle",
+        "country": "Switzerland",
+        "cloudinary_id": "_R5A0220_aodh3h",
+        "alt_text": "3 Jours d'Aigle 2026 — track cycling at UCI World Cycling Centre, Aigle",
+        "published": True,
+    },
+]
+
+
+def _render_event(event):
+    return {**event, "feature_url": cloudinary_url(event["cloudinary_id"])[0]}
+
+
+@app.route("/sports")
+def sports():
+    published = sorted(
+        [e for e in SPORTS_EVENTS if e["published"]],
+        key=lambda e: e["start_date"],
+        reverse=True,
+    )
+    latest = _render_event(published[0]) if published else None
+    previous = [_render_event(e) for e in published[1:]]
+    return render_template("sports.html", latest_event=latest, previous_events=previous)
+
+
+@app.route("/sports/<slug>")
+def sports_event(slug):
+    published = {e["slug"]: e for e in SPORTS_EVENTS if e["published"]}
+    event = published.get(slug)
+    if event is None:
+        abort(404)
+    return render_template("sports_event.html", event=_render_event(event))
+
 
 @app.route('/')
 def index():
@@ -685,6 +729,7 @@ def sitemap_xml():
     base = "https://ribe.photo"
     pages = [
         "/",
+        "/sports",
         "/galleries",
         "/mountains_summer",
         "/mountains_autumn",
@@ -697,7 +742,7 @@ def sitemap_xml():
         "/plitvice_national_park_croatia",
         "/about",
         "/contact",
-    ]
+    ] + [f"/sports/{e['slug']}" for e in SPORTS_EVENTS if e["published"]]
     urls = "\n".join(
         f"  <url><loc>{base}{page}</loc></url>" for page in pages
     )

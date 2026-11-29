@@ -61,14 +61,15 @@ All text uses **Poppins** (Google Fonts, weights 400 / 500 / 700 / 800 / 900).
 
 ### Mixins (`scss/styles.scss`)
 
-| Mixin               | Use                                              |
-|---------------------|--------------------------------------------------|
-| `heading-mobile`    | Section headings at mobile (< 768px)             |
-| `heading-tablet`    | Section headings at tablet (768–1199px)          |
-| `heading-desktop`   | Section headings at desktop (≥1200px)            |
-| `eyebrow`           | Section eyebrow / label (SPORTS PHOTOGRAPHY etc) |
-| `figcaption-style`  | Photo captions under images                      |
-| `body-text`         | Paragraph body copy                              |
+| Mixin               | Use                                                              |
+|---------------------|------------------------------------------------------------------|
+| `heading-mobile`    | Section headings at mobile (< 768px)                             |
+| `heading-tablet`    | Section headings at tablet (768–1199px)                          |
+| `heading-desktop`   | Section headings at desktop (≥1200px)                            |
+| `page-heading`      | Primary page heading — sports, About, Contact and future pages   |
+| `eyebrow`           | Section eyebrow / label                                          |
+| `figcaption-style`  | Photo captions under images                                      |
+| `body-text`         | Paragraph body copy                                              |
 
 ### Canonical values (do not deviate)
 
@@ -79,10 +80,15 @@ All text uses **Poppins** (Google Fonts, weights 400 / 500 / 700 / 800 / 900).
 | Section heading    | `clamp(2.5rem, 12.1vw, 4rem)` mob  | 800    | 1.08        | −0.02em        |
 |                    | `clamp(4rem, 7.7vw, 7.7rem)` tab   | 800    | 1.0         |                |
 |                    | `clamp(4.75rem, 8.2vw, 8.2rem)` dk | 800    | 1.0         |                |
+| **Page heading**   | `clamp(2.5rem, 12.1vw, 4rem)` mob  | 800    | **1.12**    | −0.02em        |
+| (via `page-heading` mixin) | `clamp(4rem, 7.7vw, 7.7rem)` tab | 800 | **1.08** |                |
+|                    | `clamp(4.75rem, 8.2vw, 8.2rem)` dk | 800    | **1.08**    |                |
 | Eyebrow / label    | `0.7rem`                           | 500    | —           | 0.25em         |
 | Figcaption         | `0.7rem`                           | 500    | —           | 0.2em          |
 | Nav links          | `0.875rem`                         | 500    | —           | 0.05em         |
 | Body copy          | `1rem`                             | 400    | 1.7         | —              |
+
+The **page-heading** mixin uses slightly larger line-heights (1.12 / 1.08) compared to section headings (1.08 / 1.0) to prevent descenders/ascenders touching when the title wraps onto two lines. No colour is defined in the mixin — apply `color: $colour-anthracite` on light pages and `color: $colour-mineral` on dark pages.
 
 ---
 
@@ -171,7 +177,7 @@ Determined in `base.html` via `request.endpoint`. Use Bootstrap's `.active` clas
 
 | Nav item | Active when `request.endpoint` is…                                                                                       |
 |----------|--------------------------------------------------------------------------------------------------------------------------|
-| SPORTS   | `'sports'` — placeholder for future sports routes; no pages match yet                                                   |
+| SPORTS   | `'sports'`, `'sports_event'`                                                                                             |
 | NATURE   | `'galleries'`, `'lake_leman'`, `'plitvice_national_park_croatia'`, `'dubrovnik_croatia'`, `'mountains_autumn'`, `'sahara_sands'`, `'mushrooms'`, `'mountains_summer'`, `'mountains_winter'`, `'greece'` |
 | ABOUT    | `'about'`                                                                                                                |
 | CONTACT  | `'contact'`                                                                                                              |
@@ -236,6 +242,76 @@ The following have been removed and must not be re-introduced:
 - Page-scoped `.navbar-dark .navbar-nav .nav-link` colour rules inside `body.page-home` or `body.page-dark`
 - Hardcoded `rgba(255,255,255,*)` values in mobile nav toggler / social border
 - `isThemedPage` check in `script.js` and legacy `bg-dark`/`navbar-sticky` JS toggles
+
+---
+
+## Shared Contact CTA
+
+Extracted as `templates/partials/contact_cta.html` and used on both the homepage and sports pages.
+
+CSS class: `.cta-contact` (global, not scoped to any page class).
+
+Heading colour: `$colour-anthracite` by default; `$colour-mineral` inside `body.page-dark`.
+
+| Breakpoint  | Padding (global)         | Padding (sports `body.page-dark`) | Heading size                    |
+|-------------|--------------------------|------------------------------------|---------------------------------|
+| Mobile      | 3.5rem top / 3rem bot    | 2.5rem top / 3rem bot              | `clamp(2.5rem, 15.5vw, 6rem)` |
+| Tablet      | 5rem top / 3.5rem bot    | 3.75rem top / 3.5rem bot           | `clamp(4rem, 11vw, 9rem)`      |
+| Desktop     | 3.5rem top / 4rem bot    | 2.5rem top / 4rem bot              | `clamp(6.5rem, 8.8vw, 8rem)`  |
+
+On `body.page-dark` a thin mineral-grey `border-top: 1px solid rgba(221, 225, 223, 0.15)` is applied above the section. The footer's existing `border-top` acts as the lower separator — no duplicate line is added.
+
+---
+
+## Sports Portfolio
+
+Routes: `/sports` (index) · `/sports/<slug>` (event detail)  
+Template theme: `body.page-dark` on all sports pages.  
+Event data: `SPORTS_EVENTS` list in `app.py` — slug, title, sport, classification, start/end dates, date_display, venue, city, country, cloudinary_id, alt_text, published.  
+Events are sorted newest-to-oldest by `start_date`; unpublished events are excluded.
+
+### Typography on dark pages
+
+Page heading uses the `page-heading` mixin with `color: $colour-mineral`.
+
+| Element                        | Colour token                            |
+|--------------------------------|-----------------------------------------|
+| Page h1 (`sp-page-title`)      | `$colour-mineral`                       |
+| Event title (`sp-feature__title`) | `$colour-mineral`                    |
+| "LATEST PROJECT" eyebrow       | `$colour-teal-light` (contextual rule)  |
+| Discipline / classification    | `$colour-footer-text` (#B8BABC)         |
+| Dates                          | `$colour-mineral`                       |
+| Venue / location               | `$colour-footer-text` (#B8BABC)         |
+| Other eyebrows (PREVIOUS EVENTS) | `rgba(221, 225, 223, 0.6)`            |
+
+### SCSS class prefix: `.sp-*`
+
+All sports page styles are scoped inside `body.page-dark {}`.
+
+| Class                  | Purpose                                             |
+|------------------------|-----------------------------------------------------|
+| `.sp-eyebrow`          | Section eyebrow (LATEST PROJECT, PREVIOUS EVENTS)   |
+| `.sp-discipline-label` | Event discipline / classification label             |
+| `.sp-title-section`    | Page heading wrapper                                |
+| `.sp-page-title`       | Main page h1 (Sports photography / event name)      |
+| `.sp-feature`          | Latest-event feature section                        |
+| `.sp-feature__fig`     | Feature image (2/3 width on desktop)                |
+| `.sp-feature__info`    | Info panel (1/3 width on desktop)                   |
+| `.sp-feature__title`   | Event title inside info panel                       |
+| `.sp-archive`          | Previous-events grid (hidden when only 1 event)     |
+| `.sp-archive__grid`    | 1-col mobile / 2-col tablet / 3-col desktop         |
+
+### Feature section layout
+
+| Breakpoint | Layout                                                      |
+|------------|-------------------------------------------------------------|
+| Mobile     | Column: image above, info below                             |
+| Tablet     | Column: image above, info below                             |
+| Desktop    | Grid 2fr + 1fr, `column-gap: 2rem`, info top-aligned (`align-items: start`) |
+
+### Archive grid visibility
+
+The archive section is wrapped in `{% if previous_events %}` in the template — it only renders when there are 2+ published events. With a single event, no archive section appears.
 
 ---
 

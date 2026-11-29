@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block body_class %}page-dark{% endblock %}
+
+{% block title %}Ribe Photo | {{ event.title }}{% endblock %}
+{% block meta_description %}{{ event.title }} — {{ event.sport }}, {{ event.date_display }}. {{ event.venue }}, {{ event.city }}, {{ event.country }}. Photography by Andrea Ribero.{% endblock %}
+{% block og_image %}{{ event.feature_url }}{% endblock %}
+
+{% block content %}
+
+<!-- ── Event title ────────────────────────────────────────────────────────── -->
+<section class="sp-title-section">
+  <div class="sp-title-section__inner">
+    <p class="sp-eyebrow">{{ event.sport }} · {{ event.classification }}</p>
+    <h1 class="sp-page-title">{{ event.title }}</h1>
+  </div>
+</section>
+
+<!-- ── Event feature image + info ────────────────────────────────────────── -->
+<section class="sp-feature">
+  <div class="sp-feature__inner">
+    <figure class="sp-feature__fig">
+      <img
+        src="{{ event.feature_url }}"
+        alt="{{ event.alt_text }}"
+        loading="eager"
+      />
+    </figure>
+    <div class="sp-feature__info">
+      <p class="sp-discipline-label">{{ event.sport }} · {{ event.classification }}</p>
+      <p class="sp-feature__dates">{{ event.date_display }}</p>
+      <p class="sp-feature__location">{{ event.venue }}<br/>{{ event.city }}, {{ event.country }}</p>
+      <a href="{{ url_for('sports') }}" class="btn btn-outline-dark">← All sports events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Contact CTA ────────────────────────────────────────────────────────── -->
+{% include 'partials/contact_cta.html' %}
+
+{% endblock %}

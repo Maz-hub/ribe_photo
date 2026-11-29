@@ -17,9 +17,7 @@ hero_image_url }}{% endblock %} {% block content %}
       </p>
       <div class="hp-hero__cta">
         <a
-          href="https://www.behance.net/andrearibero"
-          target="_blank"
-          rel="noopener noreferrer"
+          href="{{ url_for('sports') }}"
           class="btn btn-secondary"
           >Explore my work</a
         >
@@ -64,9 +62,7 @@ hero_image_url }}{% endblock %} {% block content %}
         </figure>
         <div class="hp-sports__cta">
           <a
-            href="https://www.behance.net/andrearibero"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="{{ url_for('sports') }}"
             class="btn btn-secondary"
             >Explore sports photography</a
           >
@@ -152,13 +148,6 @@ hero_image_url }}{% endblock %} {% block content %}
 </section>
 
 <!-- ── Contact ───────────────────────────────────────────────────────────── -->
-<section class="hp-contact">
-  <div class="hp-contact__inner">
-    <h2 class="hp-contact__heading">Let's work <br />together</h2>
-    <a href="{{ url_for('contact') }}" class="btn btn-secondary"
-      >Get in touch</a
-    >
-  </div>
-</section>
+{% include 'partials/contact_cta.html' %}
 
 {% endblock %}
