@@ -76,6 +76,20 @@ html {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* SPORTS nav link — lighter muted teal; one extra class raises specificity above the
+   white hover rule above (0,0,4,1 beats 0,0,3,1) so the colour holds on hover too */
+.navbar .nav-link.nav-link-sports {
+  color: #9CC9CB;
+}
+.navbar .nav-link.nav-link-sports::after {
+  background-color: rgba(156, 201, 203, 0.9);
+}
+
+.navbar-dark .navbar-nav .nav-link.nav-link-sports:hover,
+.navbar-dark .navbar-nav .nav-link.nav-link-sports:focus-visible {
+  color: #9CC9CB;
+}
+
 /* Back to the top button */
 .to-top-btn {
   position: fixed;
@@ -158,36 +172,33 @@ html {
   }
 }
 
-.masonry-grid {
-  display: flex;
-  flex-wrap: wrap;
-  margin-left: -5px;
-  margin-right: -5px;
-}
-
-.gallery-item {
-  margin-bottom: 10px;
-  padding: 5px;
-  box-sizing: border-box;
-  width: calc(33.333% - 10px);
+.gallery-grid {
+  column-count: 3;
+  column-gap: 10px;
+  margin-bottom: 64px;
 }
 @media (max-width: 992px) {
-  .gallery-item {
-    width: calc(50% - 10px);
+  .gallery-grid {
+    column-count: 2;
+    margin-bottom: 48px;
   }
 }
 @media (max-width: 576px) {
-  .gallery-item {
-    width: calc(100% - 10px);
+  .gallery-grid {
+    column-count: 1;
+    margin-bottom: 32px;
   }
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 10px;
 }
 .gallery-item img {
   width: 100%;
   height: auto;
   display: block;
   border-radius: 5px;
-  object-fit: contain;
-  background-color: #f0f0f0;
 }
 
 /* Custom lightbox — mobile-first, Bootstrap 5 breakpoints (md: 768px, lg: 992px) */
@@ -399,6 +410,7 @@ body.page-home .navbar {
   background-color: #222426;
   border-top: 1px solid #424548;
   padding: 5rem 0;
+  scroll-margin-top: 72px;
   /* Desktop: min-width 992px — constrain and right-align intro text */
   /* Tablet: 576px–991.98px — stacked header; Perspective spans full first row */
   /* Mobile: below 576px — stacked single column, portrait at 70% */
@@ -728,6 +740,75 @@ body.page-home .navbar {
   }
 }
 
+/* ── Homepage contact CTA section ───────────────────────────────────────── */
+/* Scoped entirely to .contact-cta-section — no global styles affected */
+.contact-cta-section {
+  background-color: #1B1D1F;
+  border-top: 1px solid #424548;
+  padding: 6rem 0;
+  /* Desktop: wider inner padding */
+  /* Mobile: below 576px — left-align content and CTA */
+}
+.contact-cta-section .contact-cta-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  text-align: center;
+}
+.contact-cta-section .contact-cta-eyebrow {
+  color: #B8BABC;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+.contact-cta-section .contact-cta-heading {
+  color: #F5F5F3;
+  font-size: clamp(2rem, 3vw, 3rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 1.5rem;
+}
+.contact-cta-section .contact-cta-intro {
+  color: #B8BABC;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 50ch;
+  margin: 0 auto 2.5rem;
+}
+.contact-cta-section .contact-cta-btn .btn {
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.contact-cta-section .contact-cta-btn .btn-secondary:hover {
+  background-color: hsl(183, 31%, 44%);
+  border-color: hsl(183, 31%, 44%);
+}
+@media (min-width: 992px) {
+  .contact-cta-section .contact-cta-inner {
+    padding: 0 4rem;
+  }
+}
+@media (max-width: 575.98px) {
+  .contact-cta-section {
+    padding: 3rem 0;
+  }
+  .contact-cta-section .contact-cta-inner {
+    text-align: left;
+  }
+  .contact-cta-section .contact-cta-intro {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .contact-cta-section .contact-cta-btn .btn {
+    min-height: 44px;
+    padding: 0.5rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
 #flash-message {
   margin-bottom: 20px;
   max-width: 100%;
@@ -829,5 +910,40 @@ body.page-home .navbar {
 @media (max-width: 359px) {
   .homepage-hero .hero-cta .btn {
     width: 100%;
+  }
+}
+/* ── Shared site footer ──────────────────────────────────────────────────── */
+.site-footer {
+  background-color: #222426;
+  border-top: 1px solid #424548;
+  padding: 1.5rem 0;
+  color: #B8BABC;
+  font-size: 0.875rem;
+}
+.site-footer .footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.site-footer .footer-link {
+  color: #B8BABC;
+  text-decoration: none;
+}
+.site-footer .footer-link:hover, .site-footer .footer-link:focus-visible {
+  text-decoration: underline;
+}
+.site-footer .footer-link--accent {
+  color: #F5F5F3;
+  font-weight: 500;
+}
+.site-footer .footer-link--accent:hover, .site-footer .footer-link--accent:focus-visible {
+  color: #F5F5F3;
+}
+@media (max-width: 575.98px) {
+  .site-footer .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
   }
 }

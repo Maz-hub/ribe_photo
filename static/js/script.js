@@ -41,32 +41,23 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 // run when DOM is loaded / Event Listeners
 document.addEventListener("DOMContentLoaded", userScroll);
-document.querySelector("#to-top").addEventListener("click", scrollToTop);
 
-// MASONRY
-window.onload = () => {
-  const grid = document.querySelector(".masonry-grid");
-  if (grid) {
-    const masonryInstance = new Masonry(grid, {
-      itemSelector: ".gallery-item",
-      gutter: 10,
-    });
-
-    // Fallback: recalculate layout when a lazy image finishes loading.
-    // Handles cold visits where window.onload fires before lazy images download.
-    // img.complete is true for already-cached images — skip those, they were counted above.
-    grid.querySelectorAll("img").forEach((img) => {
-      if (!img.complete) {
-        img.addEventListener("load", () => masonryInstance.layout());
+// Close mobile navbar when any nav link is clicked.
+// Handles in-page anchor links (e.g. SPORTS) that would otherwise leave the
+// menu open because no full page navigation occurs.
+document.addEventListener("DOMContentLoaded", () => {
+  const navbarCollapse = document.getElementById("navbarNavDropdown");
+  document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (navbarCollapse.classList.contains("show")) {
+        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (bsCollapse) bsCollapse.hide();
       }
     });
+  });
+});
+document.querySelector("#to-top").addEventListener("click", scrollToTop);
 
-    // Force Masonry to re-layout after window resizing
-    window.addEventListener("resize", () => {
-      masonryInstance.layout();
-    });
-  }
-};
 
 // LIGHTBOX
 (function () {

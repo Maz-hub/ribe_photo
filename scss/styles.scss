@@ -80,6 +80,21 @@ html {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* SPORTS nav link — lighter muted teal; one extra class raises specificity above the
+   white hover rule above (0,0,4,1 beats 0,0,3,1) so the colour holds on hover too */
+.navbar .nav-link.nav-link-sports {
+  color: #9CC9CB;
+
+  &::after {
+    background-color: rgba(156, 201, 203, 0.9);
+  }
+}
+
+.navbar-dark .navbar-nav .nav-link.nav-link-sports:hover,
+.navbar-dark .navbar-nav .nav-link.nav-link-sports:focus-visible {
+  color: #9CC9CB;
+}
+
 /* Back to the top button */
 .to-top-btn {
   position: fixed;
@@ -166,38 +181,31 @@ html {
 }
 
 // GALLERIES - PROJECTS
-.masonry-grid {
-  display: flex;
-  flex-wrap: wrap;
-  margin-left: -5px;
-  margin-right: -5px;
-}
-
-.gallery-item {
-  margin-bottom: 10px;
-  padding: 5px;
-  box-sizing: border-box;
-
-  // Desktop: 3 columns
-  width: calc(33.333% - 10px);
+.gallery-grid {
+  column-count: 3;
+  column-gap: 10px;
+  margin-bottom: 64px;
 
   @media (max-width: 992px) {
-    // Tablet: 2 columns
-    width: calc(50% - 10px);
+    column-count: 2;
+    margin-bottom: 48px;
   }
 
   @media (max-width: 576px) {
-    // Mobile: 1 column
-    width: calc(100% - 10px);
+    column-count: 1;
+    margin-bottom: 32px;
   }
+}
+
+.gallery-item {
+  break-inside: avoid;
+  margin-bottom: 10px;
 
   img {
     width: 100%;
     height: auto;
     display: block;
     border-radius: 5px;
-    object-fit: contain;
-    background-color: #f0f0f0;
   }
 }
 
@@ -401,6 +409,7 @@ body.page-home {
   background-color: #222426;
   border-top: 1px solid #424548;
   padding: 5rem 0;
+  scroll-margin-top: 72px;
 
   .sports-inner {
     max-width: 1400px;
@@ -769,6 +778,86 @@ body.page-home {
   }
 }
 
+/* ── Homepage contact CTA section ───────────────────────────────────────── */
+/* Scoped entirely to .contact-cta-section — no global styles affected */
+.contact-cta-section {
+  background-color: #1B1D1F;
+  border-top: 1px solid #424548;
+  padding: 6rem 0;
+
+  .contact-cta-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .contact-cta-eyebrow {
+    color: #B8BABC;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin: 0 0 1.25rem;
+  }
+
+  .contact-cta-heading {
+    color: #F5F5F3;
+    font-size: clamp(2rem, 3vw, 3rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+  }
+
+  .contact-cta-intro {
+    color: #B8BABC;
+    font-size: 1rem;
+    line-height: 1.7;
+    max-width: 50ch;
+    margin: 0 auto 2.5rem;
+  }
+
+  .contact-cta-btn {
+    .btn {
+      border-radius: 4px;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: hsl(183, 31%, 44%);
+      border-color: hsl(183, 31%, 44%);
+    }
+  }
+
+  /* Desktop: wider inner padding */
+  @media (min-width: 992px) {
+    .contact-cta-inner {
+      padding: 0 4rem;
+    }
+  }
+
+  /* Mobile: below 576px — left-align content and CTA */
+  @media (max-width: 575.98px) {
+    padding: 3rem 0;
+
+    .contact-cta-inner {
+      text-align: left;
+    }
+
+    .contact-cta-intro {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .contact-cta-btn .btn {
+      min-height: 44px;
+      padding: 0.5rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+    }
+  }
+}
+
 #flash-message {
   margin-bottom: 20px;
   max-width: 100%;
@@ -882,5 +971,49 @@ body.page-home {
 @media (max-width: 359px) {
   .homepage-hero .hero-cta .btn {
     width: 100%;
+  }
+}
+
+/* ── Shared site footer ──────────────────────────────────────────────────── */
+.site-footer {
+  background-color: #222426;
+  border-top: 1px solid #424548;
+  padding: 1.5rem 0;
+  color: #B8BABC;
+  font-size: 0.875rem;
+
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .footer-link {
+    color: #B8BABC;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+
+    &--accent {
+      color: #F5F5F3;
+      font-weight: 500;
+
+      &:hover,
+      &:focus-visible {
+        color: #F5F5F3;
+      }
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
   }
 }

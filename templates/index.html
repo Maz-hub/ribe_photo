@@ -39,7 +39,7 @@ hero_image_url }}{% endblock %} {% block content %}
   </div>
 </section>
 
-<section class="sports-section">
+<section id="sports-section" class="sports-section">
   <div class="sports-inner">
 
     <header class="sports-header">
@@ -123,6 +123,17 @@ hero_image_url }}{% endblock %} {% block content %}
       />
     </figure>
 
+  </div>
+</section>
+
+<section class="contact-cta-section">
+  <div class="contact-cta-inner">
+    <p class="contact-cta-eyebrow">CONTACT</p>
+    <h2 class="contact-cta-heading">Let's work together</h2>
+    <p class="contact-cta-intro">I'm available for sports events, competitions, editorial collaborations and photography assignments.</p>
+    <div class="contact-cta-btn">
+      <a href="{{ url_for('contact') }}" class="btn btn-secondary">Get in touch</a>
+    </div>
   </div>
 </section>
 {% endblock %}
