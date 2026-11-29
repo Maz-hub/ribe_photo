@@ -1,3 +1,94 @@
+// ═══════════════════════════════════════════════════════════════════════════
+// DESIGN SYSTEM TOKENS — consult DESIGN_SYSTEM.md before adding new values
+// ═══════════════════════════════════════════════════════════════════════════
+
+// --- Brand colours ---
+$colour-mineral:       #DDE1DF;   // light theme background
+$colour-anthracite:    #222426;   // dark theme background / headings
+$colour-teal:          #396B6E;   // primary CTA
+$colour-teal-hover:    #2d5557;   // CTA hover
+$colour-teal-light:    #9CC9CB;   // sports nav accent
+$colour-text-muted:    #40494B;   // body text on light
+$colour-footer-text:   #B8BABC;   // footer copy
+$colour-footer-accent: #F5F5F3;   // footer accent link
+$colour-footer-border: #424548;   // footer top border
+
+// --- Breakpoints ---
+$bp-tablet:     768px;
+$bp-desktop:    1200px;
+$bp-mobile-max: 767.98px;
+$bp-tablet-max: 1199.98px;
+$bp-nav-max:    991.98px;
+
+// --- Container ---
+$container-max:      1400px;
+$container-pad-mob:  1.5rem;
+$container-pad-desk: 4rem;
+
+// --- Transitions ---
+// Navbar scroll-inversion threshold is 72px; consumed by script.js
+$transition-fast:    250ms ease;
+$transition-medium:  all 250ms ease;
+
+// ═══════════════════════════════════════════════════════════════════════════
+// TYPOGRAPHY MIXINS — apply per component; do not add new hardcoded values
+// ═══════════════════════════════════════════════════════════════════════════
+
+@mixin heading-base {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: $colour-anthracite;
+  margin: 0;
+}
+
+@mixin heading-mobile {
+  @include heading-base;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  line-height: 1.08;
+}
+
+@mixin heading-tablet {
+  font-size: clamp(4rem, 7.7vw, 7.7rem);
+  line-height: 1.0;
+}
+
+@mixin heading-desktop {
+  font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+  line-height: 1.0;
+}
+
+@mixin eyebrow {
+  display: block;
+  color: $colour-text-muted;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+
+@mixin figcaption-style {
+  color: $colour-text-muted;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+@mixin body-text {
+  color: $colour-text-muted;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+@mixin container-inner {
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0 $container-pad-mob;
+}
+
+// ═══════════════════════════════════════════════════════════════════════════
+
 body,
 html {
   margin: 0;
@@ -16,27 +107,65 @@ html {
   text-align: justify;
 }
 
-/* Navbar styles */
-.navbar .btn-outline-light:hover {
-  color: var(--bs-dark);
+/* ══════════════════════════════════════════════════════════════════════════════
+   GLOBAL HEADER — single implementation shared by all pages.
+   Two themes: light (default, :root) and dark (body.page-dark).
+   Scroll inversion at ≥1200px redefines tokens on .navbar.is-scrolled;
+   descendant rules pick up new values via CSS custom property inheritance.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+/* Light header custom properties — default for every page without body.page-dark.
+   Scrolled-state companions (--nav-*-s) are applied by .navbar.is-scrolled below. */
+:root {
+  --nav-bg:              #{$colour-mineral};
+  --nav-border:          rgba(34, 36, 38, 0.1);
+  --nav-link:            #{$colour-anthracite};
+  --nav-accent:          #{$colour-teal};
+  --nav-logo-filter:     brightness(0);
+  --nav-social:          #{$colour-text-muted};
+  --nav-toggler-border:  rgba(34, 36, 38, 0.2);
+  --nav-toggler-icon:    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2834%2C 34%2C 34%2C 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --nav-close:           #{$colour-anthracite};
+  --nav-collapse-bg:     #{$colour-mineral};
+  --nav-collapse-border: rgba(34, 36, 38, 0.15);
+  /* Scrolled-state companion values */
+  --nav-bg-s:            #{$colour-anthracite};
+  --nav-border-s:        rgba(221, 225, 223, 0.1);
+  --nav-link-s:          #{$colour-mineral};
+  --nav-accent-s:        #{$colour-teal-light};
+  --nav-logo-filter-s:   none;
+  --nav-social-s:        #{$colour-mineral};
 }
 
+/* Structural */
 .navbar {
-  background-color: rgba(0, 0, 0, 0.3);
-  transition: all 0.5s ease-in-out;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background-color $transition-fast, border-color $transition-fast;
 }
 
-.navbar-sticky {
-  opacity: 0.9;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+.navbar-brand img {
+  filter: var(--nav-logo-filter);
+  transition: filter $transition-fast;
 }
 
-/* Navigation link typography and animated underline — applied globally across all pages */
+/* Nav link typography */
 .navbar .nav-link {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   position: relative;
+  transition: color $transition-fast;
+}
+
+/* Nav link colours and animated underline.
+   Specificity (0,0,4,0) beats Bootstrap's .navbar-dark .navbar-nav .nav-link (0,0,3,0).
+   Colour and underline colour are driven by --nav-link / --nav-accent. */
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--nav-link);
 
   &::after {
     content: '';
@@ -45,19 +174,27 @@ html {
     left: 0;
     width: 0;
     height: 2px;
-    background-color: rgba(255, 255, 255, 0.9);
-    transition: width 0.2s ease;
+    background-color: var(--nav-accent);
+    transition: width 0.2s ease, background-color $transition-fast;
   }
 
-  &:hover::after,
-  &:focus-visible::after {
-    width: 100%;
+  &:hover,
+  &:focus-visible {
+    color: var(--nav-accent);
+
+    &::after { width: 100%; }
+  }
+
+  &.active {
+    color: var(--nav-accent);
+
+    &::after { width: 100%; }
   }
 }
 
-/* Social icon links — monochrome white, no background, secondary teal on hover */
+/* Social icons */
 .nav-social-link {
-  color: #fff;
+  color: var(--nav-social);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -65,34 +202,28 @@ html {
   min-height: 44px;
   font-size: 1rem;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color $transition-fast;
 
   &:hover,
   &:focus-visible {
-    color: var(--bs-secondary);
+    color: var(--nav-accent);
   }
 }
 
-/* Bootstrap's .navbar-dark .navbar-nav .nav-link:hover has specificity 0,0,3,1.
-   Matching that selector here and loading after bootstrap.css wins by cascade order. */
-.navbar-dark .navbar-nav .nav-link:hover,
-.navbar-dark .navbar-nav .nav-link:focus-visible {
-  color: rgba(255, 255, 255, 0.9);
-}
+/* Scroll inversion — desktop ≥1200px only.
+   Redefine CSS tokens on .navbar.is-scrolled: descendant rules read the new
+   values via CSS custom property inheritance — no nested selectors required. */
+@media (min-width: $bp-desktop) {
+  .navbar.is-scrolled {
+    background-color: var(--nav-bg-s);
+    border-bottom-color: var(--nav-border-s);
 
-/* SPORTS nav link — lighter muted teal; one extra class raises specificity above the
-   white hover rule above (0,0,4,1 beats 0,0,3,1) so the colour holds on hover too */
-.navbar .nav-link.nav-link-sports {
-  color: #9CC9CB;
+    --nav-link:   var(--nav-link-s);
+    --nav-accent: var(--nav-accent-s);
+    --nav-social: var(--nav-social-s);
 
-  &::after {
-    background-color: rgba(156, 201, 203, 0.9);
+    .navbar-brand img { filter: var(--nav-logo-filter-s); }
   }
-}
-
-.navbar-dark .navbar-nav .nav-link.nav-link-sports:hover,
-.navbar-dark .navbar-nav .nav-link.nav-link-sports:focus-visible {
-  color: #9CC9CB;
 }
 
 /* Back to the top button */
@@ -275,588 +406,743 @@ html {
   #lb-caption { font-size: 0.9rem; }
 }
 
-/* ── Homepage navbar — solid anthracite, sticky, homepage only ──────────────── */
-/* Overrides the global fixed-top position and transparent background.
-   body.page-home is set via the body_class block in index.html only. */
+/* ── Global buttons: Ribe Photo design system ───────────────────────────────── */
+/* Square edges (4px) and 44px min-height apply site-wide for accessibility.   */
+.btn {
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 0.6rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color $transition-fast, border-color $transition-fast, color $transition-fast;
+}
+
+/* Primary CTA: brand teal */
+.btn-secondary {
+  background-color: $colour-teal;
+  border-color: $colour-teal;
+  color: #fff;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $colour-teal-hover;
+    border-color: $colour-teal-hover;
+    color: #fff;
+  }
+}
+
+/* Outline: anthracite border, mineral-grey fill on hover */
+.btn-outline-dark {
+  --bs-btn-color: #{$colour-anthracite};
+  --bs-btn-border-color: #{$colour-anthracite};
+  --bs-btn-hover-bg: #{$colour-anthracite};
+  --bs-btn-hover-border-color: #{$colour-anthracite};
+  --bs-btn-hover-color: #{$colour-mineral};
+  --bs-btn-active-bg: #{$colour-anthracite};
+  --bs-btn-active-border-color: #{$colour-anthracite};
+  --bs-btn-active-color: #{$colour-mineral};
+}
+
+/* ── Homepage: single mineral-grey canvas ───────────────────────────────────── */
+/* ALL homepage styles scoped to body.page-home. No bleed onto other pages.    */
 body.page-home {
-  .navbar {
-    position: sticky;
-    top: 0;
-    background-color: #222426;
-    border-bottom: 1px solid #424548;
-  }
-}
+  background-color: #DDE1DF;
 
-/* ── Homepage hero — desktop: left text / right image; mobile: stacked ────── */
-/* Scoped entirely to .homepage-hero — no global styles affected */
-.homepage-hero {
-  background-color: #222426;
-  /* Subtract navbar height (55px logo + 2×16px padding = 87px ≈ 5.5rem)
-     so the full page (navbar + hero) fits within 100vh on first load. */
-  min-height: calc(100vh - 5.5rem);
-  display: grid;
-  grid-template-columns: 45fr 55fr;
-  overflow: hidden;
-
-  .hero-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    /* 4rem top — breathing room only; navbar is in normal flow so no clearing needed */
-    padding: 4rem 4rem 4rem 5rem;
-  }
-
-  .hero-eyebrow {
-    color: #B8BABC;
+  /* ── Shared eyebrow / section label ── */
+  .hp-label {
+    display: block;
+    color: #40494B;
     font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin: 0 0 2.5rem;
-  }
-
-  .hero-headline {
-    color: #F5F5F3;
-    font-size: clamp(3rem, 5.5vw, 6rem);
-    font-weight: 900;
-    line-height: 1.12;
-    letter-spacing: -0.02em;
-    margin: 0 0 2.5rem;
-  }
-
-  .hero-subline {
-    color: #B8BABC;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin: 0 0 3rem;
-  }
-
-  .hero-cta {
-    display: flex;
-    gap: 1rem;
-    flex-wrap: wrap;
-
-    .btn {
-      border-radius: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    /* Primary (teal) button — subtly lighten on hover (+10 L in HSL) */
-    .btn-secondary:hover {
-      background-color: hsl(183, 31%, 44%);
-      border-color: hsl(183, 31%, 44%);
-    }
-
-    /* Outline button — fill off-white, anthracite text on hover */
-    .btn-outline-light:hover {
-      background-color: #F5F5F3;
-      border-color: #F5F5F3;
-      color: #222426;
-    }
-  }
-
-  .hero-image {
-    overflow: hidden;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-  }
-
-  @media (max-width: 768px) {
-    grid-template-columns: 1fr;
-    min-height: auto;
-
-    .hero-text {
-      order: 1;
-      padding: 2rem 1.5rem;
-    }
-
-    .hero-eyebrow {
-      margin: 0 0 1.5rem;
-    }
-
-    .hero-headline {
-      margin: 0 0 1.5rem;
-    }
-
-    .hero-subline {
-      margin: 0 0 1.5rem;
-    }
-
-    .hero-cta {
-      gap: 0.75rem;
-
-      .btn {
-        min-height: 44px;
-        padding: 0.5rem 1.25rem;
-      }
-    }
-
-    .hero-image {
-      order: 2;
-      height: 65vw;
-      min-height: 240px;
-    }
-  }
-}
-
-/* ── Homepage sports section ──────────────────────────────────────────────── */
-/* Scoped entirely to .sports-section — no global styles affected */
-.sports-section {
-  background-color: #222426;
-  border-top: 1px solid #424548;
-  padding: 5rem 0;
-  scroll-margin-top: 72px;
-
-  .sports-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-
-    @media (min-width: 992px) {
-      padding: 0 4rem;
-    }
-  }
-
-  .sports-header {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem 4rem;
-    align-items: start;
-    margin-bottom: 3.5rem;
-  }
-
-  .sports-eyebrow {
-    color: #B8BABC;
-    font-size: 0.7rem;
+    font-weight: 500;
     letter-spacing: 0.25em;
     text-transform: uppercase;
     margin: 0 0 1.25rem;
   }
 
-  .sports-heading {
-    color: #F5F5F3;
-    font-size: clamp(2rem, 3vw, 3rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0;
-  }
+  /* ═══════════════════════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════════════════════ */
+  .hp-hero {
 
-  .sports-intro {
-    color: #B8BABC;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin: 0;
-  }
-
-  .sports-grid {
-    display: grid;
-    grid-template-columns: 7fr 4fr 7fr;
-    gap: 24px;
-    margin-bottom: 3rem;
-    align-items: center;
-  }
-
-  .sports-figure {
-    margin: 0;
-
-    img {
-      width: 100%;
-      height: auto;
-      display: block;
+    &__inner {
+      display: flex;
+      flex-direction: column;
     }
 
-    figcaption {
-      color: #B8BABC;
-      font-size: 0.875rem;
-      letter-spacing: 0.15em;
+    /* Base headline: Poppins ExtraBold 800 — mobile-first sizing */
+    &__headline {
+      color: #222426;
+      font-size: clamp(2.75rem, 19vw, 7rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+
+    &__eyebrow {
+      color: #40494B;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
-      text-align: center;
-      margin-top: 0.875rem;
-    }
-  }
-
-  .sports-cta {
-    text-align: center;
-
-    .btn {
-      border-radius: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      margin: 0 0 1rem;
     }
 
-    .btn-outline-light:hover {
-      background-color: #F5F5F3;
-      border-color: #F5F5F3;
-      color: #222426;
+    &__sub {
+      color: #40494B;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin: 0 0 1.5rem;
     }
-  }
 
-  /* Desktop: min-width 992px — constrain and right-align intro text */
-  @media (min-width: 992px) {
-    .sports-header {
+    &__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
       align-items: center;
     }
 
-    .sports-intro {
-      max-width: 40ch;
-      margin-left: auto;
-      align-self: center;
-      text-wrap: balance;
+    &__fig {
+      margin: 0;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    }
+
+    /* ── Mobile: compact top inset, contained photo, bold headline ── */
+    @media (max-width: 767.98px) {
+      &__inner { display: flex; flex-direction: column; }
+      &__text  { display: contents; }
+
+      &__headline {
+        order: 1;
+        padding: 0.75rem 1.5rem 0;
+        margin: 0;
+      }
+
+      &__fig {
+        order: 2;
+        margin: 1.25rem 1.5rem 0;
+        overflow: hidden;
+      }
+
+      &__eyebrow { order: 3; padding: 1.25rem 1.5rem 0; margin: 0; }
+      &__sub     { order: 4; padding: 0.75rem 1.5rem 0; margin: 0; }
+      &__cta     { order: 5; padding: 1rem 1.5rem 2.5rem; }
+
+      &__cta .btn {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+    }
+
+    /* ── Tablet + Desktop: unified integrated editorial overlay ── */
+    @media (min-width: 768px) {
+      overflow: hidden;
+
+      &__inner {
+        position: relative;
+        min-height: calc(100vh - 4.5rem);
+        display: block;
+      }
+
+      /* Text block: top-aligned, 24px below navbar */
+      &__text {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        width: 56%;
+        padding: 1.5rem 2rem 3rem clamp(1.5rem, 3vw, 4rem);
+      }
+
+      &__headline {
+        font-size: clamp(4rem, 10.8vw, 12rem);
+        line-height: 1.08;
+        margin-bottom: 1rem;
+      }
+
+      &__eyebrow { margin-bottom: 1rem; }
+
+      &__sub {
+        margin-bottom: 1.75rem;
+        max-width: 38ch;
+      }
+
+      /* Photo: fills right 75%, absolutely positioned */
+      &__fig {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 25%;
+        margin: 0;
+        border-radius: 0;
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          object-position: 30% center;
+          display: block;
+        }
+
+        /* Left-edge fade: solid band then gradual blend, preserving cyclist clarity */
+        &::after {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          bottom: 0;
+          width: 55%;
+          background: linear-gradient(
+            to right,
+            #DDE1DF 0%,
+            #DDE1DF 10%,
+            rgba(221, 225, 223, 0.88) 30%,
+            rgba(221, 225, 223, 0.15) 58%,
+            rgba(221, 225, 223, 0) 100%
+          );
+          pointer-events: none;
+        }
+      }
+    }
+
+    /* ── Large desktop: wider text column, slightly more padding ── */
+    @media (min-width: 1200px) {
+      &__text {
+        width: 57%;
+        padding: 1.5rem 2.5rem 3rem clamp(2.5rem, 4vw, 5rem);
+      }
+
+      &__eyebrow { margin-bottom: 1.25rem; }
+      &__sub { max-width: 44ch; margin-bottom: 2rem; }
     }
   }
 
-  /* Tablet: 576px–991.98px — stacked header; Perspective spans full first row */
-  @media (min-width: 576px) and (max-width: 991.98px) {
-    .sports-header {
-      grid-template-columns: 1fr;
-      margin-bottom: 2.5rem;
-    }
+  /* ═══════════════════════════════════════════════════════════
+     SPORTS
+  ═══════════════════════════════════════════════════════════ */
+  .hp-sports {
+    padding: 3rem 0 3rem;
+    scroll-margin-top: 72px;
 
-    .sports-grid {
-      grid-template-columns: 4fr 9fr;
-    }
-
-    /* Perspective: full-width first row */
-    .sports-figure:nth-child(1) {
-      grid-column: 1 / -1;
-    }
-
-    /* Focus: 4fr column; Precision: 9fr column */
-    .sports-figure:nth-child(2) { grid-column: 1; }
-    .sports-figure:nth-child(3) { grid-column: 2; }
-  }
-
-  /* Mobile: below 576px — stacked single column, portrait at 70% */
-  @media (max-width: 575.98px) {
-    padding: 3rem 0;
-
-    .sports-header {
-      grid-template-columns: 1fr;
-      margin-bottom: 2rem;
-    }
-
-    .sports-grid {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-
-    /* Focus (portrait) centred at 70% width */
-    .sports-figure:nth-child(2) {
-      width: 70%;
+    &__inner {
+      max-width: 1400px;
       margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    .sports-cta {
-      text-align: left;
-    }
-  }
-}
-
-/* ── Homepage nature & travel section ───────────────────────────────────── */
-/* Scoped entirely to .nature-section — no global styles affected */
-.nature-section {
-  background-color: #303336;
-  border-top: 1px solid #424548;
-  padding: 5rem 0;
-
-  .nature-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
-
-  .nature-figure {
-    margin: 0;
-
-    img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-  }
-
-  .nature-eyebrow {
-    color: #B8BABC;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin: 0 0 1.25rem;
-  }
-
-  .nature-heading {
-    color: #F5F5F3;
-    font-size: clamp(2rem, 3vw, 3rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.5rem;
-  }
-
-  .nature-intro {
-    color: #B8BABC;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin: 0;
-    max-width: 40ch;
-  }
-
-  .nature-cta {
-    .btn {
-      border-radius: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    &__header {
+      margin-bottom: 0;
     }
 
-    .btn-outline-light:hover {
-      background-color: #F5F5F3;
-      border-color: #F5F5F3;
+    &__heading {
       color: #222426;
+      font-size: clamp(2.5rem, 12.1vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
     }
-  }
 
-  /* Desktop: two-column editorial layout — photograph left, content right */
-  @media (min-width: 992px) {
-    .nature-inner {
-      padding: 0 4rem;
+    &__intro {
+      color: #40494B;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin: 0 0 2rem;
+      max-width: 60ch;
+    }
+
+    &__grid {
       display: grid;
-      grid-template-columns: 3fr 2fr;
-      gap: 5rem;
-      align-items: center;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
 
-    .nature-right {
-      display: flex;
-      flex-direction: column;
-      gap: 2.5rem;
-    }
-  }
+    /* Mobile/tablet: flatten col1 wrapper so its children join the grid flow */
+    &__col1 { display: contents; }
 
-  /* Below 992px: stack — text above photograph, button below */
-  @media (max-width: 991.98px) {
-    padding: 3rem 0;
+    /* Mobile: push CTA after all three photographs */
+    &__cta { order: 10; }
 
-    .nature-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
+    &__fig {
+      margin: 0;
 
-    /* Unwrap .nature-right so its children can be reordered independently */
-    .nature-right {
-      display: contents;
-    }
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
 
-    .nature-text { order: 1; }
-    .nature-figure { order: 2; }
-
-    .nature-cta {
-      order: 3;
-
-      .btn {
-        min-height: 44px;
-        padding: 0.5rem 1.25rem;
-        display: inline-flex;
-        align-items: center;
+      figcaption {
+        color: #40494B;
+        font-size: 0.7rem;
+        font-weight: 500;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        text-align: center;
+        margin-top: 0.75rem;
       }
     }
-  }
-}
 
-/* ── Homepage about section ──────────────────────────────────────────────── */
-/* Scoped entirely to .about-section — no global styles affected */
-.about-section {
-  background-color: #222426;
-  border-top: 1px solid #424548;
-  padding: 5rem 0;
+    /* Mobile stagger: Perspective 100%, Focus 70% left, Precision 88% right */
+    &__fig--2 { width: 70%; }
+    &__fig--3 { width: 88%; margin-left: auto; }
 
-  .about-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
+    /* Tablet: Perspective full-width, Focus + Precision side by side */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      padding: 5rem 0 4rem;
 
-  .about-figure {
-    margin: 0;
+      &__intro { margin-bottom: 2.5rem; }
 
-    img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-  }
+      &__heading { font-size: clamp(4rem, 7.7vw, 7.7rem); line-height: 1.0; }
 
-  .about-eyebrow {
-    color: #B8BABC;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin: 0 0 1.25rem;
-  }
-
-  .about-heading {
-    color: #F5F5F3;
-    font-size: clamp(2rem, 3vw, 3rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.5rem;
-  }
-
-  .about-intro {
-    color: #B8BABC;
-    font-size: 1rem;
-    line-height: 1.7;
-    margin: 0;
-    max-width: 55ch;
-
-    & + & {
-      margin-top: 1rem;
-    }
-  }
-
-  .about-cta {
-    .btn {
-      border-radius: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-outline-light:hover {
-      background-color: #F5F5F3;
-      border-color: #F5F5F3;
-      color: #222426;
-    }
-  }
-
-  /* Desktop: two-column editorial — text left, photograph right */
-  @media (min-width: 992px) {
-    .about-inner {
-      padding: 0 4rem;
-      display: grid;
-      grid-template-columns: 55fr 45fr;
-      gap: 5rem;
-      align-items: center;
-    }
-
-    .about-left {
-      display: flex;
-      flex-direction: column;
-      gap: 2.5rem;
-    }
-  }
-
-  /* Below 992px: stack — text above, photograph, button below */
-  @media (max-width: 991.98px) {
-    padding: 3rem 0;
-
-    .about-inner {
-      display: flex;
-      flex-direction: column;
-      gap: 2rem;
-    }
-
-    /* Unwrap .about-left so its children can be reordered independently */
-    .about-left {
-      display: contents;
-    }
-
-    .about-text { order: 1; }
-    .about-figure { order: 2; }
-
-    .about-cta {
-      order: 3;
-
-      .btn {
-        min-height: 44px;
-        padding: 0.5rem 1.25rem;
-        display: inline-flex;
-        align-items: center;
+      &__grid {
+        grid-template-columns: 4fr 9fr;
+        gap: 1.5rem;
+        align-items: start;
       }
+
+      /* order: 10 on __cta keeps it after all figs; span full width for clean row */
+      &__cta { grid-column: 1 / -1; }
+
+      &__fig--1 { grid-column: 1 / -1; }
+      &__fig--2 { grid-column: 1; width: auto; }
+      &__fig--3 { grid-column: 2; width: auto; margin-left: 0; }
+    }
+
+    /* Desktop: asymmetric three-column editorial grid */
+    @media (min-width: 1200px) {
+      padding: 6rem 0 5rem;
+
+      /* __inner becomes the outer grid so __intro can occupy col 3 above Precision */
+      &__inner {
+        display: grid;
+        grid-template-columns: 5fr 3.5fr 4fr;
+        column-gap: 1.5rem;
+        row-gap: 1.5rem;
+        padding: 0 4rem;
+      }
+
+      &__header { grid-column: 1 / -1; margin-bottom: 0; }
+
+      &__intro { grid-column: 3; grid-row: 2; align-self: start; margin-bottom: 0; z-index: 1; }
+
+      &__heading { font-size: clamp(4.75rem, 8.2vw, 8.2rem); line-height: 1.0; }
+
+      &__grid {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        grid-template-columns: 5fr 3.5fr 4fr;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      /* col1 becomes a flex column: Perspective stacked above CTA with 24px gap */
+      &__col1 {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      &__cta { order: 0; }
+
+      &__fig--2 { margin-top: 2rem; width: auto; }
+      &__fig--3 { margin-top: 5rem; width: auto; margin-left: 0; }
     }
   }
-}
 
-/* ── Homepage contact CTA section ───────────────────────────────────────── */
-/* Scoped entirely to .contact-cta-section — no global styles affected */
-.contact-cta-section {
-  background-color: #1B1D1F;
-  border-top: 1px solid #424548;
-  padding: 6rem 0;
+  /* ═══════════════════════════════════════════════════════════
+     NATURE & TRAVEL
+  ═══════════════════════════════════════════════════════════ */
+  .hp-nature {
+    padding: 4rem 0 3rem;
 
-  .contact-cta-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 1.5rem;
-    text-align: center;
-  }
+    &__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
 
-  .contact-cta-eyebrow {
-    color: #B8BABC;
-    font-size: 0.7rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    margin: 0 0 1.25rem;
-  }
+    &__label { margin-bottom: 0.75rem; }
 
-  .contact-cta-heading {
-    color: #F5F5F3;
-    font-size: clamp(2rem, 3vw, 3rem);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin: 0 0 1.5rem;
-  }
+    /* Heading — expressive two-line composition; shared typographic base */
+    &__heading {
+      color: #222426;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      flex-direction: column;
+      margin: 0 0 1.5rem;
+    }
 
-  .contact-cta-intro {
-    color: #B8BABC;
-    font-size: 1rem;
-    line-height: 1.7;
-    max-width: 50ch;
-    margin: 0 auto 2.5rem;
-  }
+    /* Both lines match the sports heading mobile size */
+    &__line1 {
+      display: block;
+      font-size: clamp(2.5rem, 12.1vw, 4rem);
+      line-height: 1.08;
+    }
 
-  .contact-cta-btn {
+    &__line2 {
+      display: block;
+      font-size: clamp(2.5rem, 12.1vw, 4rem);
+      line-height: 1.08;
+      margin-left: 1.5rem;
+    }
+
+    &__fig {
+      margin: 0 0 1.5rem;
+      img { width: 100%; height: auto; display: block; }
+    }
+
+    &__intro {
+      color: #40494B;
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 40ch;
+      margin: 0 0 1.5rem;
+    }
+
     .btn {
-      border-radius: 4px;
-      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      background-color: hsl(183, 31%, 44%);
-      border-color: hsl(183, 31%, 44%);
-    }
-  }
-
-  /* Desktop: wider inner padding */
-  @media (min-width: 992px) {
-    .contact-cta-inner {
-      padding: 0 4rem;
-    }
-  }
-
-  /* Mobile: below 576px — left-align content and CTA */
-  @media (max-width: 575.98px) {
-    padding: 3rem 0;
-
-    .contact-cta-inner {
-      text-align: left;
-    }
-
-    .contact-cta-intro {
-      margin-left: 0;
-      margin-right: 0;
-    }
-
-    .contact-cta-btn .btn {
-      min-height: 44px;
-      padding: 0.5rem 1.25rem;
       display: inline-flex;
       align-items: center;
+      min-height: 44px;
+    }
+
+    /* Tablet — 768px to 1199px */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      padding: 5rem 0 4rem;
+
+      &__label { margin-bottom: 1rem; }
+
+      /* Both lines match sports heading tablet size */
+      &__line1 { font-size: clamp(4rem, 7.7vw, 7.7rem); line-height: 1.0; }
+
+      &__line2 {
+        font-size: clamp(4rem, 7.7vw, 7.7rem);
+        line-height: 1.0;
+        align-self: flex-start;
+        margin-left: 20%;
+      }
+
+      &__heading { margin-bottom: 1.5rem; }
+
+      &__fig { margin-bottom: 2rem; }
+
+      &__intro { max-width: 60ch; }
+    }
+
+    /* Desktop — 1200px and above */
+    @media (min-width: 1200px) {
+      /* Approx 96px between sports bottom padding (5rem=80px) and nature top (1rem=16px) */
+      padding: 1rem 0 5rem;
+
+      /* Single integrated grid — typography and photography share one layout */
+      &__inner {
+        padding: 0 4rem;
+        display: grid;
+        grid-template-columns: 65fr 35fr;
+        column-gap: 2.5rem;
+        align-items: start;
+      }
+
+      /* Flatten all wrappers so their children become direct grid items */
+      &__header  { display: contents; }
+      &__heading { display: contents; }
+      &__grid    { display: contents; }
+
+      /* "The art of" — col 1, row 1; small margin brings lines close together */
+      &__line1 {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+        line-height: 1.0;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Photo — col 1, starts at row 2 (same row as "stillness") */
+      &__fig {
+        grid-column: 1;
+        grid-row: 2 / 4;
+        margin: 0;
+        z-index: 1;
+        align-self: start;
+      }
+
+      /* Eyebrow — col 2, row 1; align-self:end nests it against "stillness" below */
+      &__label {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: end;
+        text-align: right;
+        margin-bottom: 0.5rem;
+      }
+
+      /* "stillness" — row 2 = same row as photo top, so background intersects
+         the photo's top-right corner. Right-anchored with margin-right to shift
+         slightly left for the 20–30% horizontal overlap into the photo. */
+      &__line2 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+        line-height: 1.0;
+        justify-self: end;
+        width: max-content;
+        background-color: #DDE1DF;
+        z-index: 2;
+        margin-left: 0;
+        margin-right: 1.5rem;
+        padding: 0.5rem 0 1.25rem;
+      }
+
+      /* Supporting content — col 2, row 3; reduced padding keeps it close */
+      &__content {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: start;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding-top: 1rem;
+      }
+
+      &__intro {
+        max-width: 100%;
+        margin-bottom: 0;
+      }
     }
   }
-}
+
+  /* ═══════════════════════════════════════════════════════════
+     ABOUT
+  ═══════════════════════════════════════════════════════════ */
+  .hp-about {
+    padding: 5rem 0;
+
+    &__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    /* Mirror photograph — homepage only, not on the About page */
+    &__fig {
+      margin: 0;
+
+      img {
+        width: 100%;
+        height: auto;
+        display: block;
+        transform: scaleX(-1);
+      }
+    }
+
+    &__heading {
+      color: #222426;
+      font-size: clamp(2.5rem, 12.1vw, 4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    &__intro {
+      color: #40494B;
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 50ch;
+      margin: 0;
+
+      & + & { margin-top: 1rem; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 1.5rem;
+    }
+
+    /* Tablet — 768px to 1199px */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      padding: 5rem 0 4rem;
+
+      &__inner {
+        padding: 0 1.5rem;
+        display: grid;
+        grid-template-columns: 40fr 60fr;
+        column-gap: 2rem;
+        row-gap: 1.5rem;
+        align-items: start;
+      }
+
+      &__fig {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+      }
+
+      &__header {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      &__body {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      &__heading {
+        font-size: clamp(4rem, 7.7vw, 7.7rem);
+        line-height: 1.0;
+      }
+    }
+
+    /* Desktop — 1200px and above */
+    @media (min-width: 1200px) {
+      padding: 4.5rem 0 6rem;
+
+      &__inner {
+        padding: 0 4rem;
+        display: grid;
+        grid-template-columns: 40fr 60fr;
+        column-gap: 3.5rem;
+        row-gap: 1.5rem;
+        align-items: start;
+      }
+
+      &__fig {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+      }
+
+      &__header {
+        grid-column: 2;
+        grid-row: 1;
+      }
+
+      &__body {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      &__heading {
+        font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+        line-height: 1.0;
+      }
+
+      &__intro {
+        max-width: 50ch;
+        & + & { margin-top: 1rem; }
+      }
+    }
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════════════════════════════ */
+  .hp-contact {
+    padding: 3.5rem 0 3rem;
+
+    &__inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+
+    &__heading {
+      color: #222426;
+      font-size: clamp(2.5rem, 15.5vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+    /* Tablet — 768px to 1199px */
+    @media (min-width: 768px) and (max-width: 1199px) {
+      padding: 5rem 0 3.5rem;
+
+      &__heading { font-size: clamp(4rem, 11vw, 9rem); }
+    }
+
+    /* Desktop — 1200px and above */
+    @media (min-width: 1200px) {
+      padding: 3.5rem 0 4rem;
+
+      &__inner { padding: 0 4rem; }
+
+      &__heading {
+        font-size: clamp(6.5rem, 8.8vw, 8rem);
+
+        br { display: none; }
+      }
+    }
+  }
+
+} /* end body.page-home */
+
+
+/* ── Dark theme: sports portfolio, event galleries ──────────────────────────── */
+/* Add body.page-dark via Jinja block body_class on dark-themed pages.          */
+/* Header colours override the light defaults from :root using CSS custom props. */
+body.page-dark {
+  background-color: $colour-anthracite;
+
+  /* Dark header custom properties — override :root light defaults */
+  --nav-bg:              #{$colour-anthracite};
+  --nav-border:          rgba(221, 225, 223, 0.1);
+  --nav-link:            #{$colour-mineral};
+  --nav-accent:          #{$colour-teal-light};
+  --nav-logo-filter:     none;
+  --nav-social:          #{$colour-mineral};
+  --nav-toggler-border:  rgba(221, 225, 223, 0.2);
+  --nav-toggler-icon:    url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C 255%2C 255%2C 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --nav-close:           rgba(221, 225, 223, 0.9);
+  --nav-collapse-bg:     #{$colour-anthracite};
+  --nav-collapse-border: rgba(221, 225, 223, 0.15);
+  /* Scrolled-state companion values (mineral-grey bg, anthracite text) */
+  --nav-bg-s:            #{$colour-mineral};
+  --nav-border-s:        rgba(34, 36, 38, 0.1);
+  --nav-link-s:          #{$colour-anthracite};
+  --nav-accent-s:        #{$colour-teal};
+  --nav-logo-filter-s:   brightness(0);
+  --nav-social-s:        #{$colour-text-muted};
+
+  /* ── Buttons on dark pages: outline variant uses mineral-grey ── */
+  .btn-outline-dark {
+    --bs-btn-color: #{$colour-mineral};
+    --bs-btn-border-color: #{$colour-mineral};
+    --bs-btn-hover-bg: #{$colour-mineral};
+    --bs-btn-hover-border-color: #{$colour-mineral};
+    --bs-btn-hover-color: #{$colour-anthracite};
+    --bs-btn-active-bg: #{$colour-mineral};
+    --bs-btn-active-border-color: #{$colour-mineral};
+    --bs-btn-active-color: #{$colour-anthracite};
+  }
+} /* end body.page-dark */
+
 
 #flash-message {
   margin-bottom: 20px;
@@ -869,11 +1155,18 @@ body.page-home {
 
 /* Disable animation for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar .nav-link,
+  .navbar-brand img,
+  .nav-social-link {
+    transition: none;
+  }
+
   .navbar .nav-link::after {
     transition: none;
   }
 
-  .homepage-hero .hero-cta .btn {
+  .btn {
     transition: none;
   }
 }
@@ -882,7 +1175,7 @@ body.page-home {
 
 /* Hamburger ↔ close icon: Bootstrap sets aria-expanded on the button via JS */
 .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--nav-toggler-border);
   border-radius: 4px;
   /* Fixed 44×44px so both icons share identical button dimensions */
   width: 44px;
@@ -906,7 +1199,7 @@ body.page-home {
 
   .nav-icon-close {
     display: none;
-    color: rgba(255, 255, 255, 0.9);
+    color: var(--nav-close);
     font-size: 1.25rem;
   }
 
@@ -914,6 +1207,10 @@ body.page-home {
     .nav-icon-open { display: none; }
     .nav-icon-close { display: inline-block; }
   }
+}
+
+.navbar-toggler-icon {
+  background-image: var(--nav-toggler-icon);
 }
 
 @media (max-width: 991.98px) {
@@ -939,6 +1236,7 @@ body.page-home {
   /* 24px breathing room between the logo row and the first menu link */
   .navbar-collapse {
     padding-top: 1.5rem;
+    background-color: var(--nav-collapse-bg);
   }
 
   /* 44px touch target; remove Bootstrap's nav-link horizontal padding so
@@ -959,7 +1257,7 @@ body.page-home {
 
   /* Social icons — subtle divider above, bottom breathing room */
   .nav-social-icons {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid var(--nav-collapse-border);
     margin-top: 0.5rem;
     padding-top: 1rem;
     padding-bottom: 1rem;
@@ -967,9 +1265,9 @@ body.page-home {
   }
 }
 
-/* Below 360px — stack buttons full-width */
+/* Below 360px — stack hero buttons full-width */
 @media (max-width: 359px) {
-  .homepage-hero .hero-cta .btn {
+  body.page-home .hp-hero__cta .btn {
     width: 100%;
   }
 }

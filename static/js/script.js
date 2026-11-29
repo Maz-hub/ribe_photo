@@ -1,25 +1,16 @@
 // NAVBAR SCROLL EFFECT
+// Threshold: 72px. Adds `is-scrolled` to .navbar on scroll.
+// CSS gates colour inversion to desktop ≥1200px via @media — no JS branching needed.
+const NAVBAR_SCROLL_THRESHOLD = 72;
+
 function userScroll() {
   const navbar = document.querySelector(".navbar");
   const toTopBtn = document.querySelector("#to-top");
-  // On the homepage the navbar is already solid anthracite — skip the scroll
-  // classes that would override its background and reduce its opacity.
-  const isHomepage = document.body.classList.contains("page-home");
 
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      if (!isHomepage) {
-        navbar.classList.add("bg-dark");
-        navbar.classList.add("navbar-sticky");
-      }
-      toTopBtn.classList.add("show");
-    } else {
-      if (!isHomepage) {
-        navbar.classList.remove("bg-dark");
-        navbar.classList.remove("navbar-sticky");
-      }
-      toTopBtn.classList.remove("show");
-    }
+    const scrolled = window.scrollY > NAVBAR_SCROLL_THRESHOLD;
+    navbar.classList.toggle("is-scrolled", scrolled);
+    toTopBtn.classList.toggle("show", scrolled);
   });
 }
 

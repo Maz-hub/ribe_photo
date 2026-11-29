@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Poppins from Google Fonts — 400 body, 500 labels, 700 bold, 800 ExtraBold, 900 Black -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Links -->
     <link
       rel="stylesheet"
@@ -82,7 +90,7 @@
   </head>
   <body class="{% block body_class %}{% endblock %}">
     <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg fixed-top navbar-dark">
+    <nav class="navbar navbar-expand-lg navbar-dark">
       <div class="container">
         <!-- Logo with Flask's `url_for` -->
         <a href="{{ url_for('index') }}" class="navbar-brand">
@@ -110,7 +118,7 @@
             <li class="nav-item">
               <a
                 href="{{ url_for('index') }}#sports-section"
-                class="nav-link nav-link-sports text-uppercase"
+                class="nav-link nav-link-sports text-uppercase {% if request.endpoint in ['sports'] %}active{% endif %}"
               >
                 Sports
               </a>
@@ -118,7 +126,7 @@
             <li class="nav-item">
               <a
                 href="{{ url_for('galleries') }}"
-                class="nav-link text-uppercase {% if request.endpoint == 'galleries' %}active{% endif %}"
+                class="nav-link text-uppercase {% if request.endpoint in ['galleries', 'lake_leman', 'plitvice_national_park_croatia', 'dubrovnik_croatia', 'mountains_autumn', 'sahara_sands', 'mushrooms', 'mountains_summer', 'mountains_winter', 'greece'] %}active{% endif %}"
               >
                 Nature
               </a>

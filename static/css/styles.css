@@ -17,45 +17,91 @@ html {
   text-align: justify;
 }
 
-/* Navbar styles */
-.navbar .btn-outline-light:hover {
-  color: var(--bs-dark);
+/* ══════════════════════════════════════════════════════════════════════════════
+   GLOBAL HEADER — single implementation shared by all pages.
+   Two themes: light (default, :root) and dark (body.page-dark).
+   Scroll inversion at ≥1200px redefines tokens on .navbar.is-scrolled;
+   descendant rules pick up new values via CSS custom property inheritance.
+   ══════════════════════════════════════════════════════════════════════════════ */
+/* Light header custom properties — default for every page without body.page-dark.
+   Scrolled-state companions (--nav-*-s) are applied by .navbar.is-scrolled below. */
+:root {
+  --nav-bg: #DDE1DF;
+  --nav-border: rgba(34, 36, 38, 0.1);
+  --nav-link: #222426;
+  --nav-accent: #396B6E;
+  --nav-logo-filter: brightness(0);
+  --nav-social: #40494B;
+  --nav-toggler-border: rgba(34, 36, 38, 0.2);
+  --nav-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%2834%2C 34%2C 34%2C 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --nav-close: #222426;
+  --nav-collapse-bg: #DDE1DF;
+  --nav-collapse-border: rgba(34, 36, 38, 0.15);
+  /* Scrolled-state companion values */
+  --nav-bg-s: #222426;
+  --nav-border-s: rgba(221, 225, 223, 0.1);
+  --nav-link-s: #DDE1DF;
+  --nav-accent-s: #9CC9CB;
+  --nav-logo-filter-s: none;
+  --nav-social-s: #DDE1DF;
 }
 
+/* Structural */
 .navbar {
-  background-color: rgba(0, 0, 0, 0.3);
-  transition: all 0.5s ease-in-out;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
+  transition: background-color 250ms ease, border-color 250ms ease;
 }
 
-.navbar-sticky {
-  opacity: 0.9;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+.navbar-brand img {
+  filter: var(--nav-logo-filter);
+  transition: filter 250ms ease;
 }
 
-/* Navigation link typography and animated underline — applied globally across all pages */
+/* Nav link typography */
 .navbar .nav-link {
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.05em;
   position: relative;
+  transition: color 250ms ease;
 }
-.navbar .nav-link::after {
+
+/* Nav link colours and animated underline.
+   Specificity (0,0,4,0) beats Bootstrap's .navbar-dark .navbar-nav .nav-link (0,0,3,0).
+   Colour and underline colour are driven by --nav-link / --nav-accent. */
+.navbar-dark .navbar-nav .nav-link {
+  color: var(--nav-link);
+}
+.navbar-dark .navbar-nav .nav-link::after {
   content: "";
   position: absolute;
   bottom: 0;
   left: 0;
   width: 0;
   height: 2px;
-  background-color: rgba(255, 255, 255, 0.9);
-  transition: width 0.2s ease;
+  background-color: var(--nav-accent);
+  transition: width 0.2s ease, background-color 250ms ease;
 }
-.navbar .nav-link:hover::after, .navbar .nav-link:focus-visible::after {
+.navbar-dark .navbar-nav .nav-link:hover, .navbar-dark .navbar-nav .nav-link:focus-visible {
+  color: var(--nav-accent);
+}
+.navbar-dark .navbar-nav .nav-link:hover::after, .navbar-dark .navbar-nav .nav-link:focus-visible::after {
+  width: 100%;
+}
+.navbar-dark .navbar-nav .nav-link.active {
+  color: var(--nav-accent);
+}
+.navbar-dark .navbar-nav .nav-link.active::after {
   width: 100%;
 }
 
-/* Social icon links — monochrome white, no background, secondary teal on hover */
+/* Social icons */
 .nav-social-link {
-  color: #fff;
+  color: var(--nav-social);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -63,33 +109,27 @@ html {
   min-height: 44px;
   font-size: 1rem;
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 250ms ease;
 }
 .nav-social-link:hover, .nav-social-link:focus-visible {
-  color: var(--bs-secondary);
+  color: var(--nav-accent);
 }
 
-/* Bootstrap's .navbar-dark .navbar-nav .nav-link:hover has specificity 0,0,3,1.
-   Matching that selector here and loading after bootstrap.css wins by cascade order. */
-.navbar-dark .navbar-nav .nav-link:hover,
-.navbar-dark .navbar-nav .nav-link:focus-visible {
-  color: rgba(255, 255, 255, 0.9);
+/* Scroll inversion — desktop ≥1200px only.
+   Redefine CSS tokens on .navbar.is-scrolled: descendant rules read the new
+   values via CSS custom property inheritance — no nested selectors required. */
+@media (min-width: 1200px) {
+  .navbar.is-scrolled {
+    background-color: var(--nav-bg-s);
+    border-bottom-color: var(--nav-border-s);
+    --nav-link: var(--nav-link-s);
+    --nav-accent: var(--nav-accent-s);
+    --nav-social: var(--nav-social-s);
+  }
+  .navbar.is-scrolled .navbar-brand img {
+    filter: var(--nav-logo-filter-s);
+  }
 }
-
-/* SPORTS nav link — lighter muted teal; one extra class raises specificity above the
-   white hover rule above (0,0,4,1 beats 0,0,3,1) so the colour holds on hover too */
-.navbar .nav-link.nav-link-sports {
-  color: #9CC9CB;
-}
-.navbar .nav-link.nav-link-sports::after {
-  background-color: rgba(156, 201, 203, 0.9);
-}
-
-.navbar-dark .navbar-nav .nav-link.nav-link-sports:hover,
-.navbar-dark .navbar-nav .nav-link.nav-link-sports:focus-visible {
-  color: #9CC9CB;
-}
-
 /* Back to the top button */
 .to-top-btn {
   position: fixed;
@@ -294,521 +334,744 @@ html {
     font-size: 0.9rem;
   }
 }
-/* ── Homepage navbar — solid anthracite, sticky, homepage only ──────────────── */
-/* Overrides the global fixed-top position and transparent background.
-   body.page-home is set via the body_class block in index.html only. */
-body.page-home .navbar {
-  position: sticky;
-  top: 0;
-  background-color: #222426;
-  border-bottom: 1px solid #424548;
+/* ── Global buttons: Ribe Photo design system ───────────────────────────────── */
+/* Square edges (4px) and 44px min-height apply site-wide for accessibility.   */
+.btn {
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 0.6rem 1.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  transition: background-color 250ms ease, border-color 250ms ease, color 250ms ease;
 }
 
-/* ── Homepage hero — desktop: left text / right image; mobile: stacked ────── */
-/* Scoped entirely to .homepage-hero — no global styles affected */
-.homepage-hero {
-  background-color: #222426;
-  /* Subtract navbar height (55px logo + 2×16px padding = 87px ≈ 5.5rem)
-     so the full page (navbar + hero) fits within 100vh on first load. */
-  min-height: calc(100vh - 5.5rem);
-  display: grid;
-  grid-template-columns: 45fr 55fr;
-  overflow: hidden;
+/* Primary CTA: brand teal */
+.btn-secondary {
+  background-color: #396B6E;
+  border-color: #396B6E;
+  color: #fff;
 }
-.homepage-hero .hero-text {
+.btn-secondary:hover, .btn-secondary:focus-visible {
+  background-color: #2d5557;
+  border-color: #2d5557;
+  color: #fff;
+}
+
+/* Outline: anthracite border, mineral-grey fill on hover */
+.btn-outline-dark {
+  --bs-btn-color: #222426;
+  --bs-btn-border-color: #222426;
+  --bs-btn-hover-bg: #222426;
+  --bs-btn-hover-border-color: #222426;
+  --bs-btn-hover-color: #DDE1DF;
+  --bs-btn-active-bg: #222426;
+  --bs-btn-active-border-color: #222426;
+  --bs-btn-active-color: #DDE1DF;
+}
+
+/* ── Homepage: single mineral-grey canvas ───────────────────────────────────── */
+/* ALL homepage styles scoped to body.page-home. No bleed onto other pages.    */
+body.page-home {
+  background-color: #DDE1DF;
+  /* ── Shared eyebrow / section label ── */
+  /* ═══════════════════════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════
+     SPORTS
+  ═══════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════
+     NATURE & TRAVEL
+  ═══════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════
+     ABOUT
+  ═══════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════
+     CONTACT
+  ═══════════════════════════════════════════════════════════ */
+}
+body.page-home .hp-label {
+  display: block;
+  color: #40494B;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin: 0 0 1.25rem;
+}
+body.page-home .hp-hero {
+  /* Base headline: Poppins ExtraBold 800 — mobile-first sizing */
+  /* ── Mobile: compact top inset, contained photo, bold headline ── */
+  /* ── Tablet + Desktop: unified integrated editorial overlay ── */
+  /* ── Large desktop: wider text column, slightly more padding ── */
+}
+body.page-home .hp-hero__inner {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  /* 4rem top — breathing room only; navbar is in normal flow so no clearing needed */
-  padding: 4rem 4rem 4rem 5rem;
 }
-.homepage-hero .hero-eyebrow {
-  color: #B8BABC;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  margin: 0 0 2.5rem;
-}
-.homepage-hero .hero-headline {
-  color: #F5F5F3;
-  font-size: clamp(3rem, 5.5vw, 6rem);
-  font-weight: 900;
+body.page-home .hp-hero__headline {
+  color: #222426;
+  font-size: clamp(2.75rem, 19vw, 7rem);
+  font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.02em;
-  margin: 0 0 2.5rem;
+  margin: 0 0 1rem;
 }
-.homepage-hero .hero-subline {
-  color: #B8BABC;
-  font-size: 1rem;
-  line-height: 1.7;
-  margin: 0 0 3rem;
-}
-.homepage-hero .hero-cta {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  /* Primary (teal) button — subtly lighten on hover (+10 L in HSL) */
-  /* Outline button — fill off-white, anthracite text on hover */
-}
-.homepage-hero .hero-cta .btn {
-  border-radius: 4px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.homepage-hero .hero-cta .btn-secondary:hover {
-  background-color: hsl(183, 31%, 44%);
-  border-color: hsl(183, 31%, 44%);
-}
-.homepage-hero .hero-cta .btn-outline-light:hover {
-  background-color: #F5F5F3;
-  border-color: #F5F5F3;
-  color: #222426;
-}
-.homepage-hero .hero-image {
-  overflow: hidden;
-}
-.homepage-hero .hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-@media (max-width: 768px) {
-  .homepage-hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-  .homepage-hero .hero-text {
-    order: 1;
-    padding: 2rem 1.5rem;
-  }
-  .homepage-hero .hero-eyebrow {
-    margin: 0 0 1.5rem;
-  }
-  .homepage-hero .hero-headline {
-    margin: 0 0 1.5rem;
-  }
-  .homepage-hero .hero-subline {
-    margin: 0 0 1.5rem;
-  }
-  .homepage-hero .hero-cta {
-    gap: 0.75rem;
-  }
-  .homepage-hero .hero-cta .btn {
-    min-height: 44px;
-    padding: 0.5rem 1.25rem;
-  }
-  .homepage-hero .hero-image {
-    order: 2;
-    height: 65vw;
-    min-height: 240px;
-  }
-}
-
-/* ── Homepage sports section ──────────────────────────────────────────────── */
-/* Scoped entirely to .sports-section — no global styles affected */
-.sports-section {
-  background-color: #222426;
-  border-top: 1px solid #424548;
-  padding: 5rem 0;
-  scroll-margin-top: 72px;
-  /* Desktop: min-width 992px — constrain and right-align intro text */
-  /* Tablet: 576px–991.98px — stacked header; Perspective spans full first row */
-  /* Mobile: below 576px — stacked single column, portrait at 70% */
-}
-.sports-section .sports-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-@media (min-width: 992px) {
-  .sports-section .sports-inner {
-    padding: 0 4rem;
-  }
-}
-.sports-section .sports-header {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 4rem;
-  align-items: start;
-  margin-bottom: 3.5rem;
-}
-.sports-section .sports-eyebrow {
-  color: #B8BABC;
+body.page-home .hp-hero__eyebrow {
+  color: #40494B;
   font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  margin: 0 0 1.25rem;
+  margin: 0 0 1rem;
 }
-.sports-section .sports-heading {
-  color: #F5F5F3;
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-.sports-section .sports-intro {
-  color: #B8BABC;
+body.page-home .hp-hero__sub {
+  color: #40494B;
   font-size: 1rem;
   line-height: 1.7;
-  margin: 0;
+  margin: 0 0 1.5rem;
 }
-.sports-section .sports-grid {
-  display: grid;
-  grid-template-columns: 7fr 4fr 7fr;
-  gap: 24px;
-  margin-bottom: 3rem;
+body.page-home .hp-hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
   align-items: center;
 }
-.sports-section .sports-figure {
+body.page-home .hp-hero__fig {
   margin: 0;
 }
-.sports-section .sports-figure img {
+body.page-home .hp-hero__fig img {
   width: 100%;
   height: auto;
   display: block;
 }
-.sports-section .sports-figure figcaption {
-  color: #B8BABC;
-  font-size: 0.875rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-align: center;
-  margin-top: 0.875rem;
-}
-.sports-section .sports-cta {
-  text-align: center;
-}
-.sports-section .sports-cta .btn {
-  border-radius: 4px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.sports-section .sports-cta .btn-outline-light:hover {
-  background-color: #F5F5F3;
-  border-color: #F5F5F3;
-  color: #222426;
-}
-@media (min-width: 992px) {
-  .sports-section .sports-header {
-    align-items: center;
+@media (max-width: 767.98px) {
+  body.page-home .hp-hero__inner {
+    display: flex;
+    flex-direction: column;
   }
-  .sports-section .sports-intro {
-    max-width: 40ch;
-    margin-left: auto;
-    align-self: center;
-    text-wrap: balance;
+  body.page-home .hp-hero__text {
+    display: contents;
   }
-}
-@media (min-width: 576px) and (max-width: 991.98px) {
-  .sports-section {
-    /* Perspective: full-width first row */
-    /* Focus: 4fr column; Precision: 9fr column */
+  body.page-home .hp-hero__headline {
+    order: 1;
+    padding: 0.75rem 1.5rem 0;
+    margin: 0;
   }
-  .sports-section .sports-header {
-    grid-template-columns: 1fr;
-    margin-bottom: 2.5rem;
+  body.page-home .hp-hero__fig {
+    order: 2;
+    margin: 1.25rem 1.5rem 0;
+    overflow: hidden;
   }
-  .sports-section .sports-grid {
-    grid-template-columns: 4fr 9fr;
+  body.page-home .hp-hero__eyebrow {
+    order: 3;
+    padding: 1.25rem 1.5rem 0;
+    margin: 0;
   }
-  .sports-section .sports-figure:nth-child(1) {
-    grid-column: 1/-1;
+  body.page-home .hp-hero__sub {
+    order: 4;
+    padding: 0.75rem 1.5rem 0;
+    margin: 0;
   }
-  .sports-section .sports-figure:nth-child(2) {
-    grid-column: 1;
+  body.page-home .hp-hero__cta {
+    order: 5;
+    padding: 1rem 1.5rem 2.5rem;
   }
-  .sports-section .sports-figure:nth-child(3) {
-    grid-column: 2;
+  body.page-home .hp-hero__cta .btn {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
   }
 }
-@media (max-width: 575.98px) {
-  .sports-section {
-    padding: 3rem 0;
-    /* Focus (portrait) centred at 70% width */
+@media (min-width: 768px) {
+  body.page-home .hp-hero {
+    overflow: hidden;
+    /* Text block: top-aligned, 24px below navbar */
+    /* Photo: fills right 75%, absolutely positioned */
   }
-  .sports-section .sports-header {
-    grid-template-columns: 1fr;
+  body.page-home .hp-hero__inner {
+    position: relative;
+    min-height: calc(100vh - 4.5rem);
+    display: block;
+  }
+  body.page-home .hp-hero__text {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    width: 56%;
+    padding: 1.5rem 2rem 3rem clamp(1.5rem, 3vw, 4rem);
+  }
+  body.page-home .hp-hero__headline {
+    font-size: clamp(4rem, 10.8vw, 12rem);
+    line-height: 1.08;
+    margin-bottom: 1rem;
+  }
+  body.page-home .hp-hero__eyebrow {
+    margin-bottom: 1rem;
+  }
+  body.page-home .hp-hero__sub {
+    margin-bottom: 1.75rem;
+    max-width: 38ch;
+  }
+  body.page-home .hp-hero__fig {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 25%;
+    margin: 0;
+    border-radius: 0;
+    /* Left-edge fade: solid band then gradual blend, preserving cyclist clarity */
+  }
+  body.page-home .hp-hero__fig img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 30% center;
+    display: block;
+  }
+  body.page-home .hp-hero__fig::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 55%;
+    background: linear-gradient(to right, #DDE1DF 0%, #DDE1DF 10%, rgba(221, 225, 223, 0.88) 30%, rgba(221, 225, 223, 0.15) 58%, rgba(221, 225, 223, 0) 100%);
+    pointer-events: none;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-home .hp-hero__text {
+    width: 57%;
+    padding: 1.5rem 2.5rem 3rem clamp(2.5rem, 4vw, 5rem);
+  }
+  body.page-home .hp-hero__eyebrow {
+    margin-bottom: 1.25rem;
+  }
+  body.page-home .hp-hero__sub {
+    max-width: 44ch;
     margin-bottom: 2rem;
   }
-  .sports-section .sports-grid {
-    grid-template-columns: 1fr;
-    gap: 2rem;
-  }
-  .sports-section .sports-figure:nth-child(2) {
-    width: 70%;
-    margin: 0 auto;
-  }
-  .sports-section .sports-cta {
-    text-align: left;
-  }
 }
-
-/* ── Homepage nature & travel section ───────────────────────────────────── */
-/* Scoped entirely to .nature-section — no global styles affected */
-.nature-section {
-  background-color: #303336;
-  border-top: 1px solid #424548;
-  padding: 5rem 0;
-  /* Desktop: two-column editorial layout — photograph left, content right */
-  /* Below 992px: stack — text above photograph, button below */
+body.page-home .hp-sports {
+  padding: 3rem 0 3rem;
+  scroll-margin-top: 72px;
+  /* Mobile/tablet: flatten col1 wrapper so its children join the grid flow */
+  /* Mobile: push CTA after all three photographs */
+  /* Mobile stagger: Perspective 100%, Focus 70% left, Precision 88% right */
+  /* Tablet: Perspective full-width, Focus + Precision side by side */
+  /* Desktop: asymmetric three-column editorial grid */
 }
-.nature-section .nature-inner {
+body.page-home .hp-sports__inner {
   max-width: 1400px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
-.nature-section .nature-figure {
+body.page-home .hp-sports__header {
+  margin-bottom: 0;
+}
+body.page-home .hp-sports__heading {
+  color: #222426;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+body.page-home .hp-sports__intro {
+  color: #40494B;
+  font-size: 1rem;
+  line-height: 1.7;
+  margin: 0 0 2rem;
+  max-width: 60ch;
+}
+body.page-home .hp-sports__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+body.page-home .hp-sports__col1 {
+  display: contents;
+}
+body.page-home .hp-sports__cta {
+  order: 10;
+}
+body.page-home .hp-sports__fig {
   margin: 0;
 }
-.nature-section .nature-figure img {
+body.page-home .hp-sports__fig img {
   width: 100%;
   height: auto;
   display: block;
 }
-.nature-section .nature-eyebrow {
-  color: #B8BABC;
+body.page-home .hp-sports__fig figcaption {
+  color: #40494B;
   font-size: 0.7rem;
-  letter-spacing: 0.25em;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  margin: 0 0 1.25rem;
-}
-.nature-section .nature-heading {
-  color: #F5F5F3;
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.5rem;
-}
-.nature-section .nature-intro {
-  color: #B8BABC;
-  font-size: 1rem;
-  line-height: 1.7;
-  margin: 0;
-  max-width: 40ch;
-}
-.nature-section .nature-cta .btn {
-  border-radius: 4px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.nature-section .nature-cta .btn-outline-light:hover {
-  background-color: #F5F5F3;
-  border-color: #F5F5F3;
-  color: #222426;
-}
-@media (min-width: 992px) {
-  .nature-section .nature-inner {
-    padding: 0 4rem;
-    display: grid;
-    grid-template-columns: 3fr 2fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  .nature-section .nature-right {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-}
-@media (max-width: 991.98px) {
-  .nature-section {
-    padding: 3rem 0;
-    /* Unwrap .nature-right so its children can be reordered independently */
-  }
-  .nature-section .nature-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .nature-section .nature-right {
-    display: contents;
-  }
-  .nature-section .nature-text {
-    order: 1;
-  }
-  .nature-section .nature-figure {
-    order: 2;
-  }
-  .nature-section .nature-cta {
-    order: 3;
-  }
-  .nature-section .nature-cta .btn {
-    min-height: 44px;
-    padding: 0.5rem 1.25rem;
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
-/* ── Homepage about section ──────────────────────────────────────────────── */
-/* Scoped entirely to .about-section — no global styles affected */
-.about-section {
-  background-color: #222426;
-  border-top: 1px solid #424548;
-  padding: 5rem 0;
-  /* Desktop: two-column editorial — text left, photograph right */
-  /* Below 992px: stack — text above, photograph, button below */
-}
-.about-section .about-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-}
-.about-section .about-figure {
-  margin: 0;
-}
-.about-section .about-figure img {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.about-section .about-eyebrow {
-  color: #B8BABC;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  margin: 0 0 1.25rem;
-}
-.about-section .about-heading {
-  color: #F5F5F3;
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.5rem;
-}
-.about-section .about-intro {
-  color: #B8BABC;
-  font-size: 1rem;
-  line-height: 1.7;
-  margin: 0;
-  max-width: 55ch;
-}
-.about-section .about-intro + .about-section .about-intro {
-  margin-top: 1rem;
-}
-.about-section .about-cta .btn {
-  border-radius: 4px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.about-section .about-cta .btn-outline-light:hover {
-  background-color: #F5F5F3;
-  border-color: #F5F5F3;
-  color: #222426;
-}
-@media (min-width: 992px) {
-  .about-section .about-inner {
-    padding: 0 4rem;
-    display: grid;
-    grid-template-columns: 55fr 45fr;
-    gap: 5rem;
-    align-items: center;
-  }
-  .about-section .about-left {
-    display: flex;
-    flex-direction: column;
-    gap: 2.5rem;
-  }
-}
-@media (max-width: 991.98px) {
-  .about-section {
-    padding: 3rem 0;
-    /* Unwrap .about-left so its children can be reordered independently */
-  }
-  .about-section .about-inner {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-  .about-section .about-left {
-    display: contents;
-  }
-  .about-section .about-text {
-    order: 1;
-  }
-  .about-section .about-figure {
-    order: 2;
-  }
-  .about-section .about-cta {
-    order: 3;
-  }
-  .about-section .about-cta .btn {
-    min-height: 44px;
-    padding: 0.5rem 1.25rem;
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
-/* ── Homepage contact CTA section ───────────────────────────────────────── */
-/* Scoped entirely to .contact-cta-section — no global styles affected */
-.contact-cta-section {
-  background-color: #1B1D1F;
-  border-top: 1px solid #424548;
-  padding: 6rem 0;
-  /* Desktop: wider inner padding */
-  /* Mobile: below 576px — left-align content and CTA */
-}
-.contact-cta-section .contact-cta-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
   text-align: center;
+  margin-top: 0.75rem;
 }
-.contact-cta-section .contact-cta-eyebrow {
-  color: #B8BABC;
-  font-size: 0.7rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  margin: 0 0 1.25rem;
+body.page-home .hp-sports__fig--2 {
+  width: 70%;
 }
-.contact-cta-section .contact-cta-heading {
-  color: #F5F5F3;
-  font-size: clamp(2rem, 3vw, 3rem);
-  font-weight: 900;
-  line-height: 1.1;
+body.page-home .hp-sports__fig--3 {
+  width: 88%;
+  margin-left: auto;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  body.page-home .hp-sports {
+    padding: 5rem 0 4rem;
+    /* order: 10 on __cta keeps it after all figs; span full width for clean row */
+  }
+  body.page-home .hp-sports__intro {
+    margin-bottom: 2.5rem;
+  }
+  body.page-home .hp-sports__heading {
+    font-size: clamp(4rem, 7.7vw, 7.7rem);
+    line-height: 1;
+  }
+  body.page-home .hp-sports__grid {
+    grid-template-columns: 4fr 9fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  body.page-home .hp-sports__cta {
+    grid-column: 1/-1;
+  }
+  body.page-home .hp-sports__fig--1 {
+    grid-column: 1/-1;
+  }
+  body.page-home .hp-sports__fig--2 {
+    grid-column: 1;
+    width: auto;
+  }
+  body.page-home .hp-sports__fig--3 {
+    grid-column: 2;
+    width: auto;
+    margin-left: 0;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-home .hp-sports {
+    padding: 6rem 0 5rem;
+    /* __inner becomes the outer grid so __intro can occupy col 3 above Precision */
+    /* col1 becomes a flex column: Perspective stacked above CTA with 24px gap */
+  }
+  body.page-home .hp-sports__inner {
+    display: grid;
+    grid-template-columns: 5fr 3.5fr 4fr;
+    column-gap: 1.5rem;
+    row-gap: 1.5rem;
+    padding: 0 4rem;
+  }
+  body.page-home .hp-sports__header {
+    grid-column: 1/-1;
+    margin-bottom: 0;
+  }
+  body.page-home .hp-sports__intro {
+    grid-column: 3;
+    grid-row: 2;
+    align-self: start;
+    margin-bottom: 0;
+    z-index: 1;
+  }
+  body.page-home .hp-sports__heading {
+    font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+    line-height: 1;
+  }
+  body.page-home .hp-sports__grid {
+    grid-column: 1/-1;
+    grid-row: 2;
+    grid-template-columns: 5fr 3.5fr 4fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  body.page-home .hp-sports__col1 {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  body.page-home .hp-sports__cta {
+    order: 0;
+  }
+  body.page-home .hp-sports__fig--2 {
+    margin-top: 2rem;
+    width: auto;
+  }
+  body.page-home .hp-sports__fig--3 {
+    margin-top: 5rem;
+    width: auto;
+    margin-left: 0;
+  }
+}
+body.page-home .hp-nature {
+  padding: 4rem 0 3rem;
+  /* Heading — expressive two-line composition; shared typographic base */
+  /* Both lines match the sports heading mobile size */
+  /* Tablet — 768px to 1199px */
+  /* Desktop — 1200px and above */
+}
+body.page-home .hp-nature__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+body.page-home .hp-nature__label {
+  margin-bottom: 0.75rem;
+}
+body.page-home .hp-nature__heading {
+  color: #222426;
+  font-weight: 800;
   letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
   margin: 0 0 1.5rem;
 }
-.contact-cta-section .contact-cta-intro {
-  color: #B8BABC;
+body.page-home .hp-nature__line1 {
+  display: block;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  line-height: 1.08;
+}
+body.page-home .hp-nature__line2 {
+  display: block;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  line-height: 1.08;
+  margin-left: 1.5rem;
+}
+body.page-home .hp-nature__fig {
+  margin: 0 0 1.5rem;
+}
+body.page-home .hp-nature__fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+body.page-home .hp-nature__intro {
+  color: #40494B;
+  font-size: 1rem;
+  line-height: 1.7;
+  max-width: 40ch;
+  margin: 0 0 1.5rem;
+}
+body.page-home .hp-nature .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  body.page-home .hp-nature {
+    padding: 5rem 0 4rem;
+    /* Both lines match sports heading tablet size */
+  }
+  body.page-home .hp-nature__label {
+    margin-bottom: 1rem;
+  }
+  body.page-home .hp-nature__line1 {
+    font-size: clamp(4rem, 7.7vw, 7.7rem);
+    line-height: 1;
+  }
+  body.page-home .hp-nature__line2 {
+    font-size: clamp(4rem, 7.7vw, 7.7rem);
+    line-height: 1;
+    align-self: flex-start;
+    margin-left: 20%;
+  }
+  body.page-home .hp-nature__heading {
+    margin-bottom: 1.5rem;
+  }
+  body.page-home .hp-nature__fig {
+    margin-bottom: 2rem;
+  }
+  body.page-home .hp-nature__intro {
+    max-width: 60ch;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-home .hp-nature {
+    /* Approx 96px between sports bottom padding (5rem=80px) and nature top (1rem=16px) */
+    padding: 1rem 0 5rem;
+    /* Single integrated grid — typography and photography share one layout */
+    /* Flatten all wrappers so their children become direct grid items */
+    /* "The art of" — col 1, row 1; small margin brings lines close together */
+    /* Photo — col 1, starts at row 2 (same row as "stillness") */
+    /* Eyebrow — col 2, row 1; align-self:end nests it against "stillness" below */
+    /* "stillness" — row 2 = same row as photo top, so background intersects
+       the photo's top-right corner. Right-anchored with margin-right to shift
+       slightly left for the 20–30% horizontal overlap into the photo. */
+    /* Supporting content — col 2, row 3; reduced padding keeps it close */
+  }
+  body.page-home .hp-nature__inner {
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 65fr 35fr;
+    column-gap: 2.5rem;
+    align-items: start;
+  }
+  body.page-home .hp-nature__header {
+    display: contents;
+  }
+  body.page-home .hp-nature__heading {
+    display: contents;
+  }
+  body.page-home .hp-nature__grid {
+    display: contents;
+  }
+  body.page-home .hp-nature__line1 {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  body.page-home .hp-nature__fig {
+    grid-column: 1;
+    grid-row: 2/4;
+    margin: 0;
+    z-index: 1;
+    align-self: start;
+  }
+  body.page-home .hp-nature__label {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    text-align: right;
+    margin-bottom: 0.5rem;
+  }
+  body.page-home .hp-nature__line2 {
+    grid-column: 1/-1;
+    grid-row: 2;
+    font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+    line-height: 1;
+    justify-self: end;
+    width: max-content;
+    background-color: #DDE1DF;
+    z-index: 2;
+    margin-left: 0;
+    margin-right: 1.5rem;
+    padding: 0.5rem 0 1.25rem;
+  }
+  body.page-home .hp-nature__content {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-top: 1rem;
+  }
+  body.page-home .hp-nature__intro {
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+}
+body.page-home .hp-about {
+  padding: 5rem 0;
+  /* Mirror photograph — homepage only, not on the About page */
+  /* Tablet — 768px to 1199px */
+  /* Desktop — 1200px and above */
+}
+body.page-home .hp-about__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+body.page-home .hp-about__fig {
+  margin: 0;
+}
+body.page-home .hp-about__fig img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scaleX(-1);
+}
+body.page-home .hp-about__heading {
+  color: #222426;
+  font-size: clamp(2.5rem, 12.1vw, 4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+body.page-home .hp-about__intro {
+  color: #40494B;
   font-size: 1rem;
   line-height: 1.7;
   max-width: 50ch;
-  margin: 0 auto 2.5rem;
+  margin: 0;
 }
-.contact-cta-section .contact-cta-btn .btn {
-  border-radius: 4px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+body.page-home .hp-about__intro + body.page-home .hp-about__intro {
+  margin-top: 1rem;
 }
-.contact-cta-section .contact-cta-btn .btn-secondary:hover {
-  background-color: hsl(183, 31%, 44%);
-  border-color: hsl(183, 31%, 44%);
+body.page-home .hp-about .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 1.5rem;
 }
-@media (min-width: 992px) {
-  .contact-cta-section .contact-cta-inner {
+@media (min-width: 768px) and (max-width: 1199px) {
+  body.page-home .hp-about {
+    padding: 5rem 0 4rem;
+  }
+  body.page-home .hp-about__inner {
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 40fr 60fr;
+    column-gap: 2rem;
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+  body.page-home .hp-about__fig {
+    grid-column: 1;
+    grid-row: 1/span 2;
+    align-self: start;
+  }
+  body.page-home .hp-about__header {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  body.page-home .hp-about__body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  body.page-home .hp-about__heading {
+    font-size: clamp(4rem, 7.7vw, 7.7rem);
+    line-height: 1;
+  }
+}
+@media (min-width: 1200px) {
+  body.page-home .hp-about {
+    padding: 4.5rem 0 6rem;
+  }
+  body.page-home .hp-about__inner {
+    padding: 0 4rem;
+    display: grid;
+    grid-template-columns: 40fr 60fr;
+    column-gap: 3.5rem;
+    row-gap: 1.5rem;
+    align-items: start;
+  }
+  body.page-home .hp-about__fig {
+    grid-column: 1;
+    grid-row: 1/span 2;
+    align-self: start;
+  }
+  body.page-home .hp-about__header {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  body.page-home .hp-about__body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  body.page-home .hp-about__heading {
+    font-size: clamp(4.75rem, 8.2vw, 8.2rem);
+    line-height: 1;
+  }
+  body.page-home .hp-about__intro {
+    max-width: 50ch;
+  }
+  body.page-home .hp-about__intro + body.page-home .hp-about__intro {
+    margin-top: 1rem;
+  }
+}
+body.page-home .hp-contact {
+  padding: 3.5rem 0 3rem;
+  /* Tablet — 768px to 1199px */
+  /* Desktop — 1200px and above */
+}
+body.page-home .hp-contact__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+body.page-home .hp-contact__heading {
+  color: #222426;
+  font-size: clamp(2.5rem, 15.5vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+body.page-home .hp-contact .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 768px) and (max-width: 1199px) {
+  body.page-home .hp-contact {
+    padding: 5rem 0 3.5rem;
+  }
+  body.page-home .hp-contact__heading {
+    font-size: clamp(4rem, 11vw, 9rem);
+  }
+}
+@media (min-width: 1200px) {
+  body.page-home .hp-contact {
+    padding: 3.5rem 0 4rem;
+  }
+  body.page-home .hp-contact__inner {
     padding: 0 4rem;
   }
-}
-@media (max-width: 575.98px) {
-  .contact-cta-section {
-    padding: 3rem 0;
+  body.page-home .hp-contact__heading {
+    font-size: clamp(6.5rem, 8.8vw, 8rem);
   }
-  .contact-cta-section .contact-cta-inner {
-    text-align: left;
-  }
-  .contact-cta-section .contact-cta-intro {
-    margin-left: 0;
-    margin-right: 0;
-  }
-  .contact-cta-section .contact-cta-btn .btn {
-    min-height: 44px;
-    padding: 0.5rem 1.25rem;
-    display: inline-flex;
-    align-items: center;
+  body.page-home .hp-contact__heading br {
+    display: none;
   }
 }
 
+/* end body.page-home */
+/* ── Dark theme: sports portfolio, event galleries ──────────────────────────── */
+/* Add body.page-dark via Jinja block body_class on dark-themed pages.          */
+/* Header colours override the light defaults from :root using CSS custom props. */
+body.page-dark {
+  background-color: #222426;
+  /* Dark header custom properties — override :root light defaults */
+  --nav-bg: #222426;
+  --nav-border: rgba(221, 225, 223, 0.1);
+  --nav-link: #DDE1DF;
+  --nav-accent: #9CC9CB;
+  --nav-logo-filter: none;
+  --nav-social: #DDE1DF;
+  --nav-toggler-border: rgba(221, 225, 223, 0.2);
+  --nav-toggler-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255%2C 255%2C 255%2C 0.55%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  --nav-close: rgba(221, 225, 223, 0.9);
+  --nav-collapse-bg: #222426;
+  --nav-collapse-border: rgba(221, 225, 223, 0.15);
+  /* Scrolled-state companion values (mineral-grey bg, anthracite text) */
+  --nav-bg-s: #DDE1DF;
+  --nav-border-s: rgba(34, 36, 38, 0.1);
+  --nav-link-s: #222426;
+  --nav-accent-s: #396B6E;
+  --nav-logo-filter-s: brightness(0);
+  --nav-social-s: #40494B;
+  /* ── Buttons on dark pages: outline variant uses mineral-grey ── */
+}
+body.page-dark .btn-outline-dark {
+  --bs-btn-color: #DDE1DF;
+  --bs-btn-border-color: #DDE1DF;
+  --bs-btn-hover-bg: #DDE1DF;
+  --bs-btn-hover-border-color: #DDE1DF;
+  --bs-btn-hover-color: #222426;
+  --bs-btn-active-bg: #DDE1DF;
+  --bs-btn-active-border-color: #DDE1DF;
+  --bs-btn-active-color: #222426;
+}
+
+/* end body.page-dark */
 #flash-message {
   margin-bottom: 20px;
   max-width: 100%;
@@ -820,17 +1083,23 @@ body.page-home .navbar {
 
 /* Disable animation for users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar .nav-link,
+  .navbar-brand img,
+  .nav-social-link {
+    transition: none;
+  }
   .navbar .nav-link::after {
     transition: none;
   }
-  .homepage-hero .hero-cta .btn {
+  .btn {
     transition: none;
   }
 }
 /* ── Mobile navigation ──────────────────────────────────────────────────────── */
 /* Hamburger ↔ close icon: Bootstrap sets aria-expanded on the button via JS */
 .navbar-toggler {
-  border-color: rgba(255, 255, 255, 0.2);
+  border-color: var(--nav-toggler-border);
   border-radius: 4px;
   /* Fixed 44×44px so both icons share identical button dimensions */
   width: 44px;
@@ -852,7 +1121,7 @@ body.page-home .navbar {
 }
 .navbar-toggler .nav-icon-close {
   display: none;
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--nav-close);
   font-size: 1.25rem;
 }
 .navbar-toggler[aria-expanded=true] .nav-icon-open {
@@ -860,6 +1129,10 @@ body.page-home .navbar {
 }
 .navbar-toggler[aria-expanded=true] .nav-icon-close {
   display: inline-block;
+}
+
+.navbar-toggler-icon {
+  background-image: var(--nav-toggler-icon);
 }
 
 @media (max-width: 991.98px) {
@@ -882,6 +1155,7 @@ body.page-home .navbar {
   /* 24px breathing room between the logo row and the first menu link */
   .navbar-collapse {
     padding-top: 1.5rem;
+    background-color: var(--nav-collapse-bg);
   }
   /* 44px touch target; remove Bootstrap's nav-link horizontal padding so
      nav text starts at the same 24px inset as the visible logo mark */
@@ -899,16 +1173,16 @@ body.page-home .navbar {
   }
   /* Social icons — subtle divider above, bottom breathing room */
   .nav-social-icons {
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid var(--nav-collapse-border);
     margin-top: 0.5rem;
     padding-top: 1rem;
     padding-bottom: 1rem;
     margin-left: 0 !important;
   }
 }
-/* Below 360px — stack buttons full-width */
+/* Below 360px — stack hero buttons full-width */
 @media (max-width: 359px) {
-  .homepage-hero .hero-cta .btn {
+  body.page-home .hp-hero__cta .btn {
     width: 100%;
   }
 }
