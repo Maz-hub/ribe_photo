@@ -1,62 +1,89 @@
 {% extends 'base.html' %}
+{% block body_class %}page-light{% endblock %}
 
 {% block title %}Ribe Photo | Swiss Alps in Winter{% endblock %}
 {% block meta_description %}Winter in the Swiss Alps — stark white peaks, raking golden light across snow, and raw mountain silence. Photography by Andrea Ribero.{% endblock %}
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<section>
-  <div class="container">
-    <p class="text-justify my-2 mt-5">
-      Winter strips the Alps down to their essentials. The colour palette
-      narrows to whites and greys and the deep blue of a cold sky, and somehow
-      that simplicity makes everything feel more dramatic. Snow settles over the
-      landscape like silence made visible, smoothing out the rough edges of
-      summer and leaving behind something pure and austere.
-    </p>
-    <p class="text-justify mb-2">
-      The light behaves differently in winter. Low on the horizon, it rakes
-      across snow-covered slopes at a shallow angle, throwing every small
-      undulation into relief. A shadow can stretch for hundreds of metres.
-      Midday brings a brilliance that is almost blinding, while dusk turns the
-      peaks pink and orange before the cold blue of night takes hold.
-    </p>
-    <p class="text-justify my-2">
-      There is a particular stillness in the mountains at this time of year.
-      The tourists thin out, the summer sounds disappear, and what remains is
-      wind, snow, and stone. It demands attention and patience, but for those
-      willing to wait, the Alps in winter reveal a raw, unguarded beauty.
-    </p>
-    <p class="text-justify mb-5">
-      These photographs are collected from those quiet winter days, moments
-      where the cold and the light conspired to produce something worth
-      stopping for.
-    </p>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="ng-header">
+  <div class="ng-header__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
+    <p class="ng-eyebrow">Swiss Alps</p>
+    <h1 class="ng-title">Winter vibes</h1>
   </div>
 </section>
 
-<div class="container-lg mt-5">
-  <div class="masonry-grid">
-    {% for image in project_images %}
-    <div class="gallery-item">
-      <!-- data-lightbox marks this link for the custom lightbox -->
-      <!-- data-title is the caption shown below the image -->
-      <a
-        href="{{ image.url }}"
-        data-lightbox
-        data-title="{{ image.title }}"
-      >
-        <img src="{{ image.url }}" alt="{{ image.title }}" class="img-fluid" loading="lazy" />
-      </a>
+<!-- ── Opening feature: banner photograph + introductory text ─────────────── -->
+<section class="ng-feature">
+  <div class="ng-feature__inner">
+
+    <div class="ng-feature__photo">
+      <img
+        src="{{ banner_url }}"
+        alt="Swiss Alps in winter — snow-covered slopes and cold blue sky"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    {% endfor %}
+
+    <div class="ng-feature__text">
+      <p>Winter strips the Alps down to their essentials. The colour palette
+        narrows to whites and greys and the deep blue of a cold sky, and somehow
+        that simplicity makes everything feel more dramatic. Snow settles over the
+        landscape like silence made visible, smoothing out the rough edges of
+        summer and leaving behind something pure and austere.</p>
+      <p>The light behaves differently in winter. Low on the horizon, it rakes
+        across snow-covered slopes at a shallow angle, throwing every small
+        undulation into relief. A shadow can stretch for hundreds of metres.
+        Midday brings a brilliance that is almost blinding, while dusk turns the
+        peaks pink and orange before the cold blue of night takes hold.</p>
+      <p>There is a particular stillness in the mountains at this time of year.
+        The tourists thin out, the summer sounds disappear, and what remains is
+        wind, snow, and stone. It demands attention and patience, but for those
+        willing to wait, the Alps in winter reveal a raw, unguarded beauty.</p>
+      <p>These photographs are collected from those quiet winter days, moments
+        where the cold and the light conspired to produce something worth
+        stopping for.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Photography gallery ────────────────────────────────────────────────── -->
+<section class="ng-gallery">
+  <div class="ng-gallery__inner">
+    <div class="gallery-grid">
+      {% for image in project_images %}
+      <div class="gallery-item">
+        <a
+          href="{{ image.url }}"
+          data-lightbox
+          data-title="{{ image.title }}"
+        >
+          <img
+            src="{{ image.url }}"
+            alt="{{ image.title }}"
+            {% if image.width and image.height %}
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing back link ───────────────────────────────────────────────────── -->
+<div class="ng-foot">
+  <div class="ng-foot__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
   </div>
 </div>
+
 {% endblock %}

@@ -1,18 +1,16 @@
 // NAVBAR SCROLL EFFECT
+// Threshold: 72px. Adds `is-scrolled` to .navbar on scroll.
+// CSS gates colour inversion to desktop ≥1200px via @media — no JS branching needed.
+const NAVBAR_SCROLL_THRESHOLD = 72;
+
 function userScroll() {
   const navbar = document.querySelector(".navbar");
   const toTopBtn = document.querySelector("#to-top");
 
   window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add("bg-dark");
-      navbar.classList.add("navbar-sticky");
-      toTopBtn.classList.add("show");
-    } else {
-      navbar.classList.remove("bg-dark");
-      navbar.classList.remove("navbar-sticky");
-      toTopBtn.classList.remove("show");
-    }
+    const scrolled = window.scrollY > NAVBAR_SCROLL_THRESHOLD;
+    navbar.classList.toggle("is-scrolled", scrolled);
+    toTopBtn.classList.toggle("show", scrolled);
   });
 }
 
@@ -34,23 +32,23 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
 
 // run when DOM is loaded / Event Listeners
 document.addEventListener("DOMContentLoaded", userScroll);
+
+// Close mobile navbar when any nav link is clicked.
+// Handles in-page anchor links (e.g. SPORTS) that would otherwise leave the
+// menu open because no full page navigation occurs.
+document.addEventListener("DOMContentLoaded", () => {
+  const navbarCollapse = document.getElementById("navbarNavDropdown");
+  document.querySelectorAll(".navbar-nav .nav-link").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (navbarCollapse.classList.contains("show")) {
+        const bsCollapse = bootstrap.Collapse.getInstance(navbarCollapse);
+        if (bsCollapse) bsCollapse.hide();
+      }
+    });
+  });
+});
 document.querySelector("#to-top").addEventListener("click", scrollToTop);
 
-// MASONRY
-window.onload = () => {
-  const grid = document.querySelector(".masonry-grid");
-  if (grid) {
-    const masonryInstance = new Masonry(grid, {
-      itemSelector: ".gallery-item",
-      gutter: 10,
-    });
-
-    // Force Masonry to re-layout after window resizing
-    window.addEventListener("resize", () => {
-      masonryInstance.layout();
-    });
-  }
-};
 
 // LIGHTBOX
 (function () {

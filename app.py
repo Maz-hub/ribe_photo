@@ -1,9 +1,11 @@
-from flask import Flask, render_template, request, Response
+from flask import Flask, render_template, request, Response, abort
 from cloudinary.utils import cloudinary_url
 import cloudinary
 import cloudinary.api  # required: `import cloudinary` alone does not load submodules
 import html as html_lib  # used to escape user input in send_email to prevent XSS
+import json
 import os
+from pathlib import Path
 from sendgrid import SendGridAPIClient
 from sendgrid.helpers.mail import Mail
 from dotenv import load_dotenv
@@ -25,26 +27,180 @@ cloudinary.config(
     secure=True
 )
 
+SPORTS_EVENTS = [
+    {
+        "slug": "3-jours-daigle-2026",
+        "title": "3 Jours d'Aigle",
+        "sport": "Track cycling",
+        "classification": "UCI Class 1",
+        "start_date": "2026-09-24",
+        "end_date": "2026-09-26",
+        "date_display": "24–26 September 2026",
+        "venue": "UCI World Cycling Centre",
+        "city": "Aigle",
+        "country": "Switzerland",
+        "cloudinary_id": "_R5A0220_aodh3h",
+        "alt_text": "3 Jours d'Aigle 2026 — track cycling at UCI World Cycling Centre, Aigle",
+        "published": True,
+    },
+]
+
+
+def _render_event(event):
+    return {**event, "feature_url": cloudinary_url(event["cloudinary_id"])[0]}
+
+
+# ---------------------------------------------------------------------------
+# Gallery helpers — each route calls cloudinary.api.resources_by_ids()
+# ---------------------------------------------------------------------------
+
+_FULL_WIDTHS  = [800, 1200, 1600, 1920]
+_TWO_WIDTHS   = [600, 900, 1200]
+_THREE_WIDTHS = [400, 600, 800]
+
+_SIZES_FULL  = "(min-width: 1400px) 1320px, (min-width: 1200px) calc(100vw - 8rem), calc(100vw - 3rem)"
+_SIZES_TWO   = "(min-width: 1200px) calc(50vw - 5rem), (min-width: 768px) 50vw, calc(100vw - 3rem)"
+_SIZES_THREE = "(min-width: 768px) 33vw, calc(100vw - 3rem)"
+
+
+def _gallery_image(public_id, images_by_id, widths, sizes):
+    """Build an image dict with srcset URLs. Local URL generation only — no API call."""
+    meta  = images_by_id.get(public_id, {})
+    ctx   = meta.get("context", {})
+    alt   = ctx.get("alt") or ctx.get("caption") or "3 Jours d'Aigle 2026 — Track Cycling"
+    srcset = ", ".join(
+        f"{cloudinary_url(public_id, width=w, crop='scale')[0]} {w}w"
+        for w in widths
+    )
+    return {
+        "public_id":    public_id,
+        "src":          cloudinary_url(public_id, width=max(widths), crop="scale")[0],
+        "lightbox_src": cloudinary_url(public_id)[0],
+        "srcset":       srcset,
+        "sizes":        sizes,
+        "alt":          alt,
+        "caption":      ctx.get("caption", ""),
+        "width":        meta.get("width", 0),
+        "height":       meta.get("height", 0),
+    }
+
+
+def _build_gallery_blocks(manifest):
+    """Convert manifest editorial_order into rendered block dicts. No API calls."""
+    by_id = {img["public_id"]: img for img in manifest.get("images", [])}
+    texts = manifest.get("texts", {})
+    gi    = _gallery_image  # shorthand
+
+    blocks = []
+    for blk in manifest.get("editorial_order", []):
+        btype = blk.get("type")
+        out   = {"type": btype}
+
+        if btype == "full":
+            out["image"] = gi(blk["id"], by_id, _FULL_WIDTHS, _SIZES_FULL)
+
+        elif btype == "two":
+            out["images"] = [gi(pid, by_id, _TWO_WIDTHS, _SIZES_TWO) for pid in blk["ids"]]
+
+        elif btype == "three-portrait":
+            out["images"] = [gi(pid, by_id, _THREE_WIDTHS, _SIZES_THREE) for pid in blk["ids"]]
+
+        elif btype == "mixed-two":
+            ids = blk["ids"]
+            ar0 = by_id.get(ids[0], {}).get("aspect_ratio") or 1.0
+            ar1 = by_id.get(ids[1], {}).get("aspect_ratio") or 1.0
+            total = ar0 + ar1
+            pct0  = round(ar0 / total * 100)
+            pct1  = 100 - pct0
+            out["grid_columns"] = f"{ar0:.3f}fr {ar1:.3f}fr"
+            out["images"] = [
+                gi(ids[0], by_id, _TWO_WIDTHS, f"(min-width: 768px) {pct0}vw, calc(100vw - 3rem)"),
+                gi(ids[1], by_id, _TWO_WIDTHS, f"(min-width: 768px) {pct1}vw, calc(100vw - 3rem)"),
+            ]
+
+        elif btype == "text-photo":
+            out["text"]  = texts.get(blk["text_key"], [])
+            out["image"] = gi(blk["id"], by_id, _TWO_WIDTHS, _SIZES_TWO)
+
+        elif btype == "photo-text":
+            out["image"] = gi(blk["id"], by_id, _TWO_WIDTHS, _SIZES_TWO)
+            out["text"]  = texts.get(blk["text_key"], [])
+
+        elif btype == "text":
+            out["text"] = texts.get(blk["text_key"], [])
+
+        blocks.append(out)
+    return blocks
+
+
+def _load_event_gallery(slug):
+    """Return rendered gallery blocks from the event manifest, or None if no manifest."""
+    path = Path(__file__).parent / "data" / "events" / slug / "manifest.json"
+    if not path.exists():
+        return None
+    with open(path) as fh:
+        manifest = json.load(fh)
+    blocks = _build_gallery_blocks(manifest)
+    return blocks if blocks else None
+
+
+@app.route("/sports")
+def sports():
+    published = sorted(
+        [e for e in SPORTS_EVENTS if e["published"]],
+        key=lambda e: e["start_date"],
+        reverse=True,
+    )
+    latest = _render_event(published[0]) if published else None
+    previous = [_render_event(e) for e in published[1:]]
+    return render_template("sports.html", latest_event=latest, previous_events=previous)
+
+
+@app.route("/sports/<slug>")
+def sports_event(slug):
+    published = {e["slug"]: e for e in SPORTS_EVENTS if e["published"]}
+    event = published.get(slug)
+    if event is None:
+        abort(404)
+    return render_template(
+        "sports_event.html",
+        event=_render_event(event),
+        gallery_blocks=_load_event_gallery(slug),
+    )
+
+
 @app.route('/')
 def index():
-    # Slides
-    public_ids = [
-        "Leman_Ribe_Photo_2_kjqykc",
-        "Ribe_Photo_Grece_Athens_11_eulu8u",
-        "Summer_Ribe_Photo_18_uk9pw3",
-        "Winter_Ribe_Photo_5_fkcfgr",
+    hero_image_id = "R5A1359_ucg252"
+    hero_image_url = cloudinary_url(hero_image_id)[0]
+
+    sports_data = [
+        ("R5A1412_dxb948",  "Perspective"),
+        ("_R5A1964_urgx3x", "Focus"),
+        ("R5A1453_upmkkp",  "Precision"),
+    ]
+    sports_images = [
+        {"url": cloudinary_url(sid)[0], "caption": cap}
+        for sid, cap in sports_data
     ]
 
-    slide_urls = [cloudinary_url(public_id)[0] for public_id in public_ids]
+    nature_image_url = cloudinary_url("Leman_Ribe_Photo_2_rdyged")[0]
+    about_image_url = cloudinary_url("Andrea_Ribero_qoxohn")[0]
 
-    return render_template("index.html", slide_urls=slide_urls)
+    return render_template(
+        "index.html",
+        hero_image_url=hero_image_url,
+        sports_images=sports_images,
+        nature_image_url=nature_image_url,
+        about_image_url=about_image_url,
+    )
 
 @app.route("/galleries")
 def galleries():
-    # Public ID for the banner photo
-    banner_id = "ribe_About_wnx8bn"
-
-    # Public IDs for the project images
+    # Cover photographs for each collection, in index order:
+    # [0] plitvice  [1] dubrovnik  [2] lake_leman  [3] mountains_autumn
+    # [4] sahara    [5] mushrooms  [6] mountains_summer
+    # [7] mountains_winter  [8] greece
     project_ids = [
         "Title_dbotoo",
         "Title_tpdmtb",
@@ -56,11 +212,8 @@ def galleries():
         "Winter_Ribe_Photo_Title_l0qjuy",
         "Ribe_Photo_Grece_Title_xsquzx",
     ]
-
-    banner_url = cloudinary_url(banner_id)[0]
-    project_urls = [cloudinary_url(project_id)[0] for project_id in project_ids]
-
-    return render_template("galleries.html", banner_url=banner_url, project_urls=project_urls)
+    project_urls = [cloudinary_url(pid)[0] for pid in project_ids]
+    return render_template("galleries.html", project_urls=project_urls)
 
 @app.route("/lake_leman")
 def lake_leman():
@@ -98,8 +251,10 @@ def lake_leman():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in lake_leman_ids
     ]
@@ -164,8 +319,10 @@ def plitvice_national_park_croatia():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in plitvice_national_park_croatia_ids
     ]
@@ -233,8 +390,10 @@ def dubrovnik_croatia():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in dubrovnik_croatia_ids
     ]
@@ -285,8 +444,10 @@ def mountains_autumn():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mountains_autumn_ids
     ]
@@ -327,8 +488,10 @@ def sahara_sands():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in sahara_sands_ids
     ]
@@ -372,8 +535,10 @@ def mushrooms():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mushrooms_ids
     ]
@@ -425,8 +590,10 @@ def mountains_summer():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mountains_summer_ids
     ]
@@ -474,8 +641,10 @@ def mountains_winter():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in mountains_winter_ids
     ]
@@ -532,8 +701,10 @@ def greece():
     # Rebuild the list in the original curated order, pairing each URL with its caption
     project_images = [
         {
-            "url": cloudinary_url(image_id)[0],
-            "title": by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "url":    cloudinary_url(image_id)[0],
+            "title":  by_id.get(image_id, {}).get("context", {}).get("custom", {}).get("caption", "No Title"),
+            "width":  by_id.get(image_id, {}).get("width"),
+            "height": by_id.get(image_id, {}).get("height"),
         }
         for image_id in greece_ids
     ]
@@ -543,22 +714,21 @@ def greece():
 
 @app.route("/about")
 def about():
-    # Banner Image
+    # B&W biographical photograph — spread photo 2
     banner_id = "Andrea_Ribero_bio_photo_qltpgn"
     banner_url = cloudinary_url(banner_id)[0]
 
-    # Other Images
-    first_image_id = "5dmk4-Canon_cug99m"
-    first_image_url = cloudinary_url(first_image_id)[0]
+    # Opening portrait — existing photograph from homepage About section
+    about_portrait_url = cloudinary_url("Andrea_Ribero_qoxohn")[0]
 
-    second_image_id = "canon1635_2_ekdqcg"
-    second_image_url = cloudinary_url(second_image_id)[0]
+    # Andrea photographing the lake — previously used as Nature & Travel banner
+    spread_photo_url = cloudinary_url("ribe_About_wnx8bn")[0]
 
     return render_template(
-        "about.html", 
+        "about.html",
         banner_url=banner_url,
-        first_image_url=first_image_url,
-        second_image_url=second_image_url
+        about_portrait_url=about_portrait_url,
+        spread_photo_url=spread_photo_url,
     )
 
 
@@ -655,6 +825,7 @@ def sitemap_xml():
     base = "https://ribe.photo"
     pages = [
         "/",
+        "/sports",
         "/galleries",
         "/mountains_summer",
         "/mountains_autumn",
@@ -667,7 +838,7 @@ def sitemap_xml():
         "/plitvice_national_park_croatia",
         "/about",
         "/contact",
-    ]
+    ] + [f"/sports/{e['slug']}" for e in SPORTS_EVENTS if e["published"]]
     urls = "\n".join(
         f"  <url><loc>{base}{page}</loc></url>" for page in pages
     )

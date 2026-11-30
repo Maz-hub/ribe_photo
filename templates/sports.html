@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block body_class %}page-dark{% endblock %}
+
+{% block title %}Ribe Photo | Sports Photography{% endblock %}
+{% block meta_description %}Sports photography by Andrea Ribero — track cycling, UCI events, and the moments that define competition. Based in Switzerland.{% endblock %}
+{% block og_image %}{{ latest_event.feature_url if latest_event else '' }}{% endblock %}
+
+{% block content %}
+
+<!-- ── Page title ─────────────────────────────────────────────────────────── -->
+<section class="sp-title-section">
+  <div class="sp-title-section__inner">
+    <h1 class="sp-page-title">Sports<br/>photography</h1>
+  </div>
+</section>
+
+<!-- ── Latest event feature ───────────────────────────────────────────────── -->
+{% if latest_event %}
+<section class="sp-feature">
+  <div class="sp-feature__inner">
+    <figure class="sp-feature__fig">
+      <img
+        src="{{ latest_event.feature_url }}"
+        alt="{{ latest_event.alt_text }}"
+        loading="eager"
+      />
+    </figure>
+    <div class="sp-feature__info">
+      <p class="sp-eyebrow">LATEST PROJECT</p>
+      <p class="sp-discipline-label">{{ latest_event.sport }} · {{ latest_event.classification }}</p>
+      <h2 class="sp-feature__title">{{ latest_event.title }}</h2>
+      <p class="sp-feature__dates">{{ latest_event.date_display }}</p>
+      <p class="sp-feature__location">{{ latest_event.venue }}<br/>{{ latest_event.city }}, {{ latest_event.country }}</p>
+      <a href="{{ url_for('sports_event', slug=latest_event.slug) }}" class="btn btn-secondary">Explore event</a>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── Previous events archive ────────────────────────────────────────────── -->
+{% if previous_events %}
+<section class="sp-archive">
+  <div class="sp-archive__inner">
+    <p class="sp-eyebrow">PREVIOUS EVENTS</p>
+    <div class="sp-archive__grid">
+      {% for event in previous_events %}
+      <div class="sp-archive__item">
+        <a href="{{ url_for('sports_event', slug=event.slug) }}" class="sp-archive__link">
+          <figure class="sp-archive__fig">
+            <img
+              src="{{ event.feature_url }}"
+              alt="{{ event.alt_text }}"
+              loading="lazy"
+            />
+          </figure>
+          <div class="sp-archive__meta">
+            <p class="sp-discipline-label">{{ event.sport }}</p>
+            <h3 class="sp-archive__title">{{ event.title }}</h3>
+            <p class="sp-archive__dates">{{ event.date_display }}</p>
+          </div>
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ── Contact CTA ────────────────────────────────────────────────────────── -->
+{% include 'partials/contact_cta.html' %}
+
+{% endblock %}

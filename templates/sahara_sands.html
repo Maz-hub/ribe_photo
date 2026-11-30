@@ -1,62 +1,91 @@
 {% extends 'base.html' %}
+{% block body_class %}page-light{% endblock %}
 
 {% block title %}Ribe Photo | Sahara Sands{% endblock %}
 {% block meta_description %}When Saharan dust drifted across Switzerland, it painted Lake Léman orange. Rare atmospheric photography along the Riviera Vaudoise by Andrea Ribero.{% endblock %}
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<section>
-  <div class="container">
-    <p class="text-justify my-2 mt-5">
-      Last March, the skies over the Riviera Vaudoise took on a strange and
-      otherworldly glow as a massive cloud of Saharan dust drifted across
-      Europe. The sands of the Sahara, carried thousands of kilometers by
-      powerful winds, transformed the landscape here in Switzerland. Everything
-      was cloaked in an orange haze, as if the whole world had been painted in
-      shades of sunset.
-    </p>
-    <p class="text-justify mb-2">
-      The effect on the lakeside was surreal. The mountains, usually so crisp
-      against a blue sky, were softened, wrapped in a veil of desert dust that
-      gave the scene an eerie, almost dreamlike quality. The usual clarity of
-      Lake Geneva was replaced by a moody, sepia-toned reflection that seemed
-      like something out of another world. There was a heaviness in the air, an
-      earthy scent, as if a part of the Sahara had come to visit, leaving its
-      mark on everything it touched.
-    </p>
-    <p class="text-justify mb-5">
-      These photos capture that rare moment. The rocks along the lakeside, the
-      mountains in the distance, even the calm surface of the water, all tinted
-      in an orange glow that felt more like a memory than reality. For a brief
-      time, the familiar Swiss landscape was transformed, borrowing the colors
-      and mystery of a distant desert. This was nature’s own filter, a reminder
-      of the unseen forces at play, shaping our world in unexpected ways.
-    </p>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="ng-header">
+  <div class="ng-header__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
+    <p class="ng-eyebrow">Riviera Vaudoise</p>
+    <h1 class="ng-title">Sahara sand</h1>
   </div>
 </section>
 
-<div class="container-lg mt-5">
-  <div class="masonry-grid">
-    {% for image in project_images %}
-    <div class="gallery-item">
-      <!-- data-lightbox marks this link for the custom lightbox -->
-      <!-- data-title is the caption shown below the image -->
-      <a
-        href="{{ image.url }}"
-        data-lightbox
-        data-title="{{ image.title }}"
-      >
-        <img src="{{ image.url }}" alt="{{ image.title }}" class="img-fluid" loading="lazy" />
-      </a>
+<!-- ── Opening feature: banner photograph + introductory text ─────────────── -->
+<section class="ng-feature">
+  <div class="ng-feature__inner">
+
+    <div class="ng-feature__photo">
+      <img
+        src="{{ banner_url }}"
+        alt="Saharan dust over Lake Léman — orange haze on the Riviera Vaudoise"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    {% endfor %}
+
+    <div class="ng-feature__text">
+      <p>Last March, the skies over the Riviera Vaudoise took on a strange and
+        otherworldly glow as a massive cloud of Saharan dust drifted across
+        Europe. The sands of the Sahara, carried thousands of kilometers by
+        powerful winds, transformed the landscape here in Switzerland. Everything
+        was cloaked in an orange haze, as if the whole world had been painted in
+        shades of sunset.</p>
+      <p>The effect on the lakeside was surreal. The mountains, usually so crisp
+        against a blue sky, were softened, wrapped in a veil of desert dust that
+        gave the scene an eerie, almost dreamlike quality. The usual clarity of
+        Lake Geneva was replaced by a moody, sepia-toned reflection that seemed
+        like something out of another world. There was a heaviness in the air, an
+        earthy scent, as if a part of the Sahara had come to visit, leaving its
+        mark on everything it touched.</p>
+      <p>These photos capture that rare moment. The rocks along the lakeside, the
+        mountains in the distance, even the calm surface of the water, all tinted
+        in an orange glow that felt more like a memory than reality. For a brief
+        time, the familiar Swiss landscape was transformed, borrowing the colors
+        and mystery of a distant desert. This was nature's own filter, a reminder
+        of the unseen forces at play, shaping our world in unexpected ways.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Photography gallery ────────────────────────────────────────────────── -->
+<section class="ng-gallery">
+  <div class="ng-gallery__inner">
+    <div class="gallery-grid">
+      {% for image in project_images %}
+      <div class="gallery-item">
+        <a
+          href="{{ image.url }}"
+          data-lightbox
+          data-title="{{ image.title }}"
+        >
+          <img
+            src="{{ image.url }}"
+            alt="{{ image.title }}"
+            {% if image.width and image.height %}
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing back link ───────────────────────────────────────────────────── -->
+<div class="ng-foot">
+  <div class="ng-foot__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
   </div>
 </div>
+
 {% endblock %}

@@ -3,3 +3,4 @@ virt/
 .env
 *.pyc
 node_modules/
+data/events/*/contact_sheet.html

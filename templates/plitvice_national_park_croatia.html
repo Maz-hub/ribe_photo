@@ -1,69 +1,96 @@
 {% extends 'base.html' %}
+{% block body_class %}page-light{% endblock %}
 
 {% block title %}Ribe Photo | Plitvice National Park, Croatia{% endblock %}
 {% block meta_description %}Photography from Plitvice Lakes National Park — turquoise waters, cascading waterfalls, and ancient forest in Croatia. By Andrea Ribero.{% endblock %}
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<section>
-  <div class="container">
-    <p class="text-justify my-2 mt-5">
-      Plitvice National Park isn’t just a place you visit; it’s a place that
-      sinks into you. This is where water meets rock, forest, and sky, creating
-      something that feels timeless and untouched. Walking through Plitvice,
-      you’re surrounded by the sound of water: cascading, rushing, trickling, each
-      fall and stream telling its own story. The waterfalls here are raw and
-      relentless, carving their paths through stone, as if they’ve been here
-      forever and will be long after we’re gone.
-    </p>
-    <p class="text-justify mb-2">
-      The lakes are something else, too. Crystal-clear and turquoise, they’re so
-      vivid it’s like they’ve stolen a piece of the sky. There’s a quiet
-      strength to them, reflecting the dense greenery and rugged cliffs, giving
-      you the sense that you’re part of something ancient. On a calm day, the
-      water mirrors everything perfectly, like it’s inviting you to see the
-      world as it really is, layered, beautiful, and a little mysterious.
-    </p>
-    <p class="text-justify my-2">
-      And then there’s the forest. Deep, dark, and alive. You feel it as you
-      wander through, that sense of nature wrapping around you, each tree and
-      leaf part of a story that’s been unfolding for centuries. Plitvice is the
-      kind of place that whispers to you, that asks you to slow down and just
-      take it all in. Every step, every view, is a reminder of nature’s power
-      and beauty, a beauty that doesn’t need to shout to be heard.
-    </p>
-    <p class="text-justify mb-5">
-      These photos are my attempt to share a piece of that magic, to bring you
-      along on this journey. Plitvice isn’t about the perfect shot or the
-      postcard view; it’s about feeling something real, something untamed. So
-      here’s to Plitvice, a place that lets you see nature in its purest form,
-      no frills, no filters, just the way it’s meant to be.
-    </p>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="ng-header">
+  <div class="ng-header__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
+    <p class="ng-eyebrow">Croatia</p>
+    <h1 class="ng-title">Plitvice National Park</h1>
   </div>
 </section>
 
-<div class="container-lg mt-5">
-  <div class="masonry-grid">
-    {% for image in project_images %}
-    <div class="gallery-item">
-      <!-- data-lightbox marks this link for the custom lightbox -->
-      <!-- data-title is the caption shown below the image -->
-      <a
-        href="{{ image.url }}"
-        data-lightbox
-        data-title="{{ image.title }}"
-      >
-        <img src="{{ image.url }}" alt="{{ image.title }}" class="img-fluid" loading="lazy" />
-      </a>
+<!-- ── Opening feature: banner photograph + introductory text ─────────────── -->
+<section class="ng-feature">
+  <div class="ng-feature__inner">
+
+    <div class="ng-feature__photo">
+      <img
+        src="{{ banner_url }}"
+        alt="Plitvice National Park — turquoise waters and cascading waterfalls in Croatia"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    {% endfor %}
+
+    <div class="ng-feature__text">
+      <p>Plitvice National Park isn't just a place you visit; it's a place that
+        sinks into you. This is where water meets rock, forest, and sky, creating
+        something that feels timeless and untouched. Walking through Plitvice,
+        you're surrounded by the sound of water: cascading, rushing, trickling, each
+        fall and stream telling its own story. The waterfalls here are raw and
+        relentless, carving their paths through stone, as if they've been here
+        forever and will be long after we're gone.</p>
+      <p>The lakes are something else, too. Crystal-clear and turquoise, they're so
+        vivid it's like they've stolen a piece of the sky. There's a quiet
+        strength to them, reflecting the dense greenery and rugged cliffs, giving
+        you the sense that you're part of something ancient. On a calm day, the
+        water mirrors everything perfectly, like it's inviting you to see the
+        world as it really is, layered, beautiful, and a little mysterious.</p>
+      <p>And then there's the forest. Deep, dark, and alive. You feel it as you
+        wander through, that sense of nature wrapping around you, each tree and
+        leaf part of a story that's been unfolding for centuries. Plitvice is the
+        kind of place that whispers to you, that asks you to slow down and just
+        take it all in. Every step, every view, is a reminder of nature's power
+        and beauty, a beauty that doesn't need to shout to be heard.</p>
+      <p>These photos are my attempt to share a piece of that magic, to bring you
+        along on this journey. Plitvice isn't about the perfect shot or the
+        postcard view; it's about feeling something real, something untamed. So
+        here's to Plitvice, a place that lets you see nature in its purest form,
+        no frills, no filters, just the way it's meant to be.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Photography gallery ────────────────────────────────────────────────── -->
+<section class="ng-gallery">
+  <div class="ng-gallery__inner">
+    <div class="gallery-grid">
+      {% for image in project_images %}
+      <div class="gallery-item">
+        <a
+          href="{{ image.url }}"
+          data-lightbox
+          data-title="{{ image.title }}"
+        >
+          <img
+            src="{{ image.url }}"
+            alt="{{ image.title }}"
+            {% if image.width and image.height %}
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing back link ───────────────────────────────────────────────────── -->
+<div class="ng-foot">
+  <div class="ng-foot__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
   </div>
 </div>
+
 {% endblock %}

@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+{% block body_class %}page-dark{% endblock %}
+
+{% block title %}Ribe Photo | {{ event.title }}{% endblock %}
+{% block meta_description %}{{ event.title }} — {{ event.sport }}, {{ event.date_display }}. {{ event.venue }}, {{ event.city }}, {{ event.country }}. Photography by Andrea Ribero.{% endblock %}
+{% block og_image %}{{ event.feature_url }}{% endblock %}
+
+{% block content %}
+
+<!-- ── Event header ───────────────────────────────────────────────────────── -->
+<section class="sp-title-section">
+  <div class="sp-title-section__inner{% if gallery_blocks %} sp-title-section__inner--gallery{% endif %}">
+    <div class="sp-title-section__title-col">
+      <h1 class="sp-page-title">{{ event.title }}</h1>
+    </div>
+    <div class="sp-title-section__meta-col">
+      <p class="sp-discipline-label">{{ event.sport }} · {{ event.classification }}</p>
+      <p class="sp-feature__dates">{{ event.date_display }}</p>
+      <p class="sp-feature__location">{{ event.venue }}<br/>{{ event.city }}, {{ event.country }}</p>
+    </div>
+  </div>
+</section>
+
+{% if gallery_blocks %}
+
+<!-- ── Editorial gallery ──────────────────────────────────────────────────── -->
+<div class="seg-gallery">
+  <div class="seg-gallery__inner">
+
+    {% for block in gallery_blocks %}
+
+    {# ── Full-width photograph ── #}
+    {% if block.type == "full" %}
+    <div class="seg-block seg-block--full">
+      <figure class="seg-fig">
+        <a href="{{ block.image.lightbox_src }}" data-lightbox data-title="{{ block.image.caption }}">
+          <img
+            src="{{ block.image.src }}"
+            srcset="{{ block.image.srcset }}"
+            sizes="{{ block.image.sizes }}"
+            alt="{{ block.image.alt }}"
+            {% if block.image.width and block.image.height %}
+            width="{{ block.image.width }}"
+            height="{{ block.image.height }}"
+            {% endif %}
+            loading="{{ 'eager' if loop.first else 'lazy' }}"
+            {% if loop.first %}fetchpriority="high"{% endif %}
+          />
+        </a>
+      </figure>
+    </div>
+
+    {# ── Text (left) + portrait photograph (right) ── #}
+    {% elif block.type == "text-photo" %}
+    <div class="seg-block seg-block--text-photo">
+      <div class="seg-text">
+        {% for paragraph in block.text %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+      <figure class="seg-fig">
+        <a href="{{ block.image.lightbox_src }}" data-lightbox data-title="{{ block.image.caption }}">
+          <img
+            src="{{ block.image.src }}"
+            srcset="{{ block.image.srcset }}"
+            sizes="{{ block.image.sizes }}"
+            alt="{{ block.image.alt }}"
+            {% if block.image.width and block.image.height %}
+            width="{{ block.image.width }}"
+            height="{{ block.image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </figure>
+    </div>
+
+    {# ── Three portraits side by side ── #}
+    {% elif block.type == "three-portrait" %}
+    <div class="seg-block seg-block--three-portrait">
+      {% for img in block.images %}
+      <figure class="seg-fig">
+        <a href="{{ img.lightbox_src }}" data-lightbox data-title="{{ img.caption }}">
+          <img
+            src="{{ img.src }}"
+            srcset="{{ img.srcset }}"
+            sizes="{{ img.sizes }}"
+            alt="{{ img.alt }}"
+            {% if img.width and img.height %}
+            width="{{ img.width }}"
+            height="{{ img.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </figure>
+      {% endfor %}
+    </div>
+
+    {# ── Mixed orientation: portrait (left) + landscape (right) ── #}
+    {% elif block.type == "mixed-two" %}
+    <div class="seg-block seg-block--mixed-two"{% if block.grid_columns %} style="--mixed-cols: {{ block.grid_columns }}"{% endif %}>
+      {% for img in block.images %}
+      <figure class="seg-fig">
+        <a href="{{ img.lightbox_src }}" data-lightbox data-title="{{ img.caption }}">
+          <img
+            src="{{ img.src }}"
+            srcset="{{ img.srcset }}"
+            sizes="{{ img.sizes }}"
+            alt="{{ img.alt }}"
+            {% if img.width and img.height %}
+            width="{{ img.width }}"
+            height="{{ img.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </figure>
+      {% endfor %}
+    </div>
+
+    {# ── Two photographs side by side ── #}
+    {% elif block.type == "two" %}
+    <div class="seg-block seg-block--two">
+      {% for img in block.images %}
+      <figure class="seg-fig">
+        <a href="{{ img.lightbox_src }}" data-lightbox data-title="{{ img.caption }}">
+          <img
+            src="{{ img.src }}"
+            srcset="{{ img.srcset }}"
+            sizes="{{ img.sizes }}"
+            alt="{{ img.alt }}"
+            {% if img.width and img.height %}
+            width="{{ img.width }}"
+            height="{{ img.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </figure>
+      {% endfor %}
+    </div>
+
+    {# ── Full-width text passage ── #}
+    {% elif block.type == "text" %}
+    <div class="seg-block seg-block--text">
+      <div class="seg-text">
+        {% for paragraph in block.text %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    {# ── Portrait photograph (left) + text (right) ── #}
+    {% elif block.type == "photo-text" %}
+    <div class="seg-block seg-block--photo-text">
+      <figure class="seg-fig">
+        <a href="{{ block.image.lightbox_src }}" data-lightbox data-title="{{ block.image.caption }}">
+          <img
+            src="{{ block.image.src }}"
+            srcset="{{ block.image.srcset }}"
+            sizes="{{ block.image.sizes }}"
+            alt="{{ block.image.alt }}"
+            {% if block.image.width and block.image.height %}
+            width="{{ block.image.width }}"
+            height="{{ block.image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </figure>
+      <div class="seg-text">
+        {% for paragraph in block.text %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% endif %}
+    {% endfor %}
+
+  </div>
+</div>
+
+<!-- ── Back link ──────────────────────────────────────────────────────────── -->
+<div class="seg-back">
+  <div class="seg-back__inner">
+    <a href="{{ url_for('sports') }}" class="seg-back__link">← All sports events</a>
+  </div>
+</div>
+
+{% else %}
+
+<!-- ── Basic feature image (events without a gallery) ────────────────────── -->
+<section class="sp-feature">
+  <div class="sp-feature__inner">
+    <figure class="sp-feature__fig">
+      <img
+        src="{{ event.feature_url }}"
+        alt="{{ event.alt_text }}"
+        loading="eager"
+      />
+    </figure>
+    <div class="sp-feature__info">
+      <p class="sp-discipline-label">{{ event.sport }} · {{ event.classification }}</p>
+      <p class="sp-feature__dates">{{ event.date_display }}</p>
+      <p class="sp-feature__location">{{ event.venue }}<br/>{{ event.city }}, {{ event.country }}</p>
+      <a href="{{ url_for('sports') }}" class="btn btn-outline-dark">← All sports events</a>
+    </div>
+  </div>
+</section>
+
+{% endif %}
+
+<!-- ── Contact CTA ────────────────────────────────────────────────────────── -->
+{% include 'partials/contact_cta.html' %}
+
+{% endblock %}

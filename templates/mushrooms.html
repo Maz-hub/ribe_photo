@@ -1,68 +1,95 @@
 {% extends 'base.html' %}
+{% block body_class %}page-light{% endblock %}
 
 {% block title %}Ribe Photo | Mushrooms{% endblock %}
 {% block meta_description %}Close-up photography of mushrooms and mossy woodland details in the Swiss forest — a quiet world beneath the canopy, by Andrea Ribero.{% endblock %}
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<section>
-  <div class="container">
-    <p class="text-justify my-2 mt-5">
-      Once upon a time… deep in a forest where sunlight filters through a thick
-      canopy, and the ground is blanketed in moss and leaves, a secret world
-      waits. No, it’s not exactly a place of fairies and elves, but it’s close
-      enough that it stirs the imagination. These little clusters of mushrooms,
-      tucked away and barely noticed, bring to life a kind of magic that’s right
-      under our feet.
-    </p>
-    <p class="text-justify mb-2">
-      There’s something enchanting about these tiny, hidden corners of the
-      forest. Mushrooms of all shapes and shades pop up through the damp earth,
-      each one a small mystery. Some grow in clusters, huddling together like a
-      little family, while others stand alone, wrapped in soft moss or leaning
-      against ancient tree roots. They seem delicate, almost fragile, yet they
-      thrive here in the quiet shadows, resilient in a world of their own.
-    </p>
-    <p class="text-justify mb-2">
-      Photographing them feels like capturing a glimpse into another
-      universe, one that operates at its own pace, with its own set of rules. I
-      like to think of it as the forest’s hidden heartbeat, pulsing softly
-      beneath the surface. There’s no grand view, no sweeping landscape here,
-      just the small, humble beauty of nature’s details. And if you let your
-      mind wander, it’s easy to imagine tiny beings living among them, keeping
-      the forest’s secrets.
-    </p>
-    <p class="text-justify mb-5">
-      So here’s to the mushrooms, to the beauty of things overlooked, and to the
-      magic that’s there if you’re willing to look close enough. Not quite a
-      fairy tale, but close enough to make you believe in a little bit of
-      everyday wonder.
-    </p>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="ng-header">
+  <div class="ng-header__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
+    <p class="ng-eyebrow">Swiss Forest</p>
+    <h1 class="ng-title">Mushroom</h1>
   </div>
 </section>
 
-<div class="container-lg mt-5">
-  <div class="masonry-grid">
-    {% for image in project_images %}
-    <div class="gallery-item">
-      <!-- data-lightbox marks this link for the custom lightbox -->
-      <!-- data-title is the caption shown below the image -->
-      <a
-        href="{{ image.url }}"
-        data-lightbox
-        data-title="{{ image.title }}"
-      >
-        <img src="{{ image.url }}" alt="{{ image.title }}" class="img-fluid" loading="lazy" />
-      </a>
+<!-- ── Opening feature: banner photograph + introductory text ─────────────── -->
+<section class="ng-feature">
+  <div class="ng-feature__inner">
+
+    <div class="ng-feature__photo">
+      <img
+        src="{{ banner_url }}"
+        alt="Mushrooms in a Swiss forest — a quiet world beneath the canopy"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    {% endfor %}
+
+    <div class="ng-feature__text">
+      <p>Once upon a time… deep in a forest where sunlight filters through a thick
+        canopy, and the ground is blanketed in moss and leaves, a secret world
+        waits. No, it's not exactly a place of fairies and elves, but it's close
+        enough that it stirs the imagination. These little clusters of mushrooms,
+        tucked away and barely noticed, bring to life a kind of magic that's right
+        under our feet.</p>
+      <p>There's something enchanting about these tiny, hidden corners of the
+        forest. Mushrooms of all shapes and shades pop up through the damp earth,
+        each one a small mystery. Some grow in clusters, huddling together like a
+        little family, while others stand alone, wrapped in soft moss or leaning
+        against ancient tree roots. They seem delicate, almost fragile, yet they
+        thrive here in the quiet shadows, resilient in a world of their own.</p>
+      <p>Photographing them feels like capturing a glimpse into another
+        universe, one that operates at its own pace, with its own set of rules. I
+        like to think of it as the forest's hidden heartbeat, pulsing softly
+        beneath the surface. There's no grand view, no sweeping landscape here,
+        just the small, humble beauty of nature's details. And if you let your
+        mind wander, it's easy to imagine tiny beings living among them, keeping
+        the forest's secrets.</p>
+      <p>So here's to the mushrooms, to the beauty of things overlooked, and to the
+        magic that's there if you're willing to look close enough. Not quite a
+        fairy tale, but close enough to make you believe in a little bit of
+        everyday wonder.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Photography gallery ────────────────────────────────────────────────── -->
+<section class="ng-gallery">
+  <div class="ng-gallery__inner">
+    <div class="gallery-grid">
+      {% for image in project_images %}
+      <div class="gallery-item">
+        <a
+          href="{{ image.url }}"
+          data-lightbox
+          data-title="{{ image.title }}"
+        >
+          <img
+            src="{{ image.url }}"
+            alt="{{ image.title }}"
+            {% if image.width and image.height %}
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing back link ───────────────────────────────────────────────────── -->
+<div class="ng-foot">
+  <div class="ng-foot__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
   </div>
 </div>
+
 {% endblock %}
