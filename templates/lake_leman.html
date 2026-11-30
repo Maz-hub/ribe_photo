@@ -6,73 +6,90 @@
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<section>
-  <div class="container">
-    <p class="text-justify my-2 mt-5">
-      The Swiss coast of Lake Léman is more than just scenic; it’s a place where
-      nature feels powerful, grounding, and alive. Here, by the edge of Geneva’s
-      lake, I find something that pulls me back time and again. The lake is
-      moody, changing with the weather, with light and color that seem almost
-      unreal. It’s the kind of place that has a voice, if you’re willing to
-      listen.
-    </p>
-    <p class="text-justify mb-2">
-      On clear days, the water stretches out in striking shades of blue and
-      green, reflecting the towering Alps in a perfect mirror. But it’s not
-      always so serene. When the clouds roll in, the lake transforms, taking on
-      a darker tone, with waves lapping against the rocks and winds that cut
-      through the silence. That’s when you feel the rawness of nature, as if the
-      lake itself has secrets to share with those who are patient enough to
-      watch.
-    </p>
-    <p class="text-justify my-2">
-      I’ve spent countless hours here, camera in hand, trying to capture those
-      fleeting moments: the way the sunlight hits the water just before dusk, the
-      quiet after a summer storm, or the softness of early morning when the
-      world is still waking up. Lake Léman isn’t just beautiful; it’s alive,
-      unpredictable, and humbling.
-    </p>
-    <p class="text-justify mb-5">
-      These photos are my attempt to bottle that feeling, that awe. For anyone
-      who’s ever stood on these shores, I hope these images bring back memories.
-      And for those who haven’t, I hope they give you a taste of the magic that
-      lives here. This isn’t just a lake; it’s a part of Switzerland’s soul, a
-      place where nature speaks with a timeless, unfiltered voice.
-    </p>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="ng-header">
+  <div class="ng-header__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
+    <p class="ng-eyebrow">Lake Léman</p>
+    <h1 class="ng-title">Leman colors</h1>
   </div>
 </section>
 
-<div class="container-lg mt-5">
-  <div class="gallery-grid">
-    {% for image in project_images %}
-    <div class="gallery-item">
-      <!-- data-lightbox marks this link for the custom lightbox -->
-      <!-- data-title is the caption shown below the image -->
-      <a
-        href="{{ image.url }}"
-        data-lightbox
-        data-title="{{ image.title }}"
-      >
-        <img
-          src="{{ image.url }}"
-          alt="{{ image.title }}"
-          {% if image.width and image.height %}
-          width="{{ image.width }}"
-          height="{{ image.height }}"
-          {% endif %}
-          class="img-fluid"
-          loading="lazy"
-        />
-      </a>
+<!-- ── Opening feature: banner photograph + introductory text ─────────────── -->
+<section class="ng-feature">
+  <div class="ng-feature__inner">
+
+    <div class="ng-feature__photo">
+      <img
+        src="{{ banner_url }}"
+        alt="Lake Léman — moody reflections and Alpine backdrops on the Swiss Riviera"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    {% endfor %}
+
+    <div class="ng-feature__text">
+      <p>The Swiss coast of Lake Léman is more than just scenic; it's a place where
+        nature feels powerful, grounding, and alive. Here, by the edge of Geneva's
+        lake, I find something that pulls me back time and again. The lake is
+        moody, changing with the weather, with light and color that seem almost
+        unreal. It's the kind of place that has a voice, if you're willing to
+        listen.</p>
+      <p>On clear days, the water stretches out in striking shades of blue and
+        green, reflecting the towering Alps in a perfect mirror. But it's not
+        always so serene. When the clouds roll in, the lake transforms, taking on
+        a darker tone, with waves lapping against the rocks and winds that cut
+        through the silence. That's when you feel the rawness of nature, as if the
+        lake itself has secrets to share with those who are patient enough to
+        watch.</p>
+      <p>I've spent countless hours here, camera in hand, trying to capture those
+        fleeting moments: the way the sunlight hits the water just before dusk, the
+        quiet after a summer storm, or the softness of early morning when the
+        world is still waking up. Lake Léman isn't just beautiful; it's alive,
+        unpredictable, and humbling.</p>
+      <p>These photos are my attempt to bottle that feeling, that awe. For anyone
+        who's ever stood on these shores, I hope these images bring back memories.
+        And for those who haven't, I hope they give you a taste of the magic that
+        lives here. This isn't just a lake; it's a part of Switzerland's soul, a
+        place where nature speaks with a timeless, unfiltered voice.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Photography gallery ────────────────────────────────────────────────── -->
+<section class="ng-gallery">
+  <div class="ng-gallery__inner">
+    <div class="gallery-grid">
+      {% for image in project_images %}
+      <div class="gallery-item">
+        <a
+          href="{{ image.url }}"
+          data-lightbox
+          data-title="{{ image.title }}"
+        >
+          <img
+            src="{{ image.url }}"
+            alt="{{ image.title }}"
+            {% if image.width and image.height %}
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing back link ───────────────────────────────────────────────────── -->
+<div class="ng-foot">
+  <div class="ng-foot__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
   </div>
 </div>
+
 {% endblock %}

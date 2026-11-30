@@ -1,135 +1,145 @@
 {% extends 'base.html' %}
 {% block body_class %}page-light{% endblock %}
 
-{% block title %}Ribe Photo | Galleries{% endblock %}
-{% block meta_description %}Browse photography galleries by Andrea Ribero — Swiss Alps across all seasons, Lake Léman, Croatia, Greece, Sahara dust, and Swiss forest mushrooms.{% endblock %}
-{% block og_image %}{{ banner_url }}{% endblock %}
+{% block title %}Ribe Photo | Nature &amp; Travel{% endblock %}
+{% block meta_description %}Nature and travel photography by Andrea Ribero — Swiss seasons, Lake Léman, Sahara, Greece, Dubrovnik and Plitvice National Park.{% endblock %}
+{% block og_image %}{{ project_urls[6] }}{% endblock %}
 
 {% block content %}
 
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="nt-header">
+  <div class="nt-header__inner">
+    <h1 class="nt-title">Nature &amp; travel</h1>
+  </div>
+</section>
 
-<!-- Projects -->
-<section id="projects" class="projects my-5">
-  <div class="container">
-    <h1 class="text-center text-uppercase">Journeys Through My Lens</h1>
-    <p class="text-justify my-2">
-      Welcome to my projects gallery, where each collection is more than just a
-      set of photos; it’s a story. Every image here is a piece of a journey, an
-      invitation to explore a world filled with wild landscapes, quiet moments,
-      and natural beauty. From mist-laden Swiss mountains to the vibrant autumn
-      forests, and the sunlit shores of distant lakes, each project captures a
-      unique experience, a slice of nature seen through my eyes.
-    </p>
-    <p class="text-justify mb-5">
-      Click on any collection below to dive deeper into these scenes, where I
-      share not only what I saw, but what I felt. This is my way of bringing a
-      little piece of these places to you, hoping they’ll inspire the same awe
-      and connection with nature that I felt while capturing them.
-    </p>
+<!-- ── Introduction ───────────────────────────────────────────────────────── -->
+<section class="nt-intro">
+  <div class="nt-intro__inner">
+    <p>I enjoy exploring nature and discovering new places, paying particular attention to light, colours and the small details that often go unnoticed.</p>
+    <p>From the changing seasons in Switzerland to the landscapes discovered during my travels, each collection reflects my personal perspective and the atmosphere of the places I've photographed.</p>
+  </div>
+</section>
 
-    <div class="row">
-      <!-- Row 1 -->
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('mountains_summer') }}">
+<!-- ── Collections ────────────────────────────────────────────────────────── -->
+<section class="nt-portfolio">
+  <div class="nt-portfolio__inner">
+
+    <!-- THROUGH THE SEASONS -->
+    <div class="nt-group">
+      <p class="nt-group__eyebrow">Through the seasons</p>
+      <div class="nt-grid">
+
+        <a href="{{ url_for('mountains_summer') }}" class="nt-card">
           <img
             src="{{ project_urls[6] }}"
-            class="img-fluid project-card"
             alt="Swiss Alps in Summer"
+            class="nt-card__img"
+            loading="eager"
           />
+          <span class="nt-card__title">Summer Vibes</span>
         </a>
-      </div>
 
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('mountains_autumn') }}">
+        <a href="{{ url_for('mountains_autumn') }}" class="nt-card">
           <img
             src="{{ project_urls[3] }}"
-            class="img-fluid project-card"
             alt="Swiss Alps in Autumn"
+            class="nt-card__img"
+            loading="eager"
           />
+          <span class="nt-card__title">Autumn Vibes</span>
         </a>
-      </div>
 
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('mountains_winter') }}">
+        <a href="{{ url_for('mountains_winter') }}" class="nt-card">
           <img
             src="{{ project_urls[7] }}"
-            class="img-fluid project-card"
             alt="Swiss Alps in Winter"
+            class="nt-card__img"
+            loading="eager"
           />
+          <span class="nt-card__title">Winter Vibes</span>
         </a>
-      </div>
 
-      <!-- Row 2 -->
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('lake_leman') }}">
-          <img
-            src="{{ project_urls[2] }}"
-            class="img-fluid project-card"
-            alt="Lake Léman Switzerland, Swiss Riviera"
-          />
-        </a>
-      </div>
-
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('sahara_sands') }}">
-          <img
-            src="{{ project_urls[4] }}"
-            class="img-fluid project-card"
-            alt="Sahara Sand in Switzerland, Lake Léman"
-          />
-        </a>
-      </div>
-
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('mushrooms') }}">
-          <img
-            src="{{ project_urls[5] }}"
-            class="img-fluid project-card"
-            alt="Mushrooms in Swiss Forest"
-          />
-        </a>
-      </div>
-
-      <!-- Row 3 -->
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('greece') }}">
-          <img
-            src="{{ project_urls[8] }}"
-            class="img-fluid project-card"
-            alt="Greece - Athens, Kalamata, Olympia"
-          />
-        </a>
-      </div>
-
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a class="nav-link" href="{{ url_for('dubrovnik_croatia') }}">
-          <img
-            src="{{ project_urls[1] }}"
-            class="img-fluid project-card"
-            alt="City of Dubrovnik Croatia"
-          />
-        </a>
-      </div>
-
-      <div class="col-lg-4 col-md-6 mb-4">
-        <a
-          class="nav-link"
-          href="{{ url_for('plitvice_national_park_croatia') }}"
-        >
-          <img
-            src="{{ project_urls[0] }}"
-            class="img-fluid project-card"
-            alt="Plitvice National Park Croatia"
-          />
-        </a>
       </div>
     </div>
+
+    <!-- LANDSCAPES & DETAILS -->
+    <div class="nt-group">
+      <p class="nt-group__eyebrow">Landscapes &amp; details</p>
+      <div class="nt-grid">
+
+        <a href="{{ url_for('lake_leman') }}" class="nt-card">
+          <img
+            src="{{ project_urls[2] }}"
+            alt="Lake Léman Switzerland, Swiss Riviera"
+            class="nt-card__img"
+            loading="lazy"
+          />
+          <span class="nt-card__title">Leman Colors</span>
+        </a>
+
+        <a href="{{ url_for('sahara_sands') }}" class="nt-card">
+          <img
+            src="{{ project_urls[4] }}"
+            alt="Sahara Sand in Switzerland, Lake Léman"
+            class="nt-card__img"
+            loading="lazy"
+          />
+          <span class="nt-card__title">Sahara Sand</span>
+        </a>
+
+        <a href="{{ url_for('mushrooms') }}" class="nt-card">
+          <img
+            src="{{ project_urls[5] }}"
+            alt="Mushrooms in Swiss Forest"
+            class="nt-card__img"
+            loading="lazy"
+          />
+          <span class="nt-card__title">Mushroom</span>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- TRAVEL -->
+    <div class="nt-group">
+      <p class="nt-group__eyebrow">Travel</p>
+      <div class="nt-grid">
+
+        <a href="{{ url_for('greece') }}" class="nt-card">
+          <img
+            src="{{ project_urls[8] }}"
+            alt="Greece — Athens, Kalamata, Olympia"
+            class="nt-card__img"
+            loading="lazy"
+          />
+          <span class="nt-card__title">Greece</span>
+        </a>
+
+        <a href="{{ url_for('dubrovnik_croatia') }}" class="nt-card">
+          <img
+            src="{{ project_urls[1] }}"
+            alt="City of Dubrovnik, Croatia"
+            class="nt-card__img"
+            loading="lazy"
+          />
+          <span class="nt-card__title">Dubrovnik</span>
+        </a>
+
+        <a href="{{ url_for('plitvice_national_park_croatia') }}" class="nt-card">
+          <img
+            src="{{ project_urls[0] }}"
+            alt="Plitvice National Park, Croatia"
+            class="nt-card__img"
+            loading="lazy"
+          />
+          <span class="nt-card__title">Plitvice National Park</span>
+        </a>
+
+      </div>
+    </div>
+
   </div>
 </section>
 

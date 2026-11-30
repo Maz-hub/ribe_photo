@@ -6,65 +6,52 @@
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner Section -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<!-- Buttons Section -->
-<div class="container my-5 text-center">
-  <div class="row">
-    <div class="col-md-4 mb-2">
-      <a href="#impressum" class="btn btn-primary w-100">Impressum</a>
-    </div>
-    <div class="col-md-4 mb-2">
-      <a href="#privacy-policy" class="btn btn-primary w-100">Privacy Policy</a>
-    </div>
-    <div class="col-md-4 mb-2">
-      <a href="#terms-conditions" class="btn btn-primary w-100"
-        >Terms & Conditions</a
-      >
-    </div>
+<!-- ── Page heading ─────────────────────────────────────────────────────────── -->
+<section class="pt-header">
+  <div class="pt-header__inner">
+    <h1 class="pt-title">Privacy &amp; terms</h1>
   </div>
-</div>
+</section>
 
-<!-- Content Section -->
-<section id="impressum" class="my-5">
-  <h2 class="text-uppercase text-center mb-4">Impressum</h2>
-  <div class="container">
-    <!-- Responsible for the Publication -->
+<!-- ── Anchor navigation ─────────────────────────────────────────────────────── -->
+<nav class="pt-anchors" aria-label="Section navigation">
+  <div class="pt-anchors__inner">
+    <a href="#impressum" class="btn btn-outline-dark">Impressum</a>
+    <a href="#privacy-policy" class="btn btn-outline-dark">Privacy Policy</a>
+    <a href="#terms-conditions" class="btn btn-outline-dark">Terms &amp; Conditions</a>
+  </div>
+</nav>
+
+<!-- ── Impressum ──────────────────────────────────────────────────────────────── -->
+<section id="impressum" class="pt-section">
+  <div class="pt-section__inner">
+    <h2 class="pt-h2">Impressum</h2>
+
     <p>
       <strong>Responsible for the Publication:</strong><br />
       Andrea Ribero<br />
       Ribe Photo –
-      <a href="https://ribe.photo" target="_blank" rel="noopener noreferrer"
-        >https://ribe.photo</a
-      ><br />
+      <a href="https://ribe.photo" target="_blank" rel="noopener noreferrer">https://ribe.photo</a><br />
       1800 Vevey, Switzerland<br />
       Email: <a href="mailto:ribephoto@gmail.com">ribephoto@gmail.com</a>
     </p>
 
-    <!-- Web App Design and Development -->
     <p>
       <strong>Web App Design and Development:</strong><br />
       Marianna Mirabile – Maz
     </p>
 
-    <!-- Photographs and Content -->
     <p>
       <strong>Photographs and Content:</strong><br />
       Andrea Ribero – Ribe Photo
     </p>
 
-    <!-- Domain Registration -->
     <p>
       <strong>Domain Registration:</strong><br />
       Namecheap
     </p>
 
-    <!-- Hosting Provider -->
     <p>
       <strong>Hosting Provider:</strong><br />
       Heroku
@@ -72,10 +59,11 @@
   </div>
 </section>
 
-<!-- Privacy Policy Section -->
-<section id="privacy-policy" class="mb-5">
-  <h2 class="text-uppercase text-center mb-4">Privacy Policy</h2>
-  <div class="container text-start">
+<!-- ── Privacy Policy ────────────────────────────────────────────────────────── -->
+<section id="privacy-policy" class="pt-section">
+  <div class="pt-section__inner">
+    <h2 class="pt-h2">Privacy Policy</h2>
+
     <p><strong>Owner:</strong> Andrea Ribero</p>
     <p><strong>Web App Name:</strong> Ribe Photo</p>
     <p>
@@ -91,7 +79,7 @@
       the platform.
     </p>
 
-    <h3 class="mt-4">1. Information We Collect</h3>
+    <h3 class="pt-h3">1. Information We Collect</h3>
     <ul>
       <li>
         <strong>Personal Information:</strong> When you use the contact form or
@@ -111,7 +99,7 @@
       </li>
     </ul>
 
-    <h3 class="mt-4">2. How We Use Your Information</h3>
+    <h3 class="pt-h3">2. How We Use Your Information</h3>
     <ul>
       <li>To respond to your inquiries submitted via the contact form.</li>
       <li>To improve the functionality and user experience of Ribe Photo.</li>
@@ -119,7 +107,7 @@
       <li>To comply with legal obligations if required by applicable laws.</li>
     </ul>
 
-    <h3 class="mt-4">3. Sharing Your Information</h3>
+    <h3 class="pt-h3">3. Sharing Your Information</h3>
     <p>
       We value your privacy and will not sell, trade, or rent your personal
       information to third parties. However, we may share information under the
@@ -137,7 +125,7 @@
       </li>
     </ul>
 
-    <h3 class="mt-4">4. Cookies and Tracking</h3>
+    <h3 class="pt-h3">4. Cookies and Tracking</h3>
     <p>
       Cookies are small text files stored on your device when you visit the web
       app. Ribe Photo uses cookies to:
@@ -151,14 +139,14 @@
       of Ribe Photo may not function properly without them.
     </p>
 
-    <h3 class="mt-4">5. Data Security</h3>
+    <h3 class="pt-h3">5. Data Security</h3>
     <p>
       We take reasonable measures to protect your personal information from
       unauthorized access, alteration, or disclosure. However, no online
       platform is 100% secure, and we cannot guarantee absolute security.
     </p>
 
-    <h3 class="mt-4">6. Your Rights</h3>
+    <h3 class="pt-h3">6. Your Rights</h3>
     <p>
       As a user, you have the following rights regarding your personal data:
     </p>
@@ -180,22 +168,23 @@
   </div>
 </section>
 
-<!-- Terms & Conditions Section -->
-<section id="terms-conditions" class="mb-5">
-  <h2 class="text-uppercase text-center mb-4">Terms & Conditions</h2>
-  <div class="container text-start">
+<!-- ── Terms & Conditions ─────────────────────────────────────────────────────── -->
+<section id="terms-conditions" class="pt-section pt-section--last">
+  <div class="pt-section__inner">
+    <h2 class="pt-h2">Terms &amp; Conditions</h2>
+
     <p>
-      Welcome to Ribe Photo (the “Web App”), a platform owned and operated by
-      Andrea Ribero (“we,” “our,” or “us”), based in 1800 Vevey, Switzerland. By
+      Welcome to Ribe Photo (the "Web App"), a platform owned and operated by
+      Andrea Ribero ("we," "our," or "us"), based in 1800 Vevey, Switzerland. By
       accessing or using this Web App, you agree to these Terms & Conditions. If
       you do not agree, please refrain from using this platform.
     </p>
 
-    <h3 class="mt-4">1. Use of the Web App</h3>
+    <h3 class="pt-h3">1. Use of the Web App</h3>
     <ul>
       <li>
         All content on Ribe Photo, including but not limited to photographs,
-        text, design, and graphics (collectively “Content”), is the intellectual
+        text, design, and graphics (collectively "Content"), is the intellectual
         property of Andrea Ribero unless otherwise stated.
       </li>
       <li>
@@ -208,7 +197,7 @@
       </li>
     </ul>
 
-    <h3 class="mt-4">2. Copyright and Intellectual Property</h3>
+    <h3 class="pt-h3">2. Copyright and Intellectual Property</h3>
     <ul>
       <li>
         All photographs displayed on Ribe Photo are protected under
@@ -227,7 +216,7 @@
       </li>
     </ul>
 
-    <h3 class="mt-4">3. Purchasing Images or Services</h3>
+    <h3 class="pt-h3">3. Purchasing Images or Services</h3>
     <ul>
       <li>
         Any images available for purchase or licensing on this Web App are
@@ -241,7 +230,7 @@
       </li>
     </ul>
 
-    <h3 class="mt-4">4. User-Generated Content</h3>
+    <h3 class="pt-h3">4. User-Generated Content</h3>
     <p>
       If you submit any content, including comments or messages, to this Web
       App, you grant us a worldwide, non-exclusive, royalty-free license to use,
@@ -252,17 +241,17 @@
       not infringe on the rights of others or violate any applicable laws.
     </p>
 
-    <h3 class="mt-4">5. Privacy Policy</h3>
+    <h3 class="pt-h3">5. Privacy Policy</h3>
     <p>
       Your privacy is important to us. Please refer to our
       <a href="#privacy-policy">Privacy Policy</a> for details on how we
       collect, use, and protect your personal information.
     </p>
 
-    <h3 class="mt-4">6. Limitation of Liability</h3>
+    <h3 class="pt-h3">6. Limitation of Liability</h3>
     <p>
       We make no warranties or guarantees about the accuracy or completeness of
-      Ribe Photo’s Content.
+      Ribe Photo's Content.
     </p>
     <p>
       We will not be liable for any direct, indirect, incidental, or
@@ -271,28 +260,28 @@
       use of Content.
     </p>
 
-    <h3 class="mt-4">7. External Links</h3>
+    <h3 class="pt-h3">7. External Links</h3>
     <p>
       Ribe Photo may include links to third-party websites for informational
       purposes. We are not responsible for the content or practices of these
       external websites.
     </p>
 
-    <h3 class="mt-4">8. Governing Law</h3>
+    <h3 class="pt-h3">8. Governing Law</h3>
     <p>
       These Terms & Conditions are governed by the laws of Switzerland. Any
       disputes arising from the use of Ribe Photo shall be resolved under the
       exclusive jurisdiction of the courts in Switzerland.
     </p>
 
-    <h3 class="mt-4">9. Amendments</h3>
+    <h3 class="pt-h3">9. Amendments</h3>
     <p>
       We reserve the right to update or amend these Terms & Conditions at any
       time. Any changes will be posted on this page, and your continued use of
       the Web App will constitute acceptance of these changes.
     </p>
 
-    <h3 class="mt-4">10. Contact</h3>
+    <h3 class="pt-h3">10. Contact</h3>
     <p>
       If you have any questions or concerns about these Terms & Conditions,
       please contact us via the <a href="{{ url_for('contact') }}">Contact Form</a>.

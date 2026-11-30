@@ -28,6 +28,14 @@ git checkout HEAD -- static/css/bootstrap.css
 - Do not include Claude Code co-author trailers, signatures, or attribution in commits or pull requests.
 - Do not add `~/.claude/settings.json` to the repository.
 
+## Photography (non-negotiable)
+
+- Always preserve the original photographic aspect ratio and composition.
+- Never crop, stretch, or distort photographs.
+- Never force photographs into square or fixed-aspect-ratio containers.
+- Use `width: 100%; height: auto;` on `<img>` elements. If a layout slot needs a constrained height, use `object-fit: contain` — never `cover` — unless the photographer has explicitly approved the crop.
+- This rule applies to all sports and nature photography galleries, feature images, archive thumbnails, and contact sheets.
+
 ## Security
 
 - Do not display secret values (environment variables, API keys).

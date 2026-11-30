@@ -2,23 +2,17 @@
 {% block body_class %}page-light{% endblock %}
 
 {% block title %}Ribe Photo | Page Not Found{% endblock %}
+{% block meta_description %}The page you're looking for may have moved or no longer exists. Return to Ribe Photo's portfolio.{% endblock %}
 
 {% block content %}
-<div
-  class="container-fluid vh-100 d-flex flex-column justify-content-center align-items-center"
->
-  <div class="row w-100">
-    <div class="col-12 text-center">
-      <h1 class="display-1 fw-bold text-danger">404</h1>
-      <p class="fs-4">Oops! The page you're looking for doesn't exist.</p>
-      <p class="text-muted">
-        It might have been removed, renamed, or did not exist in the first
-        place.
-      </p>
-      <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg mt-3">
-        Go Back to Home
-      </a>
-    </div>
+
+<section class="ep-wrap">
+  <div class="ep-wrap__inner">
+    <h1 class="ep-code">404</h1>
+    <h2 class="ep-heading">Page not found.</h2>
+    <p class="ep-text">The page you're looking for may have moved or no longer exists.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to homepage</a>
   </div>
-</div>
+</section>
+
 {% endblock %}

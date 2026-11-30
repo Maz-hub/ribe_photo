@@ -2,20 +2,17 @@
 {% block body_class %}page-light{% endblock %}
 
 {% block title %}Ribe Photo | Server Error{% endblock %}
+{% block meta_description %}We're experiencing a temporary issue. Please try again later.{% endblock %}
 
 {% block content %}
-<div
-  class="container-fluid vh-100 d-flex flex-column justify-content-center align-items-center bg-warning"
->
-  <div class="row w-100">
-    <div class="col-12 text-center">
-      <h1 class="display-1 fw-bold text-danger">500</h1>
-      <p class="fs-4">Oops! Something went wrong on our end.</p>
-      <p class="text-muted">We're working to fix it. Please try again later.</p>
-      <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg mt-3">
-        Go Back to Home
-      </a>
-    </div>
+
+<section class="ep-wrap">
+  <div class="ep-wrap__inner">
+    <h1 class="ep-code">500</h1>
+    <h2 class="ep-heading">Something went wrong.</h2>
+    <p class="ep-text">We're experiencing a temporary issue. Please try again later.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Back to homepage</a>
   </div>
-</div>
+</section>
+
 {% endblock %}

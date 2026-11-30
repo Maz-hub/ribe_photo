@@ -1,88 +1,94 @@
-{% extends 'base.html' %}
-{% block body_class %}page-light{% endblock %}
+{% extends 'base.html' %} {% block body_class %}page-light{% endblock %} {%
+block title %}Ribe Photo | About Andrea Ribero{% endblock %} {% block
+meta_description %}Andrea Ribero is a freelance photographer based on the Swiss
+Riviera, with roots in Piedmont. Specialising in sports and nature
+photography.{% endblock %} {% block og_image %}{{ banner_url }}{% endblock %} {%
+block content %}
 
-{% block title %}Ribe Photo | About Andrea Ribero{% endblock %}
-{% block meta_description %}Andrea Ribero is a landscape and nature photographer based in the Riviera Vaudoise, Switzerland, with roots in Piedmont, Italy. Shooting with Canon.{% endblock %}
-{% block og_image %}{{ banner_url }}{% endblock %}
+<!-- ── Opening composition ────────────────────────────────────────────────── -->
+<section class="ab-hero">
+  <div class="ab-hero__inner">
+    <!-- Left column: eyebrow + staggered H1 -->
+    <div class="ab-hero__text">
+      <p class="ab-eyebrow">Behind the lens</p>
+      <h1 class="ab-title">
+        <span class="ab-title__first">Andrea</span>
+        <span class="ab-title__second">Ribero</span>
+      </h1>
+    </div>
 
-{% block content %}
-
-<section
-  id="banner"
-  class="banner mb-5"
-  style="background-image: url('{{ banner_url }}');"
-></section>
-
-<section class="about py-5">
-  <div class="container">
-    <div class="row align-items-start mb-5">
-      <!-- First Image -->
-      <div class="col-lg-6 col-md-12 order-lg-1 order-2">
+    <!-- Right column: portrait -->
+    <div class="ab-hero__aside">
+      <div class="ab-hero__photo">
         <img
-          src="{{ first_image_url }}"
-          alt="Andrea Ribero's Canon EOS 5D Mark IV camera body"
-          class="img-fluid rounded"
+          src="{{ about_portrait_url }}"
+          alt="Andrea Ribero, sports and nature photographer"
+          loading="eager"
+          fetchpriority="high"
         />
-      </div>
-
-      <!-- First Part of Text -->
-      <div class="col-lg-6 col-md-12 order-lg-2 order-1">
-        <h1 class="text-center text-uppercase pb-3">Who Am I ?</h1>
-        <p>
-          Photography has been a constant in my life for as long as I can
-          remember. Even as a child, I felt an urge to hold onto moments—to
-          freeze time, if only for an instant. There’s something extraordinary
-          about capturing what feels fleeting, something that might otherwise
-          slip away unnoticed.
-        </p>
-        <p>
-          When I first picked up a camera as a teenager, it wasn’t just about
-          taking pictures. It was about seeing. I realized photography isn’t
-          just a tool to reproduce reality; it’s a way to interpret it, to
-          reveal layers that are often overlooked.
-        </p>
       </div>
     </div>
 
-    <div class="row align-items-start pt-3">
-      <!-- Second Part of Text -->
-      <div class="col-lg-6 col-md-12 order-lg-1 order-3">
-        <p>
-          For me, this journey began in Piedmont, the place I call home, with
-          its rolling hills and quiet beauty. It’s where I first learned to
-          chase the light, to wait patiently for that perfect moment when
-          everything aligns. And now, in the Riviera Vaudoise of Switzerland,
-          surrounded by towering peaks and reflective waters, I find myself
-          rediscovering that same awe. These landscapes, so different yet so
-          familiar, remind me that there’s always something new to see if you’re
-          paying attention.
-        </p>
-        <p>
-          Photography, for me, is more than an art form—it’s a way of life. It’s
-          about slowing down, observing the small details, and finding beauty in
-          the unexpected. It’s about the way a shadow moves across a mountain,
-          the fleeting glow of a sunset, or the stillness of a misty morning.
-          These are the moments that keep me searching, keep me inspired.
-        </p>
-        <p>
-          The galleries you’ll find here are pieces of that journey—snapshots of
-          time and place, glimpses into the world as I see it. They’re a
-          reflection of the way photography shapes how I connect with the world
-          around me. And they’re ever-evolving, just like the landscapes and
-          stories they capture.
-        </p>
-      </div>
-
-      <!-- Second Image -->
-      <div class="col-lg-6 col-md-12 order-lg-2 order-4">
-        <img
-          src="{{ second_image_url }}"
-          alt="Canon EF 16-35mm wide-angle lens"
-          class="img-fluid rounded"
-        />
-      </div>
+    <!-- Professional ID: below H1 on tablet+, below portrait on mobile -->
+    <div class="ab-hero__id">
+      <span class="ab-role">Freelance Photographer</span>
+      <span class="ab-location">Based on the Swiss Riviera, Switzerland.</span>
     </div>
   </div>
 </section>
 
-{% endblock %}
+<!-- ── Biography ──────────────────────────────────────────────────────────── -->
+<section class="ab-bio">
+  <div class="ab-bio__inner">
+    <h2 class="ab-h2">A different perspective</h2>
+    <p>
+      Photography has been a constant in my life for as long as I can remember.
+      When I first picked up a camera as a teenager, it wasn't just about taking
+      pictures. It was about seeing.
+    </p>
+    <p>
+      Originally from Piedmont and now based on the Swiss Riviera, I've always
+      been drawn to the details that might otherwise pass unnoticed. Photography
+      allows me to explore different perspectives, whether I'm surrounded by
+      mountains or standing beside a cycling track.
+    </p>
+  </div>
+</section>
+
+<!-- ── Photographic spread ────────────────────────────────────────────────── -->
+<section class="ab-spread">
+  <div class="ab-spread__inner">
+    <div class="ab-spread__primary">
+      <img
+        src="{{ spread_photo_url }}"
+        alt="Andrea Ribero photographing Lake Léman"
+        loading="lazy"
+      />
+    </div>
+    <div class="ab-spread__secondary">
+      <img
+        src="{{ banner_url }}"
+        alt="Andrea Ribero — portrait"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- ── Professional direction ─────────────────────────────────────────────── -->
+<section class="ab-direction">
+  <div class="ab-direction__inner">
+    <h2 class="ab-h2">Beyond action</h2>
+    <p>
+      My interest in cycling has naturally influenced my approach to sports
+      photography. I'm particularly drawn to the intensity of competition, the
+      concentration of athletes and the moments that tell the story of an event.
+    </p>
+    <p>
+      Through my photography, I aim to capture not only the action itself, but
+      also the atmosphere, dedication and human stories behind it.
+    </p>
+  </div>
+</section>
+
+{% include 'partials/contact_cta.html' %} {% endblock %}

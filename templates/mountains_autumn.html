@@ -6,70 +6,87 @@
 {% block og_image %}{{ banner_url }}{% endblock %}
 
 {% block content %}
-<!-- Banner -->
-<section
-  id="banner"
-  class="banner"
-  style="background-image: url('{{ banner_url }}');"
-></section>
 
-<section>
-  <div class="container">
-    <p class="text-justify my-2 mt-5">
-      There’s something special about the Swiss mountains in autumn, a kind of
-      magic that you can feel in the air. The colors start to change, the leaves
-      turn to shades of amber and crimson, and a quiet settles over the
-      landscape. But it’s the mist that really transforms everything, rolling
-      through the valleys, weaving around the peaks, and clinging to the trees
-      like a soft, elusive blanket.
-    </p>
-    <p class="text-justify mb-2">
-      On days like these, the mountains feel alive, breathing in rhythm with the
-      fog that comes and goes, hiding and revealing the scenery in its own time.
-      The usual sharp lines of the landscape soften, replaced by shadows and
-      glimpses of snow-dusted peaks that appear and vanish, as if playing
-      hide-and-seek. It’s as if the mountains are inviting you to slow down and
-      take it all in, one hidden view at a time.
-    </p>
-    <p class="text-justify my-2">
-      Autumn here is not just a season; it’s a feeling, a deep, quiet beauty that
-      needs no grand vistas to impress. The muted colors, the drifting mist, and
-      the faint chill in the air all blend into a scene that feels timeless,
-      almost sacred. These photos are my attempt to capture that mood, that
-      fleeting beauty that belongs to autumn alone.
-    </p>
-    <p class="text-justify mb-5">
-      So here’s to the Swiss mountains, dressed in their autumn best. May these
-      images bring a little piece of that serene, mist-filled magic to you,
-      wherever you are.
-    </p>
+<!-- ── Page heading ────────────────────────────────────────────────────────── -->
+<section class="ng-header">
+  <div class="ng-header__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
+    <p class="ng-eyebrow">Swiss Alps</p>
+    <h1 class="ng-title">Autumn vibes</h1>
   </div>
 </section>
 
-<div class="container-lg mt-5">
-  <div class="gallery-grid">
-    {% for image in project_images %}
-    <div class="gallery-item">
-      <!-- data-lightbox marks this link for the custom lightbox -->
-      <!-- data-title is the caption shown below the image -->
-      <a
-        href="{{ image.url }}"
-        data-lightbox
-        data-title="{{ image.title }}"
-      >
-        <img
-          src="{{ image.url }}"
-          alt="{{ image.title }}"
-          {% if image.width and image.height %}
-          width="{{ image.width }}"
-          height="{{ image.height }}"
-          {% endif %}
-          class="img-fluid"
-          loading="lazy"
-        />
-      </a>
+<!-- ── Opening feature: banner photograph + introductory text ─────────────── -->
+<section class="ng-feature">
+  <div class="ng-feature__inner">
+
+    <div class="ng-feature__photo">
+      <img
+        src="{{ banner_url }}"
+        alt="Swiss Alps in autumn — mist-wrapped peaks and amber forests"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
-    {% endfor %}
+
+    <div class="ng-feature__text">
+      <p>There's something special about the Swiss mountains in autumn, a kind of
+        magic that you can feel in the air. The colors start to change, the leaves
+        turn to shades of amber and crimson, and a quiet settles over the
+        landscape. But it's the mist that really transforms everything, rolling
+        through the valleys, weaving around the peaks, and clinging to the trees
+        like a soft, elusive blanket.</p>
+      <p>On days like these, the mountains feel alive, breathing in rhythm with the
+        fog that comes and goes, hiding and revealing the scenery in its own time.
+        The usual sharp lines of the landscape soften, replaced by shadows and
+        glimpses of snow-dusted peaks that appear and vanish, as if playing
+        hide-and-seek. It's as if the mountains are inviting you to slow down and
+        take it all in, one hidden view at a time.</p>
+      <p>Autumn here is not just a season; it's a feeling, a deep, quiet beauty that
+        needs no grand vistas to impress. The muted colors, the drifting mist, and
+        the faint chill in the air all blend into a scene that feels timeless,
+        almost sacred. These photos are my attempt to capture that mood, that
+        fleeting beauty that belongs to autumn alone.</p>
+      <p>So here's to the Swiss mountains, dressed in their autumn best. May these
+        images bring a little piece of that serene, mist-filled magic to you,
+        wherever you are.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Photography gallery ────────────────────────────────────────────────── -->
+<section class="ng-gallery">
+  <div class="ng-gallery__inner">
+    <div class="gallery-grid">
+      {% for image in project_images %}
+      <div class="gallery-item">
+        <a
+          href="{{ image.url }}"
+          data-lightbox
+          data-title="{{ image.title }}"
+        >
+          <img
+            src="{{ image.url }}"
+            alt="{{ image.title }}"
+            {% if image.width and image.height %}
+            width="{{ image.width }}"
+            height="{{ image.height }}"
+            {% endif %}
+            loading="lazy"
+          />
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing back link ───────────────────────────────────────────────────── -->
+<div class="ng-foot">
+  <div class="ng-foot__inner">
+    <a href="{{ url_for('galleries') }}" class="ng-back-link">← All nature &amp; travel collections</a>
   </div>
 </div>
+
 {% endblock %}

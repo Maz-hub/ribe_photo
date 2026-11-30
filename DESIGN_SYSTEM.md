@@ -6,6 +6,18 @@ Every new value must be added here before it is added to the SCSS.
 
 ---
 
+## Photography — Non-negotiable rule
+
+**Always preserve the original photographic aspect ratio and composition.**
+
+- Never crop, stretch, or distort photographs.
+- Never force photographs into square or fixed-aspect-ratio containers.
+- Use `width: 100%; height: auto;` on `<img>` elements (or CSS equivalent).
+- If a layout requires a constrained slot, use `object-fit: contain` — never `cover` on photographs unless the photographer has explicitly approved the crop for that context.
+- This rule applies to all sports and nature photography galleries, contact sheets, feature images, and archive thumbnails.
+
+---
+
 ## Brand Colours
 
 | Token (SCSS variable)  | Hex       | Usage                                     |
@@ -263,6 +275,292 @@ On `body.page-dark` a thin mineral-grey `border-top: 1px solid rgba(221, 225, 22
 
 ---
 
+## Light Theme Pages
+
+All pages with `body.page-light` receive `background-color: $colour-mineral` (#DDE1DF), matching the homepage light theme. This applies to: Nature & Travel portfolio · About · Contact · all individual nature galleries.
+
+---
+
+## Contact Page
+
+Route: `/contact`  
+Template: `templates/contact.html`  
+Theme: `body.page-light`  
+SCSS class prefix: `.ct-*`, scoped inside `body.page-light {}`.
+
+### Page structure
+
+| Section | Class | Description |
+|---|---|---|
+| Page heading | `.ct-header` / `.ct-title` | H1 "Get in touch" — `page-heading` mixin |
+| Contact body | `.ct-body` | Asymmetric 2fr/3fr grid: intro left, form right |
+
+No banner. No contact CTA partial. Global footer.
+
+### Layout
+
+| Breakpoint | Layout |
+|---|---|
+| Mobile (<768px) | flex column — intro then form |
+| Tablet + desktop (≥768px) | grid `2fr 3fr`, `align-items: start` |
+
+Desktop uses `$container-pad-desk` (4rem) horizontal padding; tablet uses `$container-pad-mob` (1.5rem).
+
+### Left column content
+
+- Eyebrow "PROJECTS & COLLABORATIONS"
+- Two body-text paragraphs
+- Discreet divider: `1px solid rgba($colour-anthracite, 0.18)`
+- Eyebrow "BASED IN"
+- Location line: `$colour-text-muted`, `1rem`
+- Social icons row (Instagram, Behance, LinkedIn) — `1.25rem`, `$colour-text-muted`, teal on hover
+
+### Form
+
+Field names: `name`, `email`, `message`. Labels are visible `<label>` elements above each field. The form uses `id="contactForm"` (required by `script.js`) and `id="flash-message"` for the success/error display. Submission is via JS fetch to `/send_email` (POST).
+
+Form field styling: `background-color: transparent`, `border: 1.5px solid rgba($colour-anthracite, 0.3)`, `border-radius: 3px`. Focus: `border-color: $colour-teal`, `box-shadow: 0 0 0 3px rgba($colour-teal, 0.12)`.
+
+Submit: `.btn-secondary` (teal filled), "Send message".
+
+### SCSS class reference
+
+| Class | Purpose |
+|---|---|
+| `.ct-header` | Page heading section wrapper |
+| `.ct-header__inner` | `container-inner` mixin |
+| `.ct-title` | H1 — `page-heading` mixin + `$colour-anthracite` |
+| `.ct-body` | Two-column section wrapper |
+| `.ct-body__inner` | flex column → grid `2fr 3fr` tablet+ |
+| `.ct-intro` | Left column: intro text |
+| `.ct-intro__text` | Body paragraphs — `body-text` mixin |
+| `.ct-eyebrow` | Section eyebrow — `eyebrow` mixin |
+| `.ct-divider` | `<hr>` separator between intro and location |
+| `.ct-location` | Location line — `$colour-text-muted`, `1rem` |
+| `.ct-social` | Social icons flex row |
+| `.ct-social__link` | Individual icon link — teal hover |
+| `.ct-form-wrap` | Right column: form wrapper |
+| `.ct-form__group` | Field + label group, `margin-bottom: 1.25rem` |
+| `.ct-form__label` | Visible field label — `0.75rem`, uppercase |
+| `.ct-form__field` | Input / textarea — transparent bg, border, teal focus |
+
+---
+
+## About Page
+
+Route: `/about`  
+Template: `templates/about.html`  
+Theme: `body.page-light`  
+SCSS class prefix: `.ab-*`, scoped inside `body.page-light {}`.
+
+### Cloudinary images
+
+| Template variable | Cloudinary public ID | Description |
+|---|---|---|
+| `about_portrait_url` | `Andrea_Ribero_qoxohn` | Opening portrait — same photograph used on the homepage About section |
+| `spread_photo_url` | `ribe_About_wnx8bn` | Andrea photographing the lake — previously used as the Nature & Travel portfolio banner |
+| `banner_url` | `Andrea_Ribero_bio_photo_qltpgn` | B&W biographical photograph — photographic spread secondary + OG image |
+
+### Page structure
+
+| Section | Class | Description |
+|---|---|---|
+| Opening composition | `.ab-hero` | Staggered H1 (left) + portrait + professional ID (right) |
+| Biography | `.ab-bio` | Standalone editorial text: heading + 2 paragraphs |
+| Photographic spread | `.ab-spread` | Asymmetric two-photo composition |
+| Professional direction | `.ab-direction` | Standalone editorial text: heading + 2 paragraphs |
+| Navigation | `.ab-nav` | Two CTA buttons — sports portfolio and contact |
+
+No contact CTA partial. No CSS banner. Global footer.
+
+### Opening composition layout
+
+| Breakpoint | Layout |
+|---|---|
+| Mobile (<768px) | flex column — text stack then portrait |
+| Tablet + desktop (≥768px) | grid `6fr 5fr`, `align-items: start` — text left, portrait right |
+
+Desktop (≥1200px) uses `$container-pad-desk` (4rem) horizontal padding. Tablet uses `$container-pad-mob` (1.5rem).
+
+**H1 stagger**: `.ab-title` is a flex column. `.ab-title__second` ("Ribero") receives `padding-left: 15%` at tablet+ to shift the second line rightward, creating the asymmetric editorial effect.
+
+### Photographic spread layout
+
+| Breakpoint | Layout |
+|---|---|
+| Mobile (<768px) | flex column — primary then secondary |
+| Tablet + desktop (≥768px) | grid `5fr 3fr`, `align-items: end` — primary left, secondary right |
+
+`.ab-spread__secondary` has `padding-top: 5rem` at tablet+ to create a vertical stagger (bottom-aligned to primary, visually offset upward).
+
+### SCSS class reference
+
+| Class | Purpose |
+|---|---|
+| `.ab-hero` | Opening composition section wrapper |
+| `.ab-hero__inner` | Grid container (flex column → `6fr 5fr` tablet+) |
+| `.ab-hero__text` | Left column: eyebrow + staggered H1 |
+| `.ab-hero__aside` | Right column: portrait + professional ID |
+| `.ab-hero__photo` | Portrait photograph wrapper |
+| `.ab-hero__id` | Professional ID block below portrait |
+| `.ab-title` | H1 — `page-heading` mixin + `$colour-anthracite`, flex column |
+| `.ab-title__first` | First name line ("Andrea") — no offset |
+| `.ab-title__second` | Surname line ("Ribero") — `padding-left: 15%` at tablet+ |
+| `.ab-eyebrow` | "BEHIND THE LENS" label — `eyebrow` mixin, `margin: 0` |
+| `.ab-role` | "FREELANCE PHOTOGRAPHER" — uppercase, `0.7rem`, `$colour-text-muted` |
+| `.ab-location` | Location line — `0.875rem`, `$colour-text-muted` |
+| `.ab-h2` | Section heading H2 — `heading-mobile/tablet/desktop` mixins |
+| `.ab-bio` | Biography section wrapper |
+| `.ab-bio__inner` | `container-inner` mixin — provides consistent gutters |
+| `.ab-spread` | Photographic spread section wrapper |
+| `.ab-spread__inner` | Grid container (flex column → `5fr 3fr` tablet+) |
+| `.ab-spread__primary` | Dominant photograph (left, full height) |
+| `.ab-spread__secondary` | Smaller photograph (right, vertically offset) |
+| `.ab-direction` | Professional direction section wrapper |
+| `.ab-direction__inner` | `container-inner` mixin |
+| `.ab-nav` | Navigation section wrapper |
+| `.ab-nav__inner` | `container-inner` mixin |
+| `.ab-nav__buttons` | Flex row (tablet+) of two CTA buttons |
+
+### Buttons
+
+| Button | Class | Link |
+|---|---|---|
+| Explore my work | `.btn-secondary` (teal filled) | `url_for('sports')` |
+| Get in touch | `.btn-outline-dark` (outlined) | `url_for('contact')` |
+
+### Photographs
+
+All photographs use `width: 100%; height: auto; display: block` — natural aspect ratios preserved, no cropping, no `object-fit: cover`.
+
+---
+
+## Nature & Travel Portfolio
+
+Route: `/galleries`  
+Template: `templates/galleries.html`  
+Theme: `body.page-light`  
+SCSS class prefix: `.nt-*`, scoped inside `body.page-light {}`.
+
+Cover images for all nine collections are generated by `cloudinary_url()` at request time. No manifest, no new Cloudinary integration.
+
+### Page structure
+
+| Section | Element | Notes |
+|---------|---------|-------|
+| Page heading | `.nt-header` / `.nt-title` | `page-heading` mixin + `$colour-anthracite` |
+| Introduction | `.nt-intro` | `body-text` mixin, `max-width: 65ch` per paragraph |
+| Portfolio | `.nt-portfolio` | Three groups, flex column, `gap: 3rem` / `3.5rem` desktop |
+
+### Collections, grouped
+
+| Group eyebrow         | Collections (title → Flask endpoint)                                 |
+|-----------------------|----------------------------------------------------------------------|
+| THROUGH THE SEASONS   | Summer Vibes → `mountains_summer`, Autumn Vibes → `mountains_autumn`, Winter Vibes → `mountains_winter` |
+| LANDSCAPES & DETAILS  | Leman Colors → `lake_leman`, Sahara Sand → `sahara_sands`, Mushroom → `mushrooms` |
+| TRAVEL                | Greece → `greece`, Dubrovnik → `dubrovnik_croatia`, Plitvice National Park → `plitvice_national_park_croatia` |
+
+### Grid
+
+| Breakpoint | Columns | Gap    |
+|------------|---------|--------|
+| Mobile     | 1       | 1.5rem |
+| Tablet     | 2       | 1.5rem |
+| Desktop    | 3       | 1.5rem |
+
+Gaps are equal horizontally and vertically at every breakpoint.
+
+### SCSS class reference
+
+| Class | Purpose |
+|---|---|
+| `.nt-header` | Page heading section wrapper |
+| `.nt-title` | H1 — `page-heading` mixin + `$colour-anthracite` |
+| `.nt-intro` | Introduction text section |
+| `.nt-portfolio` | Outer portfolio wrapper |
+| `.nt-group` | One group (eyebrow + grid) |
+| `.nt-group__eyebrow` | Category label — `eyebrow` mixin |
+| `.nt-grid` | Responsive 1→2→3-column grid |
+| `.nt-card` | Fully-clickable collection card (`<a>`) |
+| `.nt-card__img` | Cover photograph — `width:100%; height:auto` |
+| `.nt-card__title` | Collection name below photograph |
+
+### Card hover / focus
+
+- Hover: image opacity → 0.82; title colour → `$colour-teal`
+- Focus-visible: `2px solid $colour-teal` outline, 4px offset
+- No dark overlays. No transforms. Aspect ratios never modified.
+
+### No contact CTA
+
+The Nature & Travel portfolio page does not include the shared contact CTA. The page closes with the existing global footer.
+
+---
+
+## Individual Nature Gallery Pages
+
+Routes: `/mountains_summer`, `/mountains_winter`, `/mountains_autumn`, `/lake_leman`, etc.  
+SCSS class prefix: `.ng-*`, scoped inside `body.page-light {}`.  
+Theme: `body.page-light` — mineral-grey background, same as the Nature & Travel portfolio.  
+Back-link target: `/galleries` (the Nature & Travel portfolio overview).
+
+### Layout
+
+Each individual gallery page follows a fixed four-section structure:
+
+1. **Header** (`.ng-header`): back link, eyebrow (location/category), H1 (gallery title)
+2. **Feature** (`.ng-feature`): title photograph (left) + introductory text (right) on desktop; stacked on mobile
+3. **Gallery** (`.ng-gallery`): masonry photograph grid using existing global `.gallery-grid` / `.gallery-item`
+4. **Footer** (`.ng-foot`): closing back link to `/galleries`
+
+No contact CTA. No banner overlay. No Bootstrap `container` class.
+
+### Feature section layout
+
+| Breakpoint | Layout |
+|------------|--------|
+| Mobile + tablet (< 1200px) | flex column — photograph above, text below |
+| Desktop (≥ 1200px) | grid `3fr 2fr`, `column-gap: 3rem`, `align-items: start` |
+
+Introductory text: `body-text` mixin, `margin-bottom: 1.25rem` per paragraph; last paragraph has no bottom margin.
+
+### Photography
+
+- Banner/title photograph: `width: 100%; height: auto` — natural aspect ratio always preserved.
+- Masonry gallery: global `.gallery-grid` (3 columns → 2 → 1) with `column-gap: 10px`; `break-inside: avoid; margin-bottom: 10px` per item.
+- Gallery image corners: `border-radius: 0` (overrides the global 5px for redesigned pages).
+- Lightbox: `data-lightbox` and `data-title` attributes on the `<a>` wrapper; handled by global `script.js`.
+
+### SCSS class reference
+
+| Class | Purpose |
+|---|---|
+| `.ng-back-link` | Discreet teal navigation link (back to `/galleries`) |
+| `.ng-header` | Page heading section wrapper |
+| `.ng-header__inner` | Flex column container for back link + eyebrow + h1 |
+| `.ng-eyebrow` | Location/category label — `eyebrow` mixin, `margin: 0` |
+| `.ng-title` | H1 — `page-heading` mixin + `$colour-anthracite` |
+| `.ng-feature` | Opening feature section |
+| `.ng-feature__inner` | Flex column (mobile) → grid `3fr 2fr` (desktop) |
+| `.ng-feature__photo` | Photograph column (`img`: `width:100%; height:auto`) |
+| `.ng-feature__text` | Introductory text column (`body-text` mixin per `p`) |
+| `.ng-gallery` | Masonry gallery section wrapper |
+| `.ng-gallery__inner` | `container-inner` mixin — provides consistent gutters |
+| `.ng-foot` | Closing navigation section |
+| `.ng-foot__inner` | `container-inner` mixin |
+
+### Back link style
+
+`.ng-back-link`: `$colour-teal`, `0.875rem`, `font-weight: 500`, `letter-spacing: 0.02em`, no underline.  
+Hover/focus-visible: colour → `$colour-teal-hover`.  
+Focus-visible: `2px solid $colour-teal` outline, 3px offset.
+
+### No contact CTA
+
+Individual nature gallery pages do not include the shared contact CTA partial. The page closes with the global footer.
+
+---
+
 ## Sports Portfolio
 
 Routes: `/sports` (index) · `/sports/<slug>` (event detail)  
@@ -312,6 +610,61 @@ All sports page styles are scoped inside `body.page-dark {}`.
 ### Archive grid visibility
 
 The archive section is wrapped in `{% if previous_events %}` in the template — it only renders when there are 2+ published events. With a single event, no archive section appears.
+
+---
+
+## Sports Editorial Gallery
+
+Routes: `/sports/<slug>` with a gallery manifest at `data/events/<slug>/manifest.json`.  
+SCSS class prefix: `.seg-*`, scoped inside `body.page-dark {}`.  
+Template: `templates/sports_event.html`.  
+Gallery blocks are built by `_build_gallery_blocks()` in `app.py` — zero Admin API calls at request time.
+
+### Spacing token
+
+| Variable   | Value   | Usage                                                     |
+|------------|---------|-----------------------------------------------------------|
+| `$seg-gap` | `1rem`  | Uniform gap between all gallery blocks, rows, and columns |
+
+This single token drives all spacing in the gallery: the outer flex gap on `.seg-gallery__inner`, the grid gap within `.seg-block--two`, `.seg-block--three-portrait`, and `.seg-block--mixed-two`. Horizontal and vertical gaps are equal at every breakpoint. Do not add block-level padding that would accumulate on top of this gap.
+
+### Mobile stacking rule (< 768px)
+
+All editorial blocks display photographs in a single column below 768px. No exceptions.
+
+| Block type       | Mobile layout                                 |
+|------------------|-----------------------------------------------|
+| `full`           | Photo full-width — no change needed           |
+| `two`            | 1fr (stacked) → `1fr 1fr` at tablet+          |
+| `three-portrait` | 1fr (stacked) → `1fr 1fr 1fr` at tablet+      |
+| `mixed-two`      | 1fr (stacked) → `var(--mixed-cols)` at tablet+ |
+| `text-photo`     | flex column (text then photo) → grid at tablet+ |
+| `photo-text`     | flex column (photo then text) → grid at tablet+ |
+| `text`           | Full-width, constrained to `max-width: 55ch`  |
+
+### `sizes` for mobile
+
+All `sizes` attributes use `calc(100vw - 3rem)` as their mobile (no-breakpoint) fallback. This reflects the `$container-pad-mob: 1.5rem` applied left and right by the `container-inner` mixin (1.5 × 2 = 3rem). The `mixed-two` block computes per-image sizes dynamically from aspect ratios; the mobile fallback is always `calc(100vw - 3rem)`.
+
+### Mixed-orientation columns
+
+`.seg-block--mixed-two` column widths are set via the `--mixed-cols` CSS custom property, computed in `_build_gallery_blocks()` from each image's `aspect_ratio` in the manifest. The formula `ar0:ar1` produces equal displayed heights for both photographs without cropping. The fallback is `1fr 1fr`.
+
+### Block types
+
+| Type             | SCSS class                    | Description                                      |
+|------------------|-------------------------------|--------------------------------------------------|
+| `full`           | `.seg-block--full`            | Single photograph spanning the full container    |
+| `text-photo`     | `.seg-block--text-photo`      | Text left (5fr) + portrait right (4fr) on desktop |
+| `photo-text`     | `.seg-block--photo-text`      | Portrait left (2fr) + text right (3fr) on desktop |
+| `two`            | `.seg-block--two`             | Two photographs side by side (1fr 1fr)           |
+| `three-portrait` | `.seg-block--three-portrait`  | Three portraits side by side (1fr 1fr 1fr)       |
+| `mixed-two`      | `.seg-block--mixed-two`       | Portrait + landscape, AR-proportioned columns    |
+| `text`           | `.seg-block--text`            | Full-width text passage, `max-width: 55ch`       |
+
+### Text colour
+
+Editorial passages use `$colour-mineral` (#DDE1DF) — the standard dark-page body tone. Do not use `$colour-footer-text` (#B8BABC) for body text in gallery blocks.
 
 ---
 

@@ -7,75 +7,112 @@
 
 {% block content %}
 
-<section
-  id="banner"
-  class="banner mb-5"
-  style="background-image: url('{{ banner_url }}');"
-></section>
+<!-- ── Page heading ─────────────────────────────────────────────────────────── -->
+<section class="ct-header">
+  <div class="ct-header__inner">
+    <h1 class="ct-title">Get in touch</h1>
+  </div>
+</section>
 
-<section class="contact py-4 mb-5">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-6 col-md-12 d-flex align-items-start mb-5">
-        <div>
-          <h1 class="text-center text-uppercase pb-3">Let’s Connect</h1>
-          <p class="text-justify my-2">
-            Thanks for stopping by. If something in these photos spoke to you,
-            or if you’re looking to connect, network, or talk about a
-            photography project, this is the place to reach out. I’m always open
-            to new opportunities, collaborations, or just a good conversation
-            about capturing the wild, the raw, and the real.
-          </p>
-          <p class="text-justify my-2">
-            Drop a message, and I’ll get back to you as soon as I can. Whether
-            it’s to share ideas, plan a project, or simply swap stories, I’m
-            looking forward to hearing from you.
-          </p>
-        </div>
+<!-- ── Contact body: intro + form ───────────────────────────────────────────── -->
+<section class="ct-body">
+  <div class="ct-body__inner">
+
+    <!-- Left column: introduction + location -->
+    <div class="ct-intro">
+
+      <p class="ct-eyebrow">Projects &amp; Collaborations</p>
+      <p class="ct-intro__text">If you're organising a sporting event, representing a
+        team or brand, or have a photography project in mind, I'd be happy to hear
+        from you.</p>
+      <p class="ct-intro__text">Tell me a little about your project and I'll get back
+        to you.</p>
+
+      <hr class="ct-divider" />
+
+      <p class="ct-eyebrow">Based in</p>
+      <p class="ct-location">Swiss Riviera, Switzerland</p>
+
+      <div class="ct-social">
+        <a
+          href="https://www.instagram.com/ribe_photo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ct-social__link"
+          aria-label="Instagram"
+        ><i class="fab fa-instagram" aria-hidden="true"></i></a>
+        <a
+          href="https://www.behance.net/andrearibero"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ct-social__link"
+          aria-label="Behance"
+        ><i class="fab fa-behance" aria-hidden="true"></i></a>
+        <a
+          href="https://www.linkedin.com/company/ribe-photo/posts/?feedView=all"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ct-social__link"
+          aria-label="LinkedIn"
+        ><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
       </div>
 
-      <div class="col-lg-6 col-md-12">
-        <!-- Success/Error Message Container -->
-        <div id="flash-message" class="alert" style="display: none"></div>
-
-        <!-- Contact Form -->
-        <form id="contactForm" method="POST">
-          <div class="mb-3">
-            <input
-              type="text"
-              name="name"
-              class="form-control form-control-lg"
-              placeholder="Your Name"
-              autocomplete="off"
-              required
-            />
-          </div>
-          <div class="mb-3">
-            <input
-              type="email"
-              name="email"
-              class="form-control form-control-lg"
-              placeholder="Your Email"
-              autocomplete="off"
-              required
-            />
-          </div>
-          <div class="mb-3">
-            <textarea
-              name="message"
-              class="form-control form-control-lg"
-              rows="5"
-              placeholder="Your Message"
-              autocomplete="off"
-              required
-            ></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg">
-            Send Message
-          </button>
-        </form>
-      </div>
     </div>
+
+    <!-- Right column: contact form -->
+    <div class="ct-form-wrap">
+
+      <!-- Success/Error message -->
+      <div id="flash-message" class="alert" style="display: none"></div>
+
+      <!-- Contact form — id and field names must match script.js and send_email route -->
+      <form id="contactForm" method="POST">
+
+        <div class="ct-form__group">
+          <label class="ct-form__label" for="name">Your name</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            class="ct-form__field"
+            placeholder="Andrea Ribero"
+            autocomplete="name"
+            required
+          />
+        </div>
+
+        <div class="ct-form__group">
+          <label class="ct-form__label" for="email">Your email</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            class="ct-form__field"
+            placeholder="hello@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="ct-form__group">
+          <label class="ct-form__label" for="message">Your message</label>
+          <textarea
+            id="message"
+            name="message"
+            class="ct-form__field"
+            rows="6"
+            placeholder="Tell me about your project…"
+            autocomplete="off"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-secondary">Send message</button>
+
+      </form>
+
+    </div>
+
   </div>
 </section>
 
