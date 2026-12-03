@@ -4,3 +4,4 @@ virt/
 *.pyc
 node_modules/
 data/events/*/contact_sheet.html
+.claude/

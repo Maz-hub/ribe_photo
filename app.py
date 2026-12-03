@@ -43,6 +43,21 @@ SPORTS_EVENTS = [
         "alt_text": "3 Jours d'Aigle 2026 — track cycling at UCI World Cycling Centre, Aigle",
         "published": True,
     },
+    {
+        "slug": "4-jours-de-geneve-2026",
+        "title": "4 Jours de Genève",
+        "sport": "Track cycling",
+        "classification": "Opening Evening",
+        "start_date": "2026-11-26",
+        "end_date": "2026-11-26",
+        "date_display": "26 November 2026",
+        "venue": "Vélodrome de Genève",
+        "city": "Geneva",
+        "country": "Switzerland",
+        "cloudinary_id": "_R5A2258_zgqu06",
+        "alt_text": "4 Jours de Genève 2026 — track cycling at the Vélodrome de Genève, Geneva",
+        "published": True,
+    },
 ]
 
 
@@ -67,7 +82,9 @@ def _gallery_image(public_id, images_by_id, widths, sizes):
     """Build an image dict with srcset URLs. Local URL generation only — no API call."""
     meta  = images_by_id.get(public_id, {})
     ctx   = meta.get("context", {})
-    alt   = ctx.get("alt") or ctx.get("caption") or "3 Jours d'Aigle 2026 — Track Cycling"
+    alt   = ctx.get("alt") or ctx.get("caption") or (
+        f"{ctx['event']} — {ctx['sport']}" if ctx.get("event") else "Sports photography — Ribe Photo"
+    )
     srcset = ", ".join(
         f"{cloudinary_url(public_id, width=w, crop='scale')[0]} {w}w"
         for w in widths

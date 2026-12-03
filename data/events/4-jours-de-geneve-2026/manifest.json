@@ -1,0 +1,1232 @@
+{
+  "event_slug": "4-jours-de-geneve-2026",
+  "cloudinary_folder": "4jour de Geneve",
+  "imported_at": "2026-12-03T09:01:42.659386+00:00",
+  "total_images": 33,
+  "editorial_order": [
+    {
+      "type": "full",
+      "id": "_R5A2258_zgqu06"
+    },
+    {
+      "type": "text-photo",
+      "text_key": "intro",
+      "id": "_R5A7991_clwyw6"
+    },
+    {
+      "type": "three-portrait",
+      "ids": [
+        "_R5A8077_hyhpdf",
+        "_R5A3435_rrypb6",
+        "_R5A2365_bxbefe"
+      ]
+    },
+    {
+      "type": "two",
+      "ids": [
+        "_R5A2332_ttltgn",
+        "_R5A2766_ecqysj"
+      ]
+    },
+    {
+      "type": "text",
+      "text_key": "madison"
+    },
+    {
+      "type": "full",
+      "id": "_R5A3614_utfuif"
+    },
+    {
+      "type": "two",
+      "ids": [
+        "_R5A7798_mgppvb",
+        "_R5A8219_jlxeqc"
+      ]
+    },
+    {
+      "type": "three-portrait",
+      "ids": [
+        "_R5A3529_xsr4iv",
+        "_R5A4179_orgfkn",
+        "_R5A4363_ryny9t"
+      ]
+    },
+    {
+      "type": "mixed-two",
+      "ids": [
+        "_R5A4544_bglnns",
+        "_R5A3068_qxs97m"
+      ]
+    },
+    {
+      "type": "text",
+      "text_key": "perspectives"
+    },
+    {
+      "type": "full",
+      "id": "_R5A3832_sej1mp"
+    },
+    {
+      "type": "two",
+      "ids": [
+        "_R5A2384_pt8jir",
+        "_R5A6879_vhfu9n"
+      ]
+    },
+    {
+      "type": "three-portrait",
+      "ids": [
+        "_R5A8538_zgutoe",
+        "_R5A8273_fyzdwu",
+        "_R5A6846_ixkioj"
+      ]
+    },
+    {
+      "type": "mixed-two",
+      "ids": [
+        "_R5A5706_y2mpcz",
+        "_R5A5403_stusyq"
+      ]
+    },
+    {
+      "type": "photo-text",
+      "id": "_R5A8241_zywu2d",
+      "text_key": "atmosphere"
+    },
+    {
+      "type": "full",
+      "id": "_R5A2653_tpxgoh"
+    },
+    {
+      "type": "three-portrait",
+      "ids": [
+        "_R5A2450_u2pxb7",
+        "_R5A2470_r9jsn5",
+        "_R5A3247_jvpuzy"
+      ]
+    },
+    {
+      "type": "two",
+      "ids": [
+        "_R5A7239_gcrhx3",
+        "_R5A7199_suc9ug"
+      ]
+    },
+    {
+      "type": "mixed-two",
+      "ids": [
+        "_R5A4381_sqlpil",
+        "_R5A3642_n02yk0"
+      ]
+    },
+    {
+      "type": "full",
+      "id": "_R5A8585_qauy6b"
+    }
+  ],
+  "images": [
+    {
+      "public_id": "_R5A8585_qauy6b",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-002",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 308886,
+      "created_at": "2026-12-01T18:01:01Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A8538_zgutoe",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-003",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 105490,
+      "created_at": "2026-12-01T18:00:39Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "copyright": "© 2026 Ribe_Photo",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "category": "Sports Photography",
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A8273_fyzdwu",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-004",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 97762,
+      "created_at": "2026-12-01T18:00:39Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "category": "Sports Photography",
+        "event": "4 Jours de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "copyright": "© 2026 Ribe_Photo",
+        "venue": "Velodrome de Geneve"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2365_bxbefe",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-005",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 819232,
+      "created_at": "2026-12-01T18:00:38Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "venue": "Velodrome de Geneve",
+        "category": "Sports Photography",
+        "copyright": "© 2026 Ribe_Photo",
+        "year": "2026",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A8241_zywu2d",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-006",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 86442,
+      "created_at": "2026-12-01T18:00:38Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2258_zgqu06",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-001",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 468274,
+      "created_at": "2026-12-01T18:00:38Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "event": "4 Jours de Geneve",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "category": "Sports Photography",
+        "copyright": "© 2026 Ribe_Photo",
+        "location": "Geneve, Switzerland",
+        "photographer": "Andrea Ribero"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A7798_mgppvb",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-007",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 111872,
+      "created_at": "2026-12-01T18:00:37Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "category": "Sports Photography",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A8219_jlxeqc",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-008",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 131446,
+      "created_at": "2026-12-01T18:00:37Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "category": "Sports Photography",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A7991_clwyw6",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-009",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 117586,
+      "created_at": "2026-12-01T18:00:37Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A8077_hyhpdf",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-010",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 104198,
+      "created_at": "2026-12-01T18:00:37Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography",
+        "year": "2026"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2332_ttltgn",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-011",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 930934,
+      "created_at": "2026-12-01T18:00:36Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A7239_gcrhx3",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-012",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 110488,
+      "created_at": "2026-12-01T18:00:35Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "location": "Geneve, Switzerland",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A7199_suc9ug",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-013",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 98876,
+      "created_at": "2026-12-01T18:00:34Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2384_pt8jir",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-014",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 727248,
+      "created_at": "2026-12-01T18:00:34Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A6879_vhfu9n",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-015",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 99382,
+      "created_at": "2026-12-01T18:00:33Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A5706_y2mpcz",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-016",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 148266,
+      "created_at": "2026-12-01T18:00:33Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2450_u2pxb7",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-017",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 615718,
+      "created_at": "2026-12-01T18:00:31Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2653_tpxgoh",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-018",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 625130,
+      "created_at": "2026-12-01T18:00:30Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2470_r9jsn5",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-019",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 732414,
+      "created_at": "2026-12-01T18:00:30Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3068_qxs97m",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-021",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 935742,
+      "created_at": "2026-12-01T18:00:29Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A2766_ecqysj",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-020",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 768708,
+      "created_at": "2026-12-01T18:00:29Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3247_jvpuzy",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-022",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 776260,
+      "created_at": "2026-12-01T18:00:28Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3435_rrypb6",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-023",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 564622,
+      "created_at": "2026-12-01T18:00:28Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3832_sej1mp",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-024",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 458446,
+      "created_at": "2026-12-01T18:00:26Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3529_xsr4iv",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-025",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 492200,
+      "created_at": "2026-12-01T18:00:26Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3642_n02yk0",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-026",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 315496,
+      "created_at": "2026-12-01T18:00:26Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A3614_utfuif",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-027",
+      "format": "webp",
+      "width": 1920,
+      "height": 1281,
+      "aspect_ratio": 1.498829,
+      "orientation": "landscape",
+      "bytes": 401954,
+      "created_at": "2026-12-01T18:00:25Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A4179_orgfkn",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-028",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 417452,
+      "created_at": "2026-12-01T18:00:24Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A4544_bglnns",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-030",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 305806,
+      "created_at": "2026-12-01T18:00:24Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A4363_ryny9t",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-029",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 317660,
+      "created_at": "2026-12-01T18:00:24Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A4381_sqlpil",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-031",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 298774,
+      "created_at": "2026-12-01T18:00:24Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A5403_stusyq",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-032",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 413938,
+      "created_at": "2026-12-01T18:00:24Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    },
+    {
+      "public_id": "_R5A6846_ixkioj",
+      "display_name": "4-jours-de-Geneve-2026-track-cycling-033",
+      "format": "webp",
+      "width": 1280,
+      "height": 1919,
+      "aspect_ratio": 0.667014,
+      "orientation": "portrait",
+      "bytes": 377832,
+      "created_at": "2026-12-01T18:00:24Z",
+      "tags": [
+        "4joursdeGeneve",
+        "cycling",
+        "cycling-photography",
+        "sports-photography",
+        "switzerland",
+        "track-cycling",
+        "velodrome"
+      ],
+      "context": {
+        "caption": "4 Jours de Geneve 2026 – Track Cycling at the Geneve Velodrome",
+        "alt": "Track cyclists competing during the 4 Jours de Geneve 2026 at the Geneve Velodrome, Switzerland.",
+        "year": "2026",
+        "venue": "Velodrome de Geneve",
+        "sport": "Track Cycling",
+        "photographer": "Andrea Ribero",
+        "location": "Geneve, Switzerland",
+        "event": "4 Jours de Geneve",
+        "copyright": "© 2026 Ribe_Photo",
+        "category": "Sports Photography"
+      },
+      "metadata": {}
+    }
+  ],
+  "texts": {
+    "intro": [
+      "The opening evening of the 4 Jours de Genève 2026 brought elite men's and women's track cycling to the Vélodrome de Genève. The programme featured Scratch and Elimination qualifiers, team presentations, flying laps and Madison races, offering a variety of photographic opportunities throughout the evening."
+    ],
+    "madison": [
+      "What particularly interests me about the Madison is the coordination between teammates. The exchanges, positioning and changes in pace require precise timing, both from the riders and from behind the camera. Anticipating these moments is an important part of my approach to photographing track cycling."
+    ],
+    "perspectives": [
+      "The architecture of the Geneva velodrome offers a variety of photographic perspectives. Moving between wider compositions and closer views of the riders, I wanted to capture the scale of the competition while also drawing attention to the smaller details within it."
+    ],
+    "atmosphere": [
+      "From the concentration of the athletes to the constant movement around the track, the opening evening offered much more than the racing itself. Through this collection, I wanted to convey the atmosphere of the velodrome and the intensity of competition."
+    ]
+  }
+}
